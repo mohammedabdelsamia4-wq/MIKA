@@ -97,7 +97,7 @@ function applyGift(name,count,d){const g=GMAP[(name||'').toLowerCase().trim()];i
   if(g.win){if(state=='play')credit(d,100);endRound(true,'كونفيتي');return}if(g.lose){if(state=='play')credit(d,-100);endRound(false,'قلب بالإيد');return}
   if(state=='play'){credit(d,g.u*count);const who=((d&&(d.nickname||d.uniqueId))||'').toString().slice(0,12);pop((who?who+' • ':'')+g.ar+(count>1?' ×'+count:''),g.u>0?'#7dffc0':'#ff8095')}timeGift(g.u*count,null)}
 function onTF(m){const ev=m.event,d=m.data||{};
-  if(ev=='chat'){const host=HOSTS.includes((d.uniqueId||'').toLowerCase())||d.isModerator||(d.userBadges||[]).some(b=>/moderat|host|owner|anchor/i.test(JSON.stringify(b)));if(host&&STARTW.test(d.comment||''))nextRound();return}
+  if(ev=='chat'){const host=HOSTS.includes((d.uniqueId||'').toLowerCase())||d.isModerator||(d.userBadges||[]).some(b=>/moderat|host|owner|anchor/i.test(JSON.stringify(b)));if(host&&STARTW.test(d.comment||''))nextRound();else if(host&&RESETW.test(d.comment||''))resetScores();return}
   if(ev=='gift'){const k=(d.uniqueId||d.userId||'')+'|'+(d.giftId||d.giftName);
     if(d.giftType==1){const rc=d.repeatCount||1,prev=streak[k]||0;if(rc>prev)applyGift(d.giftName,rc-prev,d);streak[k]=rc;if(d.repeatEnd)delete streak[k]}
     else applyGift(d.giftName,d.repeatCount||1,d)}
@@ -112,7 +112,7 @@ addEventListener('keydown',e=>{
   if(e.code=='KeyF'){toggleFS();return}
   if(e.code=='KeyH'){showLegend=!showLegend;return}
   if(e.code=='KeyT'){TARGET=TARGETS[(TARGETS.indexOf(TARGET)+1)%TARGETS.length];save();return}
-  if(e.code=='KeyR'&&e.shiftKey){wins=0;losses=0;board={};try{localStorage.setItem('giftTowerBoard','{}')}catch(_){}save();return}
+  if(e.code=='KeyR'&&e.shiftKey){resetScores();return}
   if(e.code=='KeyW'){if(state=='start')state='play';endRound(true,'فوز بالهدية!');return}
   if(e.code=='KeyL'){if(state=='start')state='play';endRound(false,'جيم أوفر بالهدية!');return}
   if(e.code=='Enter'||e.code=='Space'||e.code=='KeyN'){if(nextRound())return}
@@ -124,6 +124,8 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{keys[e.code]=false});
 cv.addEventListener('pointerdown',()=>{cv.focus();nextRound()});
 /* الجولة الجاية بتبدأ منك انت: كومنت «ابدأ» من حسابك أو من مشرف، أو Enter/ضغطة */
+const RESETW=/^\s*[!#/]?\s*(صفر|تصفير|reset)\s*$/i;
+function resetScores(){wins=0;losses=0;board={};rb={};try{localStorage.setItem('giftTowerBoard','{}')}catch(_){}save();banner={txt:'تم تصفير العداد',t:0,lvl:3,col:'#29e6ff'}}
 const HOSTS=['momvpp','user6834665512770'];const STARTW=/^\s*[!#/]?\s*(ابدا|ابدأ|إبدأ|start|go|يلا)\s*$/i;
 function nextRound(){if(state=='start'){state='play';return true}if(state=='win'||state=='lose'){if(performance.now()-endAt<1500)return false;reset();state='play';return true}return false}
 
