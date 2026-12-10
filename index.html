@@ -97,6 +97,7 @@ function applyGift(name,count,d){const g=GMAP[(name||'').toLowerCase().trim()];i
   if(g.win){if(state=='play')credit(d,100);endRound(true,'كونفيتي');return}if(g.lose){if(state=='play')credit(d,-100);endRound(false,'قلب بالإيد');return}
   if(state=='play'){credit(d,g.u*count);const who=((d&&(d.nickname||d.uniqueId))||'').toString().slice(0,12);pop((who?who+' • ':'')+g.ar+(count>1?' ×'+count:''),g.u>0?'#7dffc0':'#ff8095')}timeGift(g.u*count,null)}
 function onTF(m){const ev=m.event,d=m.data||{};
+  if(ev=='chat'){const host=HOSTS.includes((d.uniqueId||'').toLowerCase())||d.isModerator||(d.userBadges||[]).some(b=>/moderat|host|owner|anchor/i.test(JSON.stringify(b)));if(host&&STARTW.test(d.comment||''))nextRound();return}
   if(ev=='gift'){const k=(d.uniqueId||d.userId||'')+'|'+(d.giftId||d.giftName);
     if(d.giftType==1){const rc=d.repeatCount||1,prev=streak[k]||0;if(rc>prev)applyGift(d.giftName,rc-prev,d);streak[k]=rc;if(d.repeatEnd)delete streak[k]}
     else applyGift(d.giftName,d.repeatCount||1,d)}
@@ -114,15 +115,17 @@ addEventListener('keydown',e=>{
   if(e.code=='KeyR'&&e.shiftKey){wins=0;losses=0;board={};try{localStorage.setItem('giftTowerBoard','{}')}catch(_){}save();return}
   if(e.code=='KeyW'){if(state=='start')state='play';endRound(true,'فوز بالهدية!');return}
   if(e.code=='KeyL'){if(state=='start')state='play';endRound(false,'جيم أوفر بالهدية!');return}
+  if(e.code=='Enter'||e.code=='Space'||e.code=='KeyN'){if(nextRound())return}
   if(state=='start')state='play';
   const first=!keys[e.code];keys[e.code]=true;
   const TG={ArrowRight:1,ArrowLeft:-1,Digit1:5,Digit2:-5,Digit3:10,Digit4:-10,Digit5:30,Digit6:-30};
   if(e.code in TG&&state=='play'&&!e.repeat&&!wsOK)timeGift(TG[e.code],e.code);
 });
 addEventListener('keyup',e=>{keys[e.code]=false});
-cv.addEventListener('pointerdown',()=>{cv.focus();if(state=='start')state='play'});
-/* بتبدأ لوحدها بعد 5 ثواني (علشان مصدر Link في LIVE Studio مفيهوش ضغط) */
-setTimeout(()=>{if(state=='start')state='play'},5000);
+cv.addEventListener('pointerdown',()=>{cv.focus();nextRound()});
+/* الجولة الجاية بتبدأ منك انت: كومنت «ابدأ» من حسابك أو من مشرف، أو Enter/ضغطة */
+const HOSTS=['momvpp','user6834665512770'];const STARTW=/^\s*[!#/]?\s*(ابدا|ابدأ|إبدأ|start|go|يلا)\s*$/i;
+function nextRound(){if(state=='start'){state='play';return true}if(state=='win'||state=='lose'){if(performance.now()-endAt<1500)return false;reset();state='play';return true}return false}
 
 /* طيار آلي: بيوجّه الشخصية لأقرب درجة تقدر توصلها، والهدايا بتزقّه */
 function wrapDx(a,b){return b-a}
@@ -145,7 +148,7 @@ function autopilot(){
 function update(){
   t++;
   for(const c of confetti){c.vy+=.35;c.x+=c.vx;c.y+=c.vy;c.vx*=.99}confetti=confetti.filter(c=>c.y<H+20);
-  if(state=='win'||state=='lose'){if(performance.now()-endAt>5000){reset();state='play'}return}
+  if(state=='win'||state=='lose')return;
   if(state!='play')return;
   autopilot();
   /* شبكة أمان: لو بيقع أكتر من 3 درجات تقريباً من غير زقّة، ياخد دفعة */
@@ -434,7 +437,7 @@ function drawOverlay(){
     if(hero&&(win?hero.h:hero.s)>=1){rr(W/2-170,580,340,62,12);x.fillStyle='rgba(8,10,20,.6)';x.fill();x.strokeStyle=win?'#f5c542':'#ff3b5c';x.lineWidth=1.5;x.stroke();
       txt(win?'بطل الجولة':'أكبر مخرب',W/2,604,17,'#9aa4c2');txt(hero.n||'؟',W/2,632,26,win?'#f5c542':'#ff3b5c')}
     txt('فوز '+wins+'  •  خسارة '+losses,W/2,690,26,'#9aa4c2');
-    txt('جولة جديدة بعد '+left,W/2,740,22,'#29e6ff');
+    txt('اكتب «ابدأ» في الكومنتات للجولة الجاية',W/2,740,22,'#29e6ff');
     if(win&&t%14==0){const fx=80+Math.random()*(W-160),fy=120+Math.random()*260,c=['#f5c542','#29e6ff','#ff3b9a','#7dffc0'][Math.random()*4|0];for(let i=0;i<34;i++){const a=i/34*6.28,v=2+Math.random()*2.5;fw.push({x:fx,y:fy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:50,c})}}
     for(const p of fw){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.98;p.l--;x.globalAlpha=Math.max(0,p.l/50);x.fillStyle=p.c;x.fillRect(p.x,p.y,3,3)}x.globalAlpha=1;fw=fw.filter(p=>p.l>0);
     return;
@@ -445,7 +448,7 @@ function drawOverlay(){
   portrait(W/2,250,120,1);
   txt('برج ميكا',W/2,450,72,'#f5c542');
   txt('تحدي 20,000 متر في 10 دقايق',W/2,510,28,'#fff');
-  txt('بتبدأ لوحدها كمان شوية...',W/2,600,26,'#29e6ff');
+  txt('اكتب «ابدأ» في الكومنتات علشان تبدأ',W/2,600,24,'#29e6ff');
   txt('F أو دبل كليك = شاشة كاملة',W/2,650,18,'#6b7591');
 }
 addEventListener('beforeunload',()=>{try{localStorage.setItem('giftTowerBest',best);localStorage.setItem('giftTowerBoard',JSON.stringify(board))}catch(e){}});
