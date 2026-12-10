@@ -81,7 +81,7 @@ function addPlat(y){
   plats.push({x:WALL+Math.random()*(WW-2*WALL-w),y:ny,w,type,dx:type=='m'?(Math.random()<.5?-1.6:1.6):0,broken:0});
   return ny;
 }
-function pop(txt,col){pops.push({txt,col,x:pl.x,y:pl.y-100,life:50})}
+function pop(txt,col){pops.push({txt,col,x:pl.x,y:pl.y-175,life:50})}
 
 /* الكنترول: ضغطات قصيرة من TikFinity أو ضغط مستمر بالإيد */
 /* ===== ربط مباشر مع TikFinity (Event API) ===== */
