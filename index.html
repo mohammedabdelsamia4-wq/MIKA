@@ -71,7 +71,7 @@ function timeGift(units,key){if(state!='play')return;if(key){if(t-(lastKey[key]?
   flashT=t;flashAdd=units>0;timePops.push({life:60,o:(timePops.length%3-1)*70,sec,add:units>0})}
 function gap(h){return Math.min(70+h*0.03,125)}
 function fill(){while(topY>camY-450)topY=addPlat(topY)}
-const WW=Math.round(540/0.8),WALL=56,HUD_DY=110,PANEL_UP=70;
+const WW=Math.round(540/0.8),WALL=56,HUD_DY=45,PANEL_UP=0,SAFE=0.8;
 function addPlat(y){
   const h=Math.max(0,(FLOOR-y)/10);
   const ny=y-(gap(h)*(.75+Math.random()*.35));
@@ -361,7 +361,9 @@ function drawOverlay(){
 addEventListener('beforeunload',()=>{try{localStorage.setItem('giftTowerBest',best);localStorage.setItem('giftTowerBoard',JSON.stringify(board))}catch(e){}});
 reset();
 let lastT=performance.now(),acc=0;
-(function loop(){const now=performance.now();acc+=Math.min(250,now-lastT);lastT=now;let n=0;while(acc>=1000/60&&n<8){update();acc-=1000/60;n++}x.setTransform(SC,0,0,SC,0,0);x.imageSmoothingQuality='high';drawBg();x.save();zoomT();drawWalls();drawPlats();drawPlayer();x.restore();drawHud();drawOverlay();requestAnimationFrame(loop)})();
+(function loop(){const now=performance.now();acc+=Math.min(250,now-lastT);lastT=now;let n=0;while(acc>=1000/60&&n<8){update();acc-=1000/60;n++}x.setTransform(SC,0,0,SC,0,0);x.imageSmoothingQuality='high';{const og=x.createLinearGradient(0,0,0,H);og.addColorStop(0,'#140a33');og.addColorStop(1,'#2a1254');x.fillStyle=og;x.fillRect(0,0,W,H)}
+  /* منطقة آمنة: اللعبة كلها متصغرة في النص علشان تيك توك بيقص الأطراف على الموبايلات الطويلة */
+  x.translate(W*(1-SAFE)/2,H*(1-SAFE)/2);x.scale(SAFE,SAFE);x.save();x.beginPath();x.rect(0,0,W,H);x.clip();drawBg();x.save();zoomT();drawWalls();drawPlats();drawPlayer();x.restore();drawHud();drawOverlay();x.restore();requestAnimationFrame(loop)})();
 }
 </script>
 </body>
