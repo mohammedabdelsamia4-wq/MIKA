@@ -57,11 +57,11 @@ function endRound(win,why){if(state!='play')return;state=win?'win':'lose';endAt=
 for(let i=0;i<90;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,p:Math.random()*.5+.15});
 
 function reset(){
-  pl={x:W/2,y:FLOOR-40,vx:0,vy:JUMP,face:1,squash:0,rocket:0};
-  plats=[{x:0,y:FLOOR,w:W,type:'base',dx:0,broken:0}];
+  pl={x:WW/2,y:FLOOR-40,vx:0,vy:JUMP,face:1,squash:0,rocket:0};
+  plats=[{x:0,y:FLOOR,w:WW,type:'base',dx:0,broken:0}];
   camY=0;topY=FLOOR;fallFrom=pl.y;lastLandY=FLOOR;peakY=pl.y;peakAt=t;roundF=0;lostSec=0;addedSec=0;timePops=[];PXM=PXM0*(0.9+Math.random()*0.2);/* حظ الجولة */fill();
 }
-let PXM0=2.8,PXM=2.8,roundF=0,peakY=1e9,peakAt=0;const hOf=y=>Math.max(0,Math.floor((FLOOR-y)/PXM));
+let PXM0=2.3,PXM=2.3,roundF=0,peakY=1e9,peakAt=0;const hOf=y=>Math.max(0,Math.floor((FLOOR-y)/PXM));
 let NUDGE=2.5,STUN=40,PEN=1.7,timePops=[],lostSec=0,addedSec=0,flashAdd=false,flashT=-99,stunUntil=0,homeY=0;const lastNudge={1:-99,'-1':-99};
 /* زقّة صغيرة من الهدية: الطيار الآلي بيرجع يصلّحها بعد شوية */
 /* هدية وقت: موجب = إضافة، سالب = خصم. الوحدة = 1.7 ثانية */
@@ -71,14 +71,14 @@ function timeGift(units,key){if(state!='play')return;if(key){if(t-(lastKey[key]?
   flashT=t;flashAdd=units>0;timePops.push({life:60,o:(timePops.length%3-1)*70,sec,add:units>0})}
 function gap(h){return Math.min(70+h*0.03,125)}
 function fill(){while(topY>camY-450)topY=addPlat(topY)}
-const WALL=34,HUD_DY=110,PANEL_UP=70;
+const WW=Math.round(540/0.8),WALL=34,HUD_DY=110,PANEL_UP=70;
 function addPlat(y){
   const h=Math.max(0,(FLOOR-y)/10);
   const ny=y-(gap(h)*(.75+Math.random()*.35));
   const w=Math.max(70,130-h*0.04)*(.8+Math.random()*.4);
   let type='n';const r=Math.random();
   if(h>120&&r<.22)type='m';else if(h>250&&r<.29)type='b';
-  plats.push({x:WALL+Math.random()*(W-2*WALL-w),y:ny,w,type,dx:type=='m'?(Math.random()<.5?-1.6:1.6):0,broken:0});
+  plats.push({x:WALL+Math.random()*(WW-2*WALL-w),y:ny,w,type,dx:type=='m'?(Math.random()<.5?-1.6:1.6):0,broken:0});
   return ny;
 }
 function pop(txt,col){pops.push({txt,col,x:pl.x,y:pl.y-100,life:50})}
@@ -105,7 +105,7 @@ function onTF(m){const ev=m.event,d=m.data||{};
 function connectTF(){let w;try{w=new WebSocket('ws://localhost:21213/')}catch(e){setTimeout(connectTF,3000);return}
   w.onopen=()=>wsOK=true;w.onclose=()=>{wsOK=false;setTimeout(connectTF,3000)};w.onerror=()=>{try{w.close()}catch(e){}};
   w.onmessage=e=>{try{onTF(JSON.parse(e.data))}catch(err){}}}
-connectTF();window.__dbg=()=>({state,addedSec,lostSec,roundF,likeAcc,board,px:pl.x,py:pl.y-camY});
+connectTF();window.__step=n=>{for(let i=0;i<n;i++)update();return {state,h:hOf(pl.y),f:roundF}};window.__dbg=()=>({state,addedSec,lostSec,roundF,likeAcc,board,px:pl.x,py:pl.y-camY});
 addEventListener('keydown',e=>{
   if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code)||e.key==' ')e.preventDefault();
   if(e.code=='KeyF'){toggleFS();return}
@@ -150,14 +150,14 @@ function update(){
   autopilot();
   /* شبكة أمان: لو بيقع أكتر من 3 درجات تقريباً من غير زقّة، ياخد دفعة */
   if(pl.vy>6&&t>=stunUntil&&pl.y-fallFrom>320){pl.vy=-19;fallFrom=pl.y;pl.tgt=null;pop('دفعة!','#5dff9e')}
-  if(pl.y<peakY-30){peakY=pl.y;peakAt=t}else if(t-peakAt>180){pl.vy=-21;pl.vx+=(W/2-pl.x)*.02;stunUntil=0;pl.tgt=null;peakAt=t;peakY=pl.y;pop('دفعة!','#5dff9e')}
+  if(pl.y<peakY-30){peakY=pl.y;peakAt=t}else if(t-peakAt>180){pl.vy=-21;pl.vx+=(WW/2-pl.x)*.02;stunUntil=0;pl.tgt=null;peakAt=t;peakY=pl.y;pop('دفعة!','#5dff9e')}
   pl.vx*=.94;pl.x+=pl.vx;
   /* الشخصية جوه البرج بين الحيطتين */
-  if(pl.x<WALL+19){pl.x=WALL+19;pl.vx=Math.abs(pl.vx)*.3}if(pl.x>W-WALL-19){pl.x=W-WALL-19;pl.vx=-Math.abs(pl.vx)*.3}
+  if(pl.x<WALL+19){pl.x=WALL+19;pl.vx=Math.abs(pl.vx)*.3}if(pl.x>WW-WALL-19){pl.x=WW-WALL-19;pl.vx=-Math.abs(pl.vx)*.3}
   pl.vy=Math.min(MAXFALL,pl.vy+G);pl.y+=pl.vy;pl.squash*=.85;if(pl.rocket>0)pl.rocket--;
   if(pl.vy<0)fallFrom=Math.min(fallFrom,pl.y);
   for(const p of plats){
-    if(p.type=='m'){p.x+=p.dx;if(p.x<WALL||p.x+p.w>W-WALL)p.dx*=-1}
+    if(p.type=='m'){p.x+=p.dx;if(p.x<WALL||p.x+p.w>WW-WALL)p.dx*=-1}
     if(p.broken&&++p.broken>300)p.broken=0; /* الدرجة المكسورة ترجع بعد 5 ثواني */
     const solid=!p.broken||p.broken>300;
     if(pl.vy>0&&solid&&!p.broken&&!(t<stunUntil&&p.y<homeY-10)&&pl.x>p.x-14&&pl.x<p.x+p.w+14&&pl.y+20>p.y&&pl.y+20<p.y+18+pl.vy){
@@ -197,12 +197,12 @@ function drawBg(){
   portrait(W/2,H*.5,190,.16);/* صورة ميكا الثابتة في الخلفية */
 }
 /* الكاميرا بعيدة شوية: العالم كله بيتصغر حوالين نص الشاشة من تحت */
-const ZOOM=0.8;function zoomT(){x.translate(W/2,H);x.scale(ZOOM,ZOOM);x.translate(-W/2,-H)}
+const ZOOM=W/WW;/* العالم أعرض من الشاشة ومتصغر عليها بالظبط */function zoomT(){x.translate(0,H);x.scale(ZOOM,ZOOM);x.translate(0,-H)}
 function drawWalls(){
   const top=H-H/ZOOM-10,off=((-camY*.6)%40+40)%40;
-  for(const side of[0,W-34]){
-    x.fillStyle='#2a1752';x.fillRect(side?side:-300,top,334,H-top);
-    for(let y=-40+off-Math.ceil(-top/40)*40;y<H;y+=40)for(let bx=side?side:-298;bx<(side?side+300:34);bx+=34){const sd=bx;x.fillStyle='#3b2270';x.fillRect(sd+2,y+2,30,17);x.fillRect(sd+2,y+22,14,16);x.fillRect(sd+18,y+22,14,16)}
+  for(const side of[0,WW-34]){
+    x.fillStyle='#2a1752';x.fillRect(side,top,34,H-top);
+    for(let y=-40+off-Math.ceil(-top/40)*40;y<H;y+=40)for(let bx=side;bx<side+34;bx+=34){const sd=bx;x.fillStyle='#3b2270';x.fillRect(sd+2,y+2,30,17);x.fillRect(sd+2,y+22,14,16);x.fillRect(sd+18,y+22,14,16)}
     x.fillStyle=side?'rgba(0,0,0,.35)':'rgba(255,255,255,.06)';x.fillRect(side?side:side+30,top,4,H-top);
   }
 }
@@ -310,7 +310,7 @@ function drawHud(){
   x.beginPath();x.arc(W-30,30,7,0,7);x.fillStyle=wsOK?'#3dff8a':'#ff4d6d';x.fill();
   for(const p of timePops){x.globalAlpha=Math.min(1,p.life/20);txt(p.add?'إضافة':'خصم',W/2+(p.add?90:-90)+(p.o||0)*.5,262+(60-p.life)*.5,Math.min(44,26+Math.sqrt(p.sec/PEN)*3),p.add?'#5dff9e':'#ff4d6d');p.life--}x.globalAlpha=1;timePops=timePops.filter(p=>p.life>0);
   x.restore();
-  x.save();zoomT();for(const q of pops){x.globalAlpha=Math.min(1,q.life/20);txt(q.txt,Math.max(90,Math.min(W-90,q.x)),q.y-camY,28,q.col)}x.globalAlpha=1;x.restore();
+  x.save();zoomT();for(const q of pops){x.globalAlpha=Math.min(1,q.life/20);txt(q.txt,Math.max(110,Math.min(WW-110,q.x)),q.y-camY,28,q.col)}x.globalAlpha=1;x.restore();
   x.save();x.translate(0,-PANEL_UP);/* طلعنا المربع اللي تحت فوق زراير LIVE Studio */
   const showBoard=showLegend&&Math.floor(performance.now()/10000)%2==1;
   if(showBoard){drawBoard()}
