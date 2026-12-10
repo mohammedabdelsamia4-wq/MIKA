@@ -279,9 +279,9 @@ function drawPlayer(){
   if(pl.rocket>0){for(let i=0;i<3;i++){x.fillStyle=['#ffd34d','#ff7a3d','#ff3fa4'][i];x.beginPath();x.ellipse(0,8+i*9+Math.random()*4,10-i*3,9-i*2,0,0,7);x.fill()}}
   x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(0,0,18,4,0,0,7);x.fill();
   /* ميكا الكرتون */
-  const K=1.7;x.drawImage(mikaSprite(pl.vy<0?1:pl.vy>10?2:0),-MW/2*K,-(MH-8)*K,MW*K,MH*K);
+  const K=1.25;x.drawImage(mikaSprite(pl.vy<0?1:pl.vy>10?2:0),-MW/2*K,-(MH-8)*K,MW*K,MH*K);
   // الاسم
-  x.scale(pl.face,1);x.font=`bold 15px ${F}`;x.textAlign='center';x.fillStyle='#fff';x.strokeStyle='#e8262f';x.lineWidth=4;x.strokeText('MIKA',0,22);x.fillText('MIKA',0,22);
+  x.scale(pl.face,1);x.font=`bold 15px ${F}`;x.textAlign='center';x.fillStyle='#fff';x.strokeStyle='#e8262f';x.lineWidth=4;x.strokeText('MIKA',0,18);x.fillText('MIKA',0,18);
   x.restore();
 }
 function txt(s,X,Y,size,col,al='center'){x.font=`${size}px ${F}`;x.textAlign=al;x.fillStyle='rgba(0,0,0,.45)';x.fillText(s,X+2,Y+3);x.fillStyle=col;x.fillText(s,X,Y)}
@@ -313,7 +313,7 @@ function drawHud(){
   for(const p of timePops){x.globalAlpha=Math.min(1,p.life/20);txt(p.add?'إضافة':'خصم',W/2+(p.add?90:-90)+(p.o||0)*.5,262+(60-p.life)*.5,Math.min(44,26+Math.sqrt(p.sec/PEN)*3),p.add?'#5dff9e':'#ff4d6d');p.life--}x.globalAlpha=1;timePops=timePops.filter(p=>p.life>0);
   x.restore();
   x.save();zoomT();for(const q of pops){x.globalAlpha=Math.min(1,q.life/20);txt(q.txt,Math.max(110,Math.min(WW-110,q.x)),q.y-camY,28,q.col)}x.globalAlpha=1;x.restore();
-  x.save();x.translate(0,-PANEL_UP);/* طلعنا المربع اللي تحت فوق زراير LIVE Studio */
+  x.save();x.translate(W/2,H-PANEL_UP);x.scale(.78,.78);x.translate(-W/2,-H);/* طلعنا المربع اللي تحت فوق زراير LIVE Studio */
   const showBoard=showLegend&&Math.floor(performance.now()/10000)%2==1;
   if(showBoard){drawBoard()}
   else if(showLegend){
