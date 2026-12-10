@@ -71,7 +71,7 @@ function timeGift(units,key){if(state!='play')return;if(key){if(t-(lastKey[key]?
   flashT=t;flashAdd=units>0;timePops.push({life:60,o:(timePops.length%3-1)*70,sec,add:units>0})}
 function gap(h){return Math.min(70+h*0.03,125)}
 function fill(){while(topY>camY-450)topY=addPlat(topY)}
-const WW=Math.round(540/0.8),WALL=34,HUD_DY=110,PANEL_UP=70;
+const WW=Math.round(540/0.8),WALL=56,HUD_DY=110,PANEL_UP=70;
 function addPlat(y){
   const h=Math.max(0,(FLOOR-y)/10);
   const ny=y-(gap(h)*(.75+Math.random()*.35));
@@ -199,11 +199,13 @@ function drawBg(){
 /* الكاميرا بعيدة شوية: العالم كله بيتصغر حوالين نص الشاشة من تحت */
 const ZOOM=W/WW;/* العالم أعرض من الشاشة ومتصغر عليها بالظبط */function zoomT(){x.translate(0,H);x.scale(ZOOM,ZOOM);x.translate(0,-H)}
 function drawWalls(){
-  const top=H-H/ZOOM-10,off=((-camY*.6)%40+40)%40;
-  for(const side of[0,WW-34]){
-    x.fillStyle='#2a1752';x.fillRect(side,top,34,H-top);
-    for(let y=-40+off-Math.ceil(-top/40)*40;y<H;y+=40)for(let bx=side;bx<side+34;bx+=34){const sd=bx;x.fillStyle='#3b2270';x.fillRect(sd+2,y+2,30,17);x.fillRect(sd+2,y+22,14,16);x.fillRect(sd+18,y+22,14,16)}
-    x.fillStyle=side?'rgba(0,0,0,.35)':'rgba(255,255,255,.06)';x.fillRect(side?side:side+30,top,4,H-top);
+  /* جدران طوب عريضة بحافة نيون علشان تبان في اللايف */
+  const top=H-H/ZOOM-10,off=((-camY*.6)%44+44)%44;
+  for(const side of[0,WW-WALL]){
+    x.fillStyle='#24124a';x.fillRect(side,top,WALL,H-top);
+    for(let y=-44+off-Math.ceil(-top/44)*44;y<H;y+=44){x.fillStyle='#43288a';
+      x.fillRect(side+3,y+3,WALL-6,18);x.fillRect(side+3,y+25,WALL/2-5,16);x.fillRect(side+WALL/2+2,y+25,WALL/2-5,16)}
+    const ex=side?side:WALL-4;x.fillStyle='#3ff0ff';x.globalAlpha=.25;x.fillRect(ex-3,top,10,H-top);x.globalAlpha=1;x.fillRect(ex,top,4,H-top);
   }
 }
 function drawPlats(){
