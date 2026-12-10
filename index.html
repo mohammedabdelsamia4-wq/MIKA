@@ -86,7 +86,7 @@ function pop(txt,col){const n=pops.filter(p=>p.life>25).length;pops.push({txt,co
 /* الكنترول: ضغطات قصيرة من TikFinity أو ضغط مستمر بالإيد */
 /* ===== ربط مباشر مع TikFinity (Event API) ===== */
 const GMAP={};for(const g of GIFTS)GMAP[g.n.toLowerCase()]=g;
-let wsOK=false,likeAcc=0;const streak={};
+let wsOK=false,likeAcc=0,shareAcc=0;const streak={};
 /* قايمة أكتر 5 مساعدين وأكتر 5 مخربين (من أول Shift+R) */
 let board={};try{board=JSON.parse(localStorage.getItem('giftTowerBoard')||'{}')}catch(e){}
 let boardSaveT=0,rb={};function credit(d,u){if(!d||!u)return;const id=d.uniqueId||d.userId;if(!id)return;{const r=rb[id]||(rb[id]={n:'',h:0,s:0});r.n=(d.nickname||d.uniqueId||'').toString().slice(0,14);if(u>0)r.h+=u;else r.s-=u}
@@ -102,7 +102,7 @@ function onTF(m){const ev=m.event,d=m.data||{};
     if(d.giftType==1){const rc=d.repeatCount||1,prev=streak[k]||0;if(rc>prev)applyGift(d.giftName,rc-prev,d);streak[k]=rc;if(d.repeatEnd)delete streak[k]}
     else applyGift(d.giftName,d.repeatCount||1,d)}
   else if(ev=='like'){if(state=='play')credit(d,(d.likeCount||1)/100);likeAcc+=d.likeCount||1;while(likeAcc>=100){likeAcc-=100;timeGift(1,null)}}
-  else if(ev=='share'||(ev=='social'&&/share/i.test(d.displayType||''))){if(state=='play')credit(d,-1);timeGift(-1,null)}}
+  else if(ev=='share'||(ev=='social'&&/share/i.test(d.displayType||''))){/* 4 شير = وحدة خصم (قد 100 تكبيسة لنفس الشخص في نفس الوقت) */if(state=='play'){credit(d,-.25);shareAcc++;if(shareAcc>=4){shareAcc-=4;timeGift(-1,null)}}}}
 function connectTF(){let w;try{w=new WebSocket('ws://localhost:21213/')}catch(e){setTimeout(connectTF,3000);return}
   w.onopen=()=>wsOK=true;w.onclose=()=>{wsOK=false;setTimeout(connectTF,3000)};w.onerror=()=>{try{w.close()}catch(e){}};
   w.onmessage=e=>{try{onTF(JSON.parse(e.data))}catch(err){}}}
@@ -401,7 +401,7 @@ function drawHud(){
     row(GIFTS.filter(g=>g.u<0),H-156,'خصم','#ff3b5c');
     const wl=GIFTS.filter(g=>g.win||g.lose);
     wl.forEach((g,i)=>{const cx=i?W/2-110:W/2+110,im=GI[g.n];if(im)x.drawImage(im,cx+24,H-82,34,34);txt(g.ar+' = '+(g.win?'فوز':'خسارة'),cx-20,H-58,17,g.win?'#f5c542':'#ff3b5c')});
-    txt('كل 100 تكبيس = إضافة   •   كل شير = خصم',W/2,H-24,15,'#9aa4c2');
+    txt('كل 100 تكبيسة = إضافة   •   كل 4 شير = خصم',W/2,H-24,15,'#9aa4c2');
   }
   x.restore();
 }
