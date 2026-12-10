@@ -225,7 +225,7 @@ const MSP={};/* 3 أوضاع لميكا بتترسم مرة واحدة بالإ�
 function mikaSprite(k){if(MSP[k])return MSP[k];
   mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,MC.width,MC.height);mx.setTransform(MS,0,0,MS,MW/2*MS,(MH-8)*MS);paintMika(mx,k==1,k==2);
   const c=document.createElement('canvas');c.width=MC.width;c.height=MC.height;const g=c.getContext('2d');
-  g.filter=`drop-shadow(0 0 ${MS}px #0d0618) drop-shadow(0 0 ${MS*.8}px #0d0618) drop-shadow(0 ${3*MS}px ${4*MS}px rgba(0,0,0,.45))`;g.drawImage(MC,0,0);
+  g.filter=`drop-shadow(0 0 ${MS*.8}px #0d0618) drop-shadow(0 0 ${MS*1.2}px #ff5fa2) drop-shadow(0 0 ${MS*1.2}px #ff5fa2)`;g.drawImage(MC,0,0);
   return MSP[k]=c}
 function paintMika(x,up,fall){
   const E=(cx,cy,rx,ry,c,r=0)=>{x.fillStyle=c;x.beginPath();x.ellipse(cx,cy,rx,ry,r,0,7);x.fill()};
@@ -277,9 +277,9 @@ function drawPlayer(){
   if(pl.rocket>0){for(let i=0;i<3;i++){x.fillStyle=['#ffd34d','#ff7a3d','#ff3fa4'][i];x.beginPath();x.ellipse(0,8+i*9+Math.random()*4,10-i*3,9-i*2,0,0,7);x.fill()}}
   x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(0,0,18,4,0,0,7);x.fill();
   /* ميكا الكرتون */
-  const K=1.4;x.drawImage(mikaSprite(pl.vy<0?1:pl.vy>10?2:0),-MW/2*K,-(MH-8)*K,MW*K,MH*K);
+  const K=1.7;x.drawImage(mikaSprite(pl.vy<0?1:pl.vy>10?2:0),-MW/2*K,-(MH-8)*K,MW*K,MH*K);
   // الاسم
-  x.scale(pl.face,1);x.font=`bold 15px ${F}`;x.textAlign='center';x.fillStyle='#fff';x.strokeStyle='#e8262f';x.lineWidth=4;x.strokeText('MIKA',0,18);x.fillText('MIKA',0,18);
+  x.scale(pl.face,1);x.font=`bold 15px ${F}`;x.textAlign='center';x.fillStyle='#fff';x.strokeStyle='#e8262f';x.lineWidth=4;x.strokeText('MIKA',0,22);x.fillText('MIKA',0,22);
   x.restore();
 }
 function txt(s,X,Y,size,col,al='center'){x.font=`${size}px ${F}`;x.textAlign=al;x.fillStyle='rgba(0,0,0,.45)';x.fillText(s,X+2,Y+3);x.fillStyle=col;x.fillText(s,X,Y)}
