@@ -66,7 +66,7 @@ let NUDGE=2.5,STUN=40,PEN=1.7,timePops=[],lostSec=0,addedSec=0,flashAdd=false,fl
 /* زقّة صغيرة من الهدية: الطيار الآلي بيرجع يصلّحها بعد شوية */
 /* هدية وقت: موجب = إضافة، سالب = خصم. الوحدة = 1.7 ثانية */
 const lastKey={};
-function timeGift(units,key){if(state!='play')return;if(key){if(t-(lastKey[key]??-99)<15)return;lastKey[key]=t}const sec=Math.abs(units)*PEN;
+function timeGift(units,key){if(state!='play')return;if(key){if(t-(lastKey[key]??-99)<15)return;lastKey[key]=t}doTrick(units);const sec=Math.abs(units)*PEN;
   if(units<0){roundF+=sec*60;lostSec+=Math.abs(units)}else{roundF-=sec*60;addedSec+=units}
   flashT=t;flashAdd=units>0;timePops.push({life:60,o:(timePops.length%3-1)*70,sec,add:units>0})}
 function gap(h){return Math.min(70+h*0.03,125)}
@@ -297,13 +297,38 @@ function paintMika(x,up,fall){
   // حلق دهب
   x.strokeStyle='#d4a640';x.lineWidth=1.5;x.beginPath();x.arc(-13,-71,3,0,7);x.stroke();
 }
+/* حركات بهلوانية على قد قوة الهدية (شكل بس، مش بتغيّر اللعب) */
+let trick=null,sparks=[],shakeT=0;
+const TRICKS=[ // [أقل وحدات, اللفات, المدة بالفريم, نوع, اسم]
+  [30,4,96,'super','حركة أسطورية!'],[10,3,72,'twirl','لفّة ثلاثية!'],[5,2,52,'flip','دبل فليب!'],[1,1,34,'flip','']];
+function doTrick(u){
+  if(u>0){const d=TRICKS.find(k=>u>=k[0]);const lvl=TRICKS.indexOf(d);
+    if(trick&&trick.kind!='stumble'&&trick.lvl<=lvl&&trick.t<trick.dur*.6)return;/* حركة أقوى شغالة: كمّلها */
+    trick={kind:d[3],turns:d[1],dur:d[2],t:0,lvl};if(d[4])pop(d[4],lvl==0?'#f5c542':'#29e6ff');
+    if(lvl==0)shakeT=14;
+    const n=[60,34,18,8][lvl],cols=lvl==0?['#29e6ff','#f5c542','#fff','#ff3b9a']:['#29e6ff','#f5c542','#fff'];
+    for(let i=0;i<n;i++){const a=Math.random()*6.28,v=1.5+Math.random()*(lvl==0?7:4);sparks.push({x:pl.x,y:pl.y-50,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:40+Math.random()*30,c:cols[i%cols.length],r:1.5+Math.random()*2.5})}
+  }else{const m=-u;if(trick&&trick.kind!='stumble')return;
+    trick={kind:'stumble',dur:m>=30?80:m>=10?60:40,t:0,amp:m>=30?.5:m>=10?.35:.2,dizzy:m>=10};
+    for(let i=0;i<(m>=10?14:6);i++){const a=Math.random()*6.28;sparks.push({x:pl.x,y:pl.y-60,vx:Math.cos(a)*2,vy:Math.sin(a)*2,l:30,c:'#ff3b5c',r:2})}}
+}
+function drawSparks(){for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.97;p.l--;x.globalAlpha=Math.min(1,p.l/20);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y-camY,p.r,0,7);x.fill()}x.globalAlpha=1;sparks=sparks.filter(p=>p.l>0)}
 function drawPlayer(){
+  drawSparks();
   const s=pl.squash,sx=1+s*.25,sy=1-s*.25;
-  x.save();x.translate(pl.x,pl.y-camY+20);x.scale(sx*pl.face,sy);
+  x.save();x.translate(pl.x,pl.y-camY+20);
+  if(trick){const k=trick.t/trick.dur,e=1-Math.pow(1-k,3);x.translate(0,-62);
+    if(trick.kind=='stumble'){x.rotate(Math.sin(trick.t*.45)*trick.amp*(1-k));x.translate(Math.sin(trick.t*.9)*4*(1-k),0)}
+    else{x.rotate(-pl.face*e*trick.turns*Math.PI*2);if(trick.kind!='flip')x.scale(Math.cos(e*Math.PI*2*(trick.kind=='super'?3:2))*.35+.65+.0,1);if(trick.kind=='super'){const g=1+Math.sin(k*Math.PI)*.35;x.scale(g,g)}}
+    x.translate(0,62);
+    if(trick.kind=='super'&&trick.t%2==0)sparks.push({x:pl.x+(Math.random()-.5)*20,y:pl.y-40,vx:(Math.random()-.5),vy:2+Math.random()*2,l:28,c:Math.random()<.5?'#29e6ff':'#ff3b9a',r:3});
+    if(++trick.t>=trick.dur)trick=null}
+  x.scale(sx*pl.face,sy);
   if(pl.rocket>0){for(let i=0;i<3;i++){x.fillStyle=['#f5c542','#ff7a3d','#ff3b5c'][i];x.beginPath();x.ellipse(0,8+i*9+Math.random()*4,10-i*3,9-i*2,0,0,7);x.fill()}}
   x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(0,0,18,4,0,0,7);x.fill();
   /* ميكا الكرتون */
   const K=1.15;x.drawImage(mikaSprite(pl.vy<0?1:pl.vy>10?2:0),-MW/2*K,-(MH-8)*K,MW*K,MH*K);
+  if(trick&&trick.kind=='stumble'&&trick.dizzy){for(let i=0;i<3;i++){const a=trick.t*.15+i*2.09;x.fillStyle='#f5c542';x.font=`900 14px ${F}`;x.fillText('✦',Math.cos(a)*16,-128+Math.sin(a)*4)}}
   // الاسم
   x.scale(pl.face,1);x.font=`800 13px ${F}`;x.textAlign='center';x.lineJoin='round';x.fillStyle='#fff';x.strokeStyle='#0b0d14';x.lineWidth=4;x.strokeText('MIKA',0,18);x.fillText('MIKA',0,18);
   x.restore();
@@ -387,7 +412,7 @@ reset();
 let lastT=performance.now(),acc=0;
 (function loop(){const now=performance.now();acc+=Math.min(250,now-lastT);lastT=now;let n=0;while(acc>=1000/60&&n<8){update();acc-=1000/60;n++}x.setTransform(SC,0,0,SC,0,0);x.imageSmoothingQuality='high';{const og=x.createLinearGradient(0,0,0,H);og.addColorStop(0,'#05060c');og.addColorStop(1,'#140c1c');x.fillStyle=og;x.fillRect(0,0,W,H)}
   /* منطقة آمنة: اللعبة كلها متصغرة في النص علشان تيك توك بيقص الأطراف على الموبايلات الطويلة */
-  x.translate(W*(1-SAFE)/2,H*(1-SAFE)/2);x.scale(SAFE,SAFE);x.save();x.beginPath();x.rect(0,0,W,H);x.clip();drawBg();x.save();zoomT();drawWalls();drawPlats();drawPlayer();x.restore();drawHud();drawOverlay();x.restore();requestAnimationFrame(loop)})();
+  x.translate(W*(1-SAFE)/2+(shakeT>0?(Math.random()-.5)*shakeT*.6:0),H*(1-SAFE)/2+(shakeT>0?(Math.random()-.5)*shakeT*.6:0));if(shakeT>0)shakeT--;x.scale(SAFE,SAFE);x.save();x.beginPath();x.rect(0,0,W,H);x.clip();drawBg();x.save();zoomT();drawWalls();drawPlats();drawPlayer();x.restore();drawHud();drawOverlay();x.restore();requestAnimationFrame(loop)})();
 }
 </script>
 </body>
