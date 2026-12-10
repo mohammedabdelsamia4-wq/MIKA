@@ -112,7 +112,7 @@ addEventListener('keydown',e=>{
   if(e.code=='KeyH'){showLegend=!showLegend;return}
   if(e.code=='KeyT'){TARGET=TARGETS[(TARGETS.indexOf(TARGET)+1)%TARGETS.length];save();return}
   if(e.code=='KeyR'&&e.shiftKey){wins=0;losses=0;board={};try{localStorage.setItem('giftTowerBoard','{}')}catch(_){}save();return}
-  if(e.code=='KeyW'){if(state=='start')state='play';endRound(true,'ون كاملة بالهدية!');return}
+  if(e.code=='KeyW'){if(state=='start')state='play';endRound(true,'فوز بالهدية!');return}
   if(e.code=='KeyL'){if(state=='start')state='play';endRound(false,'جيم أوفر بالهدية!');return}
   if(state=='start')state='play';
   const first=!keys[e.code];keys[e.code]=true;
@@ -316,7 +316,7 @@ function drawHud(){
   txt('أعلى رقم: '+best+' م',W/2,124,22,'#f5c542');
   /* عداد الون والخسارة */
   rr(58,22,100,78,10);x.fillStyle='rgba(8,10,20,.72)';x.fill();x.strokeStyle='#f5c542';x.lineWidth=2;x.stroke();
-  txt('ون',108,50,20,'#f5c542');txt(String(wins),108,90,36,'#fff');
+  txt('فوز',108,50,20,'#f5c542');txt(String(wins),108,90,36,'#fff');
   rr(W-158,22,100,78,10);x.fillStyle='rgba(8,10,20,.72)';x.fill();x.strokeStyle='#ff3b5c';x.stroke();
   txt('خسارة',W-108,50,20,'#ff3b5c');txt(String(losses),W-108,90,36,'#fff');
   /* شريط الهدف */
@@ -348,7 +348,7 @@ function drawHud(){
     row(GIFTS.filter(g=>g.u>0),H-226,'إضافة','#3dffa0');
     row(GIFTS.filter(g=>g.u<0),H-156,'خصم','#ff3b5c');
     const wl=GIFTS.filter(g=>g.win||g.lose);
-    wl.forEach((g,i)=>{const cx=i?W/2-110:W/2+110,im=GI[g.n];if(im)x.drawImage(im,cx+24,H-82,34,34);txt(g.ar+' = '+(g.win?'ون':'خسارة'),cx-20,H-58,17,g.win?'#f5c542':'#ff3b5c')});
+    wl.forEach((g,i)=>{const cx=i?W/2-110:W/2+110,im=GI[g.n];if(im)x.drawImage(im,cx+24,H-82,34,34);txt(g.ar+' = '+(g.win?'فوز':'خسارة'),cx-20,H-58,17,g.win?'#f5c542':'#ff3b5c')});
     txt('كل 10 تكبيس = إضافة   •   كل شير = خصم',W/2,H-24,15,'#9aa4c2');
   }
   x.restore();
@@ -370,7 +370,7 @@ function drawOverlay(){
     x.fillStyle=state=='win'?'rgba(5,22,18,.78)':'rgba(24,4,10,.8)';x.fillRect(0,0,W,H);
     if(state=='win'){txt('فوز',W/2,400,110,'#f5c542');txt(endWhy,W/2,470,32,'#fff')}
     else{txt('جيم أوفر',W/2,400,96,'#ff3b5c');txt(endWhy,W/2,470,32,'#fff')}
-    txt('ون '+wins+'  •  خسارة '+losses,W/2,540,30,'#9aa4c2');
+    txt('فوز '+wins+'  •  خسارة '+losses,W/2,540,30,'#9aa4c2');
     txt('جولة جديدة بعد '+left,W/2,610,24,'#29e6ff');
     return;
   }
