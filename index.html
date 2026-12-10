@@ -236,56 +236,66 @@ function drawPlats(){
   }
 }
 /* رسم ميكا الكرتون (بيترسم في كانفس صغير بدقة عالية وبعدين يتحط بإطار) */
-const MC=document.createElement('canvas'),MS=5,MW=110,MH=110;MC.width=MW*MS;MC.height=MH*MS;const mx=MC.getContext('2d');
+const MC=document.createElement('canvas'),MS=5,MW=110,MH=124;MC.width=MW*MS;MC.height=MH*MS;const mx=MC.getContext('2d');
 const MSP={};/* 3 أوضاع لميكا بتترسم مرة واحدة بالإطار والضل */
 function mikaSprite(k){if(MSP[k])return MSP[k];
   mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,MC.width,MC.height);mx.setTransform(MS,0,0,MS,MW/2*MS,(MH-8)*MS);paintMika(mx,k==1,k==2);
   const c=document.createElement('canvas');c.width=MC.width;c.height=MC.height;const g=c.getContext('2d');
-  g.filter=`drop-shadow(0 0 ${MS*.8}px #0d0618) drop-shadow(0 0 ${MS*1.2}px #ff5fa2) drop-shadow(0 0 ${MS*1.2}px #ff5fa2)`;g.drawImage(MC,0,0);
+  g.filter=`drop-shadow(0 0 ${MS*.8}px #0d0618) drop-shadow(0 0 ${MS*1.1}px rgba(41,230,255,.55))`;g.drawImage(MC,0,0);
   return MSP[k]=c}
 function paintMika(x,up,fall){
+  /* ميكا بنسب أطول وملامح أنضج: نظرة واثقة وابتسامة جانبية */
   const E=(cx,cy,rx,ry,c,r=0)=>{x.fillStyle=c;x.beginPath();x.ellipse(cx,cy,rx,ry,r,0,7);x.fill()};
+  const P=(pts,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)x.lineTo(pts[i],pts[i+1]);x.closePath();x.fill()};
   x.lineCap='round';x.lineJoin='round';
-  // شعر بني ورا
-  x.fillStyle='#4a2616';x.beginPath();x.moveTo(-21,-66);x.quadraticCurveTo(-29,-50,-22,-42);x.quadraticCurveTo(0,-48,22,-42);x.quadraticCurveTo(29,-50,21,-66);x.closePath();x.fill();
-  // رجلين (جزمة بيضا)
-  E(-9,-4,9,5,'#f2f2f2');E(10,-4,9,5,'#f2f2f2');x.fillStyle='#1b1b22';x.fillRect(-12,-16,8,12);x.fillRect(5,-16,8,12);
-  // الهودي الأسود
-  x.fillStyle='#16121c';x.beginPath();x.moveTo(-18,-14);x.quadraticCurveTo(-21,-40,-11,-46);x.lineTo(11,-46);x.quadraticCurveTo(21,-40,18,-14);x.closePath();x.fill();
-  x.strokeStyle='#d4a640';x.lineWidth=1.5;x.beginPath();x.moveTo(-17,-20);x.lineTo(17,-20);x.stroke();
-  x.strokeStyle='#e8262f';x.lineWidth=1.5;x.beginPath();x.moveTo(-3,-44);x.lineTo(-4,-30);x.moveTo(3,-44);x.lineTo(4,-30);x.stroke();
-  // الإيدين: وهي طالعة واحدة بتشاور لفوق
-  x.strokeStyle='#16121c';x.lineWidth=7;x.lineCap='round';x.beginPath();
-  if(up){x.moveTo(-15,-40);x.lineTo(-24,-58);x.moveTo(15,-40);x.lineTo(24,-30)}else{x.moveTo(-15,-40);x.lineTo(-25,-28);x.moveTo(15,-40);x.lineTo(25,-28)}x.stroke();
-  E(up?-25:-26,up?-61:-26,4.5,4.5,'#f4f4f4');E(25,up?-28:-26,4.5,4.5,'#f4f4f4');
-  // سماعات حمرا على الرقبة
-  x.strokeStyle='#e8262f';x.lineWidth=3;x.beginPath();x.arc(0,-47,11,.15,Math.PI-.15);x.stroke();E(-11,-46,4,5,'#2a2a2a');E(11,-46,4,5,'#2a2a2a');
-  // الودان
-  E(-22,-83,11,13,'#9a95a3',-.4);E(22,-83,11,13,'#9a95a3',.4);E(-22,-83,6.5,8.5,'#f4a3b4',-.4);E(22,-83,6.5,8.5,'#f4a3b4',.4);
-  // الراس
-  E(0,-64,19,17,'#b9b4c0');E(3,-58,11,8,'#e4e0e8');
-  // الشماغ الأحمر والأبيض
-  x.save();x.beginPath();x.ellipse(0,-72,21,13,0,Math.PI,0);x.lineTo(21,-70);x.lineTo(-21,-70);x.closePath();x.clip();
-  x.fillStyle='#f6f1f1';x.fillRect(-22,-86,44,18);x.fillStyle='#d6202b';
-  for(let i=-22;i<22;i+=4)for(let j=-86;j<-68;j+=4)if(((i+j)/4|0)%2==0)x.fillRect(i,j,2.6,2.6);
+  const FUR='#a7a2b0',FUR2='#d9d5df',HAIR='#3b1f14';
+  // شعر طويل ورا الكتاف
+  x.fillStyle=HAIR;x.beginPath();x.moveTo(-15,-90);x.quadraticCurveTo(-24,-70,-19,-48);x.quadraticCurveTo(-8,-54,0,-56);x.quadraticCurveTo(10,-54,17,-50);x.quadraticCurveTo(22,-70,15,-90);x.closePath();x.fill();
+  // الرجلين: جينز غامق + كوتشي أسود بنعل نيون
+  const st=up?3:0;
+  x.fillStyle='#1d2433';x.beginPath();x.moveTo(-10,-32);x.lineTo(-11,-6+st);x.lineTo(-3,-6+st);x.lineTo(-1,-32);x.closePath();x.fill();
+  x.beginPath();x.moveTo(1,-32);x.lineTo(3,-6);x.lineTo(11,-6);x.lineTo(10,-32);x.closePath();x.fill();
+  E(-6,-4+st,8,4,'#0d0f14');E(8,-4,8,4,'#0d0f14');x.fillStyle='#29e6ff';x.fillRect(-14,-1.5+st,16,1.6);x.fillRect(0,-1.5,16,1.6);
+  // الهودي
+  x.fillStyle='#14161d';x.beginPath();x.moveTo(-13,-30);x.quadraticCurveTo(-16,-50,-12,-60);x.lineTo(12,-60);x.quadraticCurveTo(16,-50,13,-30);x.closePath();x.fill();
+  x.fillStyle='#0c0d12';x.fillRect(-13,-33,26,4);
+  x.strokeStyle='#d4a640';x.lineWidth=1.2;x.beginPath();x.moveTo(0,-58);x.lineTo(0,-34);x.stroke();
+  x.strokeStyle='#c81e2a';x.lineWidth=1.1;x.beginPath();x.moveTo(-3,-58);x.lineTo(-4,-49);x.moveTo(3,-58);x.lineTo(4,-49);x.stroke();
+  // الإيدين: وهي طالعة بتشاور لفوق بثقة
+  x.strokeStyle='#14161d';x.lineWidth=6;x.beginPath();
+  if(up){x.moveTo(-11,-56);x.lineTo(-19,-74);x.moveTo(11,-56);x.lineTo(17,-38)}else{x.moveTo(-11,-56);x.lineTo(-17,-36);x.moveTo(11,-56);x.lineTo(17,-36)}x.stroke();
+  E(up?-20:-17,up?-77:-34,3.2,3.4,FUR2);E(17,up?-36:-34,3.2,3.4,FUR2);
+  if(up){x.strokeStyle=FUR2;x.lineWidth=2;x.beginPath();x.moveTo(-20,-79);x.lineTo(-21,-84);x.stroke()}
+  // سماعات حول الرقبة
+  x.strokeStyle='#c81e2a';x.lineWidth=2.4;x.beginPath();x.arc(0,-61,9,.2,Math.PI-.2);x.stroke();E(-9,-60,3,3.8,'#22252e');E(9,-60,3,3.8,'#22252e');
+  // الودان (أصغر)
+  E(-15,-97,8,9.5,FUR,-.35);E(15,-97,8,9.5,FUR,.35);E(-15,-97,4.5,6,'#c98a97',-.35);E(15,-97,4.5,6,'#c98a97',.35);
+  // الراس والبوز
+  E(0,-80,15,14,FUR);E(5,-74,8.5,6,FUR2);
+  // الشماغ
+  x.save();x.beginPath();x.ellipse(0,-86,17,11,0,Math.PI,0);x.lineTo(17,-84);x.lineTo(-17,-84);x.closePath();x.clip();
+  x.fillStyle='#f3eeee';x.fillRect(-18,-98,36,15);x.fillStyle='#b51a24';
+  for(let i=-18;i<18;i+=3.4)for(let j=-98;j<-83;j+=3.4)if(((i+j)/3.4|0)%2==0)x.fillRect(i,j,2.2,2.2);
   x.restore();
-  x.fillStyle='#d6202b';x.beginPath();x.moveTo(-20,-71);x.quadraticCurveTo(-30,-60,-26,-46+(fall?-4:0));x.lineTo(-21,-50);x.quadraticCurveTo(-23,-60,-15,-69);x.closePath();x.fill();
-  x.fillStyle='#e0b53a';x.beginPath();x.arc(7,-82,2.2,0,7);x.fill();
-  // خصلة شعر على الجبهة
-  x.fillStyle='#4a2616';x.beginPath();x.moveTo(-17,-70);x.quadraticCurveTo(-6,-73,0,-66);x.quadraticCurveTo(-8,-68,-16,-63);x.closePath();x.fill();
-  // العينين برموش
-  const ey=-64;E(-4,ey,4.6,5.6,'#fff');E(10,ey,4.6,5.6,'#fff');
-  E(-3,ey+(fall?-1:0.5),3,3.6,'#6b3a1c');E(11,ey+(fall?-1:0.5),3,3.6,'#6b3a1c');E(-3,ey+.5,1.5,1.8,'#120a06');E(11,ey+.5,1.5,1.8,'#120a06');
-  E(-2,ey-1,1,1,'#fff');E(12,ey-1,1,1,'#fff');
-  x.strokeStyle='#120a06';x.lineWidth=1.6;x.beginPath();x.moveTo(-9,ey-5);x.quadraticCurveTo(-4,ey-8,1,ey-6);x.moveTo(5,ey-6);x.quadraticCurveTo(10,ey-8,15,ey-5);x.stroke();
-  x.beginPath();x.moveTo(-8,ey-9);x.quadraticCurveTo(-4,ey-12,0,ey-10);x.moveTo(6,ey-10);x.quadraticCurveTo(10,ey-12,14,ey-9);x.lineWidth=1.3;x.strokeStyle='#3a2216';x.stroke();
-  // المناخير والبق والخدود
-  E(8,-57,2.6,2,'#f47a96');
-  x.globalAlpha=.45;E(-9,-56,4,2.4,'#ff7b8a');E(16,-56,3,2.2,'#ff7b8a');x.globalAlpha=1;
-  x.strokeStyle='#8a2a3a';x.lineWidth=1.6;x.beginPath();if(fall)x.arc(6,-51,2.6,0,7);else x.arc(6,-54,4,.4,Math.PI-.6);x.stroke();
-  x.strokeStyle='rgba(60,40,50,.5)';x.lineWidth=.8;x.beginPath();x.moveTo(12,-56);x.lineTo(22,-58);x.moveTo(12,-55);x.lineTo(22,-54);x.stroke();
+  x.fillStyle='#b51a24';x.beginPath();x.moveTo(-16,-85);x.quadraticCurveTo(-25,-72,-21,-56+(fall?-4:0));x.lineTo(-17,-60);x.quadraticCurveTo(-19,-72,-11,-83);x.closePath();x.fill();
+  x.fillStyle='#d4a640';x.beginPath();x.arc(6,-94,1.8,0,7);x.fill();
+  // غُرّة
+  x.fillStyle=HAIR;x.beginPath();x.moveTo(-14,-85);x.quadraticCurveTo(-4,-88,2,-82);x.quadraticCurveTo(-6,-83,-13,-78);x.closePath();x.fill();
+  // العينين: لوزي بنص جفن وكحل
+  const ey=-80,ok=fall?1:0;
+  for(const [cx,w] of [[-2,4.2],[10,4]]){
+    x.fillStyle='#f4f1ec';x.beginPath();x.ellipse(cx,ey,w,ok?3.4:2.4,0,0,7);x.fill();
+    E(cx+.8,ey+.2,2.1,ok?2.6:2.1,'#b8772a');E(cx+.8,ey+.2,1,1.3,'#140a05');E(cx+1.4,ey-.6,.6,.6,'#fff');
+    x.fillStyle=FUR;if(!ok)x.fillRect(cx-w-.5,ey-3.6,w*2+1,1.8);
+    x.strokeStyle='#120a06';x.lineWidth=1.3;x.beginPath();x.moveTo(cx-w,ey-(ok?1.5:.6));x.quadraticCurveTo(cx,ey-(ok?4:2.6),cx+w+2,ey-1.6);x.stroke();
+  }
+  x.strokeStyle='#120a06';x.lineWidth=1.1;x.beginPath();x.moveTo(-6,-86);x.quadraticCurveTo(-2,-88,2,-86.5);x.moveTo(7,-86.5);x.quadraticCurveTo(11,-88.5,15,-86);x.stroke();
+  // المناخير والابتسامة الجانبية
+  E(12,-75,1.8,1.4,'#7a3a48');
+  x.strokeStyle='#5a2430';x.lineWidth=1.3;x.beginPath();if(fall){x.ellipse(7,-69,2,1.6,0,0,7)}else{x.moveTo(3,-70);x.quadraticCurveTo(7,-68.5,11,-71)}x.stroke();
+  x.strokeStyle='rgba(40,30,40,.45)';x.lineWidth=.7;x.beginPath();x.moveTo(13,-73);x.lineTo(21,-75);x.moveTo(13,-72);x.lineTo(21,-71.5);x.stroke();
   // حلق دهب
-  x.strokeStyle='#e0b53a';x.lineWidth=1.8;x.beginPath();x.arc(-17,-55,3.5,0,7);x.stroke();
+  x.strokeStyle='#d4a640';x.lineWidth=1.5;x.beginPath();x.arc(-13,-71,3,0,7);x.stroke();
 }
 function drawPlayer(){
   const s=pl.squash,sx=1+s*.25,sy=1-s*.25;
@@ -293,9 +303,9 @@ function drawPlayer(){
   if(pl.rocket>0){for(let i=0;i<3;i++){x.fillStyle=['#f5c542','#ff7a3d','#ff3b5c'][i];x.beginPath();x.ellipse(0,8+i*9+Math.random()*4,10-i*3,9-i*2,0,0,7);x.fill()}}
   x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(0,0,18,4,0,0,7);x.fill();
   /* ميكا الكرتون */
-  const K=1.25;x.drawImage(mikaSprite(pl.vy<0?1:pl.vy>10?2:0),-MW/2*K,-(MH-8)*K,MW*K,MH*K);
+  const K=1.15;x.drawImage(mikaSprite(pl.vy<0?1:pl.vy>10?2:0),-MW/2*K,-(MH-8)*K,MW*K,MH*K);
   // الاسم
-  x.scale(pl.face,1);x.font=`bold 15px ${F}`;x.textAlign='center';x.fillStyle='#fff';x.strokeStyle='#e8262f';x.lineWidth=4;x.strokeText('MIKA',0,18);x.fillText('MIKA',0,18);
+  x.scale(pl.face,1);x.font=`800 13px ${F}`;x.textAlign='center';x.lineJoin='round';x.fillStyle='#fff';x.strokeStyle='#0b0d14';x.lineWidth=4;x.strokeText('MIKA',0,18);x.fillText('MIKA',0,18);
   x.restore();
 }
 function txt(s,X,Y,size,col,al='center'){x.font=`800 ${size}px ${F}`;x.textAlign=al;x.fillStyle='rgba(0,0,0,.55)';x.fillText(s,X+1.5,Y+2);x.fillStyle=col;x.fillText(s,X,Y)}
