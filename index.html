@@ -387,10 +387,10 @@ function drawHud(){
   if(fl){rr(W/2-180,160,180,40,14);x.fillStyle=flashAdd?'rgba(93,255,158,.3)':'rgba(255,77,109,.35)';x.fill()}
   txt('الوقت '+mm+':'+String(ss).padStart(2,'0'),W/2-90,190,fl?30:26,fl?fc:(ms<30000&&t%30<15)?'#ff3b5c':'#fff');
   /* عدادين عكس بعض */
-  txt('إضافة: '+addedSec,W/2+90,226,20,'#7dffc0');
-  txt('خصم: '+lostSec,W/2-90,226,20,'#ff8095');
+  txt('مساعدة: '+addedSec,W/2+90,226,20,'#7dffc0');
+  txt('تخريب: '+lostSec,W/2-90,226,20,'#ff8095');
   x.beginPath();x.arc(W-30,30,7,0,7);x.fillStyle=wsOK?'#3dff8a':'#ff3b5c';x.fill();
-  for(const p of timePops){x.globalAlpha=Math.min(1,p.life/20);txt(p.add?'إضافة':'خصم',W/2+(p.add?90:-90)+(p.o||0)*.5,262+(60-p.life)*.5,Math.min(44,26+Math.sqrt(p.sec/PEN)*3),p.add?'#3dffa0':'#ff3b5c');p.life--}x.globalAlpha=1;timePops=timePops.filter(p=>p.life>0);
+  for(const p of timePops){x.globalAlpha=Math.min(1,p.life/20);txt(p.add?'مساعدة':'تخريب',W/2+(p.add?90:-90)+(p.o||0)*.5,262+(60-p.life)*.5,Math.min(44,26+Math.sqrt(p.sec/PEN)*3),p.add?'#3dffa0':'#ff3b5c');p.life--}x.globalAlpha=1;timePops=timePops.filter(p=>p.life>0);
   if(flash){const k=flash.t/30;const vg=x.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);vg.addColorStop(0,`rgba(${flash.c},${flash.a*.25*(1-k)})`);vg.addColorStop(1,`rgba(${flash.c},${flash.a*(1-k)})`);x.save();x.translate(0,-HUD_DY);x.fillStyle=vg;x.fillRect(0,0,W,H);x.restore();if(++flash.t>=30)flash=null}
   if(banner){const k=banner.t/90,a=k<.15?k/.15:k>.75?(1-k)/.25:1,sc=1+(k<.15?(1-k/.15)*.6:0);x.save();x.globalAlpha=Math.max(0,a);x.translate(W/2,480);x.scale(sc,sc);
     const c=banner.col||'#fff',fs=[66,56,48,42][banner.lvl];
@@ -405,11 +405,11 @@ function drawHud(){
     rr(14,H-232,W-28,218,12);x.fillStyle='rgba(8,10,20,.28)';x.fill();
     const row=(list,y,label,col)=>{txt(label,W-44,y+34,20,col);list.forEach((g,i)=>{const cx=W-96-(i+.5)*((W-110)/4),im=GI[g.n];
       if(im)x.drawImage(im,cx-22,y,44,44);txt(g.ar,cx,y+(im?60:30),13,'#fff')})};
-    row(GIFTS.filter(g=>g.u>0),H-226,'إضافة','#3dffa0');
-    row(GIFTS.filter(g=>g.u<0),H-156,'خصم','#ff3b5c');
+    row(GIFTS.filter(g=>g.u>0),H-226,'مساعدة','#3dffa0');
+    row(GIFTS.filter(g=>g.u<0),H-156,'تخريب','#ff3b5c');
     const wl=GIFTS.filter(g=>g.win||g.lose);
     wl.forEach((g,i)=>{const cx=i?W/2-110:W/2+110,im=GI[g.n];if(im)x.drawImage(im,cx+24,H-82,34,34);txt(g.ar+' = '+(g.win?'فوز':'خسارة'),cx-20,H-58,17,g.win?'#f5c542':'#ff3b5c')});
-    txt('كل 4 شير = إضافة   •   كل 100 تكبيسة = خصم',W/2,H-24,15,'#9aa4c2');
+    txt('الشير = مساعدة   •   التكبيس = تخريب',W/2,H-24,15,'#9aa4c2');
   }
   x.restore();
 }
