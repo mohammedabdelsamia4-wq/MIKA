@@ -22,6 +22,8 @@ canvas{display:block;height:100vh;max-width:100vw;aspect-ratio:9/16;outline:none
 <body>
 <canvas id="c" width="540" height="960" tabindex="0" aria-label="لعبة برج ميكا"></canvas>
 <script>
+var BETA_PXM=3.0,BETA_MPU=56;
+const BETA=false;
 const TEST=/test/i.test(location.pathname)||new URLSearchParams(location.search).has('test');
 const SOLO=/solo/i.test(location.pathname)||new URLSearchParams(location.search).has('solo');let sdir=0;
 
@@ -60,26 +62,27 @@ function save(){try{localStorage.setItem((SOLO?'soloBest':'giftTowerBest'),best)
 function endRound(win,why){if(state!='play')return;state=win?'win':'lose';endAt=performance.now();endWhy=why;if(win){wins++;for(let i=0;i<160;i++)confetti.push({x:W/2,y:H*.45,vx:(Math.random()-.5)*16,vy:-Math.random()*18-4,c:['#f5c542','#29e6ff','#ff3b5c','#fff'][i%4],r:Math.random()*6})}else losses++;save()}
 for(let i=0;i<90;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,p:Math.random()*.5+.15});
 
-function reset(){goY=null;fx={ghost:0,freeze:0,slip:0,fog:0,shield:0,sup:0,knock:0};rb={};zoneShown=0;fw=[];
+function reset(){summitT=0;groundT=0;rBest=0;summitPlaced=false;goY=null;fx={ghost:0,freeze:0,slip:0,fog:0,shield:0,sup:0,knock:0};rb={};zoneShown=0;fw=[];
   pl={x:WW/2,y:FLOOR-40,vx:0,vy:JUMP,face:1,squash:0,rocket:0};
   plats=[{x:0,y:FLOOR,w:WW,type:'base',dx:0,broken:0}];
   camY=0;topY=FLOOR;fallFrom=pl.y;lastLandY=FLOOR;peakY=pl.y;peakAt=t;roundF=0;lostSec=0;addedSec=0;timePops=[];PXM=PXM0*(0.9+Math.random()*0.2);/* حظ الجولة */fill();
 }
-let PXM0=2.3,PXM=2.3,roundF=0,peakY=1e9,peakAt=0;const hOf=y=>Math.max(0,Math.floor((FLOOR-y)/PXM));
+let summitT=0,groundT=0,rBest=0;
+let PXM0=BETA?BETA_PXM:2.3,PXM=PXM0,roundF=0,peakY=1e9,peakAt=0;const hOf=y=>Math.max(0,Math.floor((FLOOR-y)/PXM));
 let NUDGE=2.5,STUN=40,PEN=3.2,timePops=[],lostSec=0,addedSec=0,flashAdd=false,flashT=-99,stunUntil=0,homeY=0;const lastNudge={1:-99,'-1':-99};
 /* زقّة صغيرة من الهدية: الطيار الآلي بيرجع يصلّحها بعد شوية */
 /* هدية وقت: موجب = إضافة، سالب = خصم. الوحدة = 1.7 ثانية */
 const lastKey={};
 /* ===== تأثيرات الهدايا على اللعب نفسه ===== */
 let fx={ghost:0,freeze:0,slip:0,fog:0,shield:0,sup:0,knock:0},lastWho='',goY=null;
-const MPU=160,SAB_KNEE=85,SAB_MULT=2;/* بعد 85 وحدة تخريب صافي في الجولة كل وحدة بتتحسب بضعفها *//* كل وحدة = 170 متر طلوع أو وقعة (حوالي 3.2 ثانية طلوع) */
+const MPU=BETA?BETA_MPU:160,SAB_KNEE=85,SAB_MULT=2;/* بعد 85 وحدة تخريب صافي في الجولة كل وحدة بتتحسب بضعفها *//* كل وحدة = 170 متر طلوع أو وقعة (حوالي 3.2 ثانية طلوع) */
 const HELPFX=[['دفعة!',12],['نطات خارقة!',30],['درع حماية!',45],['جت باك!',110]];
 const SABFX=[['خبطة!',14],['تجميد!',0],['ضباب!',34],['زلزال!',64]];
 function tierOf(u){u=Math.abs(u);return u>=30?3:u>=10?2:u>=5?1:0}
 function giftFX(u){
   const tr=tierOf(u),who=lastWho;lastWho='';
   if(u>0){const [nm,rk]=HELPFX[tr];
-    goY=Math.min(goY??pl.y,pl.y)-u*MPU*PXM;pl.rocket=Math.max(pl.rocket,rk);fx.ghost=0;fx.knock=0;fx.freeze=0;
+    goY=Math.max(FLOOR-20-TARGET*PXM-30,Math.min(goY??pl.y,pl.y)-u*MPU*PXM);pl.rocket=Math.max(pl.rocket,rk);fx.ghost=0;fx.knock=0;fx.freeze=0;
     if(tr>=1)fx.sup=Math.max(fx.sup,600);            /* نطات أعلى 10 ثواني */
     if(tr>=2)fx.shield=Math.max(fx.shield,1200);     /* درع 20 ثانية بيصد أول تخريب */
     if(tr==3){fx.fog=0;fx.slip=0}
@@ -102,12 +105,16 @@ function timeGift(units,key){if(state!='play')return;if(key){if(t-(lastKey[key]?
 function gap(h){return Math.min(70+h*0.03,125)}
 function fill(){while(topY>camY-450)topY=addPlat(topY)}
 const WW=Math.round(540/0.8),WALL=56,HUD_DY=45,PANEL_UP=0,PANEL_TOP=292,SAFE=0.8;
+let summitPlaced=false;
 function addPlat(y){
+  const topLine=FLOOR-20-TARGET*PXM;if(summitPlaced)return -1e9;
   const h=Math.max(0,(FLOOR-y)/10);
-  const ny=y-(gap(h)*(.75+Math.random()*.35));
+  let ny=y-(gap(h)*(.75+Math.random()*.35));
+  if(ny<=topLine+40){summitPlaced=true;plats.push({x:WALL,y:topLine+20,w:WW-2*WALL,type:'top',dx:0,broken:0});return -1e9}
   const w=Math.max(70,130-h*0.04)*(.8+Math.random()*.4);
   let type='n';const r=Math.random();
-  if(h>120&&r<.22)type='m';else if(h>250&&r<.29)type='b';
+  const hz=BETA?Math.min(1,h/4000):0;/* نسخة التجربة: البرج يصعب مع الطلوع */
+  if(h>120&&r<.22+hz*.14)type='m';else if(h>250&&r<.29+hz*.16)type='b';
   plats.push({x:WALL+Math.random()*(WW-2*WALL-w),y:ny,w,type,dx:type=='m'?(Math.random()<.5?-1.6:1.6):0,broken:0});
   return ny;
 }
@@ -205,7 +212,7 @@ function update(){
   if(fx.slip>0)pl.vx+=(Math.random()-.5)*2.2;
   /* شبكة أمان: لو بيقع أكتر من 3 درجات تقريباً من غير زقّة، ياخد دفعة */
   if(!SOLO&&!(fx.knock>0)&&pl.vy>6&&t>=stunUntil&&pl.y-fallFrom>320){pl.vy=-19;fallFrom=pl.y;pl.tgt=null;pop('دفعة!','#3dffa0')}
-  if(pl.y<peakY-30){peakY=pl.y;peakAt=t}else if(!SOLO&&!(fx.knock>0)&&t-peakAt>180){pl.vy=-21;pl.vx+=(WW/2-pl.x)*.02;stunUntil=0;pl.tgt=null;peakAt=t;peakY=pl.y;pop('دفعة!','#3dffa0')}
+  if(pl.y<peakY-30){peakY=pl.y;peakAt=t}else if(!SOLO&&!(fx.knock>0)&&!summitPlaced&&t-peakAt>180){pl.vy=-21;pl.vx+=(WW/2-pl.x)*.02;stunUntil=0;pl.tgt=null;peakAt=t;peakY=pl.y;pop('دفعة!','#3dffa0')}
   pl.vx*=.94;pl.x+=pl.vx;
   /* الشخصية جوه البرج بين الحيطتين */
   if(pl.x<WALL+19){pl.x=WALL+19;pl.vx=Math.abs(pl.vx)*.3}if(pl.x>WW-WALL-19){pl.x=WW-WALL-19;pl.vx=-Math.abs(pl.vx)*.3}
@@ -230,8 +237,10 @@ function update(){
   fill();
   const h=hOf(pl.y);if(h>best){best=h;if(t%30==0)save()}
   roundF++;
-  if(h>=TARGET)endRound(true,'وصل لـ '+TARGET+' م!');
-  else if(roundF>=ROUND)endRound(false,'خلصت الـ 10 دقايق ووصل لـ '+h+' م');
+  /* مفيش تايمر: فوز = 10 ثواني على القمة، خسارة = 10 ثواني على الأرض أو القلب بالإيد */
+  rBest=Math.max(rBest,h);
+  if(h>=TARGET-5){summitT++;groundT=0;if(summitT>=600)endRound(true,'ثبتت على القمة 10 ثواني!')}else summitT=0;
+  if(rBest>500&&h<=250){groundT++;if(groundT>=600)endRound(false,'فضلت على الأرض 10 ثواني')}else groundT=Math.max(0,groundT-3);/* منطقة الأرض = أول 250 متر، والعداد بيقل تدريجي لو طلعت منها */
   for(const q of pops){q.y-=1.2;q.life--}pops=pops.filter(q=>q.life>0);
 }
 
@@ -296,10 +305,10 @@ function drawWalls(){
 function drawPlats(){
   for(const p of plats){
     const sy=p.y-camY;if(sy<-30||sy>H+30)continue;
-    const col=p.type=='base'?'#f5c542':p.type=='m'?'#ff3b9a':p.type=='b'?'#ffb020':'#29e6ff';
+    const col=p.type=='base'||p.type=='top'?'#f5c542':p.type=='m'?'#ff3b9a':p.type=='b'?'#ffb020':'#29e6ff';
     x.save();
     if(p.broken){const k=Math.min(1,p.broken/30);x.globalAlpha=p.broken>240?(p.broken-240)/60:1-k;x.translate(0,p.broken>240?0:k*60)}
-    const pim=p.type=='m'?PIMG.m:p.type=='b'?PIMG.b:PIMG.n;if(p.type!='base'&&okI(pim)){plat3(pim,p.x-6,sy-4,p.w+12,24);x.restore();continue}
+    const pim=p.type=='m'?PIMG.m:p.type=='b'?PIMG.b:PIMG.n;if(p.type!='base'&&p.type!='top'&&okI(pim)){plat3(pim,p.x-6,sy-4,p.w+12,24);x.restore();continue}
     const ga=x.globalAlpha;x.globalAlpha=ga*.12;rr(p.x-8,sy-6,p.w+16,30,12);x.fillStyle=col;x.fill();x.globalAlpha=ga*.3;rr(p.x-3,sy-3,p.w+6,20,8);x.fillStyle=col;x.fill();x.globalAlpha=ga;/* إضاءة تحت الدرجة */
     const mg=x.createLinearGradient(0,sy,0,sy+14);mg.addColorStop(0,'#2b3245');mg.addColorStop(1,'#10141f');rr(p.x,sy,p.w,14,4);x.fillStyle=mg;x.fill();
     x.fillStyle=col;if(p.type=='b'){for(let i=p.x+3;i<p.x+p.w-6;i+=10)x.fillRect(i,sy,6,3)}else rr(p.x,sy,p.w,4,2),x.fill();
@@ -435,19 +444,20 @@ function drawHud(){
   const pr=Math.min(1,hOf(pl.y)/TARGET);
   rr(70,140,W-140,16,8);x.fillStyle='rgba(8,10,20,.72)';x.fill();
   if(pr>0){rr(W-70-(W-140)*pr,140,(W-140)*pr,16,8);x.fillStyle='#29e6ff';x.fill()}
-  const ms=Math.max(0,ROUND-roundF)/60*1000,mm=Math.floor(ms/60000),ss=Math.floor(ms/1000)%60;
+  const ms=roundF/60*1000,mm=Math.floor(ms/60000),ss=Math.floor(ms/1000)%60;
   txt('الهدف: '+TARGET+' م',W/2+90,184,20,'#9aa4c2');
   /* الوقت: بيومض أحمر مع كل خصم */
   const fl=t-flashT<20;
   const fc=flashAdd?'#3dffa0':'#ff3b5c';
   if(fl){rr(W/2-180,160,180,40,14);x.fillStyle=flashAdd?'rgba(93,255,158,.3)':'rgba(255,77,109,.35)';x.fill()}
-  txt('الوقت '+mm+':'+String(ss).padStart(2,'0'),W/2-90,190,fl?30:26,fl?fc:(ms<30000&&t%30<15)?'#ff3b5c':'#fff');
+  txt('مدة الجولة '+mm+':'+String(ss).padStart(2,'0'),W/2-90,190,fl?28:24,fl?fc:'#fff');
   /* عدادين عكس بعض */
   if(!SOLO)txt('مساعدة: '+addedSec,W/2+90,226,20,'#7dffc0');
   if(!SOLO)txt('تخريب: '+lostSec,W/2-90,226,20,'#ff8095');
   x.beginPath();x.arc(W-30,30,7,0,7);x.fillStyle=wsOK?'#3dff8a':'#ff3b5c';x.fill();
   for(const p of timePops){x.globalAlpha=Math.min(1,p.life/20);txt(p.add?'مساعدة':'تخريب',W/2+(p.add?90:-90)+(p.o||0)*.5,262+(60-p.life)*.5,Math.min(44,26+Math.sqrt(p.sec/PEN)*3),p.add?'#3dffa0':'#ff3b5c');p.life--}x.globalAlpha=1;timePops=timePops.filter(p=>p.life>0);
   if(flash){const k=flash.t/30;const vg=x.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);vg.addColorStop(0,`rgba(${flash.c},${flash.a*.25*(1-k)})`);vg.addColorStop(1,`rgba(${flash.c},${flash.a*(1-k)})`);x.save();x.translate(0,-HUD_DY);x.fillStyle=vg;x.fillRect(0,0,W,H);x.restore();if(++flash.t>=30)flash=null}
+  if(summitT>0||groundT>0){const top=summitT>0,n=Math.ceil((600-(top?summitT:groundT))/60),pul=1+Math.sin(t*.3)*.04;x.save();x.translate(W/2,400);x.scale(pul,pul);rr(-170,-52,340,84,16);x.fillStyle=top?'rgba(60,45,5,.82)':'rgba(60,5,15,.82)';x.fill();x.strokeStyle=top?'#f5c542':'#ff3b5c';x.lineWidth=3;x.stroke();x.font=`900 30px ${F}`;x.textAlign='center';x.fillStyle=top?'#f5c542':'#ff3b5c';x.fillText(top?'على القمة! ثبّتوها':'على الأرض! ساعدوها',0,-14);x.font=`900 34px ${F}`;x.fillStyle='#fff';x.fillText(n+' ثواني',0,24);x.restore()}
   if(banner){const k=banner.t/90,a=k<.15?k/.15:k>.75?(1-k)/.25:1,sc=1+(k<.15?(1-k/.15)*.6:0);x.save();x.globalAlpha=Math.max(0,a);x.translate(W/2,480);x.scale(sc,sc);
     const c=banner.col||'#fff',fs=[66,56,48,42][banner.lvl];
     x.font=`900 ${fs}px ${F}`;x.textAlign='center';x.lineJoin='round';x.lineWidth=10;x.strokeStyle='rgba(5,6,12,.85)';x.strokeText(banner.txt,0,0);x.fillStyle=c;x.fillText(banner.txt,0,0);if(banner.sub){x.font=`800 26px ${F}`;x.lineWidth=7;x.strokeText(banner.sub,0,42);x.fillStyle='#ffffff';x.fillText(banner.sub,0,42)}x.restore();if(++banner.t>=90)banner=null}
@@ -515,7 +525,7 @@ function drawOverlay(){
   x.fillStyle='rgba(5,6,12,.84)';x.fillRect(0,0,W,H);
   portrait(W/2,250,120,1);
   txt('برج ميكا',W/2,450,72,'#f5c542');
-  txt('تحدي 20,000 متر في 10 دقايق',W/2,510,28,'#fff');
+  txt('الهدف: القمة 20,000 متر',W/2,510,28,'#fff');
   if(SOLO){txt('اضغط أي زرار أو المس الشاشة للبدء',W/2,600,24,'#29e6ff');txt('← → أو A / D  •  في الموبايل: المس يمين أو شمال',W/2,645,18,'#9aa4c2')}
   else txt('بتبدأ بعد '+Math.max(0,10-Math.floor(performance.now()/1000))+' ثواني',W/2,600,26,'#29e6ff');
   txt('F أو دبل كليك = شاشة كاملة',W/2,SOLO?690:650,18,'#6b7591');
