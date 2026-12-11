@@ -70,7 +70,7 @@ let NUDGE=2.5,STUN=40,PEN=3.2,timePops=[],lostSec=0,addedSec=0,flashAdd=false,fl
 const lastKey={};
 /* ===== تأثيرات الهدايا على اللعب نفسه ===== */
 let fx={ghost:0,freeze:0,slip:0,fog:0,shield:0,sup:0,knock:0},lastWho='',goY=null;
-const MPU=170;/* كل وحدة = 170 متر طلوع أو وقعة (حوالي 3.2 ثانية طلوع) */
+const MPU=160,SAB_KNEE=85,SAB_MULT=2;/* بعد 85 وحدة تخريب صافي في الجولة كل وحدة بتتحسب بضعفها *//* كل وحدة = 170 متر طلوع أو وقعة (حوالي 3.2 ثانية طلوع) */
 const HELPFX=[['دفعة!',12],['نطات خارقة!',30],['درع حماية!',45],['جت باك!',110]];
 const SABFX=[['خبطة!',14],['تجميد!',0],['ضباب!',34],['زلزال!',64]];
 function tierOf(u){u=Math.abs(u);return u>=30?3:u>=10?2:u>=5?1:0}
@@ -85,7 +85,8 @@ function giftFX(u){
   }else{
     if(fx.shield>0){fx.shield=0;return {txt:'الدرع صدّ التخريب!',sub:who,col:'#29e6ff',blocked:true}}
     const [nm,gh]=SABFX[tr];pl.rocket=0;
-    goY=Math.min(FLOOR-40,Math.max(goY??pl.y,pl.y)+(-u)*MPU*PXM);fx.knock=120;
+    let net=lostSec-addedSec,eff=0;for(let i=0;i<-u;i++){eff+=net>=SAB_KNEE?SAB_MULT:1;net++}
+    goY=Math.min(FLOOR-40,Math.max(goY??pl.y,pl.y)+eff*MPU*PXM);fx.knock=120;
     if(tr==1){fx.freeze=150;fx.knock=200}              /* متجمدة 2.5 ثانية */
     if(tr==2)fx.fog=600;                               /* ضباب 10 ثواني */
     if(tr==3){fx.slip=480;fx.fog=Math.max(fx.fog,240)} /* زلزال: زحلقة 8 ثواني */
