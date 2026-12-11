@@ -212,7 +212,7 @@ function update(){
   if(fx.slip>0)pl.vx+=(Math.random()-.5)*2.2;
   /* شبكة أمان: لو بيقع أكتر من 3 درجات تقريباً من غير زقّة، ياخد دفعة */
   if(!SOLO&&!(fx.knock>0)&&pl.vy>6&&t>=stunUntil&&pl.y-fallFrom>320){pl.vy=-19;fallFrom=pl.y;pl.tgt=null;pop('دفعة!','#3dffa0')}
-  if(pl.y<peakY-30){peakY=pl.y;peakAt=t}else if(!SOLO&&!(fx.knock>0)&&!summitPlaced&&t-peakAt>180){pl.vy=-21;pl.vx+=(WW/2-pl.x)*.02;stunUntil=0;pl.tgt=null;peakAt=t;peakY=pl.y;pop('دفعة!','#3dffa0')}
+  if(pl.y<peakY-30){peakY=pl.y;peakAt=t}else if(!SOLO&&!(fx.knock>0)&&hOf(pl.y)<TARGET-30&&t-peakAt>180){pl.vy=-21;pl.vx+=(WW/2-pl.x)*.02;stunUntil=0;pl.tgt=null;peakAt=t;peakY=pl.y;pop('دفعة!','#3dffa0')}
   pl.vx*=.94;pl.x+=pl.vx;
   /* الشخصية جوه البرج بين الحيطتين */
   if(pl.x<WALL+19){pl.x=WALL+19;pl.vx=Math.abs(pl.vx)*.3}if(pl.x>WW-WALL-19){pl.x=WW-WALL-19;pl.vx=-Math.abs(pl.vx)*.3}
