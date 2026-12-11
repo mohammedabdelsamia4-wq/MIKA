@@ -58,7 +58,7 @@ function save(){try{localStorage.setItem((SOLO?'soloBest':'giftTowerBest'),best)
 function endRound(win,why){if(state!='play')return;state=win?'win':'lose';endAt=performance.now();endWhy=why;if(win){wins++;for(let i=0;i<160;i++)confetti.push({x:W/2,y:H*.45,vx:(Math.random()-.5)*16,vy:-Math.random()*18-4,c:['#f5c542','#29e6ff','#ff3b5c','#fff'][i%4],r:Math.random()*6})}else losses++;save()}
 for(let i=0;i<90;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,p:Math.random()*.5+.15});
 
-function reset(){fx={ghost:0,freeze:0,slip:0,fog:0,shield:0,sup:0,knock:0};rb={};zoneShown=0;fw=[];
+function reset(){goY=null;fx={ghost:0,freeze:0,slip:0,fog:0,shield:0,sup:0,knock:0};rb={};zoneShown=0;fw=[];
   pl={x:WW/2,y:FLOOR-40,vx:0,vy:JUMP,face:1,squash:0,rocket:0};
   plats=[{x:0,y:FLOOR,w:WW,type:'base',dx:0,broken:0}];
   camY=0;topY=FLOOR;fallFrom=pl.y;lastLandY=FLOOR;peakY=pl.y;peakAt=t;roundF=0;lostSec=0;addedSec=0;timePops=[];PXM=PXM0*(0.9+Math.random()*0.2);/* حظ الجولة */fill();
@@ -69,14 +69,15 @@ let NUDGE=2.5,STUN=40,PEN=3.2,timePops=[],lostSec=0,addedSec=0,flashAdd=false,fl
 /* هدية وقت: موجب = إضافة، سالب = خصم. الوحدة = 1.7 ثانية */
 const lastKey={};
 /* ===== تأثيرات الهدايا على اللعب نفسه ===== */
-let fx={ghost:0,freeze:0,slip:0,fog:0,shield:0,sup:0,knock:0},lastWho='';
+let fx={ghost:0,freeze:0,slip:0,fog:0,shield:0,sup:0,knock:0},lastWho='',goY=null;
+const MPU=170;/* كل وحدة = 170 متر طلوع أو وقعة (حوالي 3.2 ثانية طلوع) */
 const HELPFX=[['دفعة!',12],['نطات خارقة!',30],['درع حماية!',45],['جت باك!',110]];
 const SABFX=[['خبطة!',14],['تجميد!',0],['ضباب!',34],['زلزال!',64]];
 function tierOf(u){u=Math.abs(u);return u>=30?3:u>=10?2:u>=5?1:0}
 function giftFX(u){
   const tr=tierOf(u),who=lastWho;lastWho='';
   if(u>0){const [nm,rk]=HELPFX[tr];
-    pl.rocket=Math.max(pl.rocket,rk);pl.vy=Math.min(pl.vy,-15);fx.ghost=0;fx.knock=0;fx.freeze=0;
+    goY=Math.min(goY??pl.y,pl.y)-u*MPU*PXM;pl.rocket=Math.max(pl.rocket,rk);fx.ghost=0;fx.knock=0;fx.freeze=0;
     if(tr>=1)fx.sup=Math.max(fx.sup,600);            /* نطات أعلى 10 ثواني */
     if(tr>=2)fx.shield=Math.max(fx.shield,1200);     /* درع 20 ثانية بيصد أول تخريب */
     if(tr==3){fx.fog=0;fx.slip=0}
@@ -84,7 +85,7 @@ function giftFX(u){
   }else{
     if(fx.shield>0){fx.shield=0;return {txt:'الدرع صدّ التخريب!',sub:who,col:'#29e6ff',blocked:true}}
     const [nm,gh]=SABFX[tr];pl.rocket=0;
-    if(gh){fx.ghost=gh;pl.vy=Math.max(pl.vy,10);fx.knock=gh+90}
+    goY=Math.min(FLOOR-40,Math.max(goY??pl.y,pl.y)+(-u)*MPU*PXM);fx.knock=120;
     if(tr==1){fx.freeze=150;fx.knock=200}              /* متجمدة 2.5 ثانية */
     if(tr==2)fx.fog=600;                               /* ضباب 10 ثواني */
     if(tr==3){fx.slip=480;fx.fog=Math.max(fx.fog,240)} /* زلزال: زحلقة 8 ثواني */
@@ -92,7 +93,8 @@ function giftFX(u){
   }
 }
 function timeGift(units,key){if(state!='play')return;if(key){if(t-(lastKey[key]??-99)<15)return;lastKey[key]=t}const G2=giftFX(units);doTrick(units);if(G2){banner={txt:G2.txt,sub:G2.sub,t:0,lvl:Math.min(3,3-tierOf(units)),col:G2.col}}if(G2&&G2.blocked)return;const sec=Math.abs(units)*PEN;
-  if(units<0){roundF+=sec*60;lostSec+=Math.abs(units)}else{roundF-=sec*60;addedSec+=units}
+  /* الهدايا مبقتش بتغير الوقت: تأثيرها على الطلوع والوقعة بس */
+  if(units<0)lostSec+=Math.abs(units);else addedSec+=units;
   flashT=t;flashAdd=units>0;timePops.push({life:60,o:(timePops.length%3-1)*70,sec,add:units>0})}
 function gap(h){return Math.min(70+h*0.03,125)}
 function fill(){while(topY>camY-450)topY=addPlat(topY)}
@@ -189,13 +191,13 @@ function update(){
   pl.vx*=.94;pl.x+=pl.vx;
   /* الشخصية جوه البرج بين الحيطتين */
   if(pl.x<WALL+19){pl.x=WALL+19;pl.vx=Math.abs(pl.vx)*.3}if(pl.x>WW-WALL-19){pl.x=WW-WALL-19;pl.vx=-Math.abs(pl.vx)*.3}
-  pl.vy=Math.min(MAXFALL,pl.vy+G);if(pl.rocket>0)pl.vy=Math.min(pl.vy,-15);if(fx.ghost>0&&pl.vy<12)pl.vy=12;pl.y+=pl.vy;pl.squash*=.85;if(pl.rocket>0)pl.rocket--;
+  pl.vy=Math.min(MAXFALL,pl.vy+G);if(goY!=null){const dy=goY-pl.y;if(Math.abs(dy)<14){goY=null;pl.vy=dy<0?-8:4;fx.knock=Math.max(fx.knock,60)}else{const v=Math.max(12,Math.min(46,Math.abs(dy)*.06));pl.vy=Math.sign(dy)*v;if(dy<0)pl.rocket=Math.max(pl.rocket,2);fx.knock=Math.max(fx.knock,30)}}pl.y+=pl.vy;pl.squash*=.85;if(pl.rocket>0)pl.rocket--;
   if(pl.vy<0)fallFrom=Math.min(fallFrom,pl.y);
   for(const p of plats){
     if(p.type=='m'){p.x+=p.dx;if(p.x<WALL||p.x+p.w>WW-WALL)p.dx*=-1}
     if(p.broken&&++p.broken>300)p.broken=0; /* الدرجة المكسورة ترجع بعد 5 ثواني */
     const solid=!p.broken||p.broken>300;
-    if(pl.vy>0&&solid&&!p.broken&&!(fx.ghost>0)&&!(t<stunUntil&&p.y<homeY-10)&&pl.x>p.x-14&&pl.x<p.x+p.w+14&&pl.y+20>p.y&&pl.y+20<p.y+18+pl.vy){
+    if(pl.vy>0&&solid&&!p.broken&&goY==null&&!(t<stunUntil&&p.y<homeY-10)&&pl.x>p.x-14&&pl.x<p.x+p.w+14&&pl.y+20>p.y&&pl.y+20<p.y+18+pl.vy){
       const dh=hOf(p.y)-hOf(lastLandY);/* الفرق بين الدرجة اللي نزل عليها والدرجة اللي قبلها */
       if(dh>0)pop('طلع '+dh+' م','#3dffa0');else if(dh<=-10)pop('نزل '+(-dh)+' م','#ff3b5c');
       lastLandY=p.y;
@@ -205,7 +207,7 @@ function update(){
   }
   /* الكاميرا بتمشي مع الشخصية لفوق ولتحت */
   const old=camY,target=Math.min(0,pl.y-H*.52);
-  camY+=(target-camY)*(pl.vy>8?.25:.12);
+  camY+=(target-camY)*(goY!=null?.35:pl.vy>8?.25:.12);
   const d=old-camY;for(const s of stars){s.y+=d*s.p;if(s.y>H){s.y-=H;s.x=Math.random()*W}if(s.y<0){s.y+=H;s.x=Math.random()*W}}
   fill();
   const h=hOf(pl.y);if(h>best){best=h;if(t%30==0)save()}
