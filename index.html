@@ -206,24 +206,21 @@ const SKY=[];function skyline(seed,hMin,hMax,col,winA){const c=document.createEl
     for(let wy=by+8;wy<H-6;wy+=11)for(let wx=bx+5;wx<bx+bw-6;wx+=9)if(rnd()<winA){g.fillStyle=rnd()<.8?'rgba(255,214,140,.55)':'rgba(41,230,255,.5)';g.fillRect(wx,wy,4,5);g.fillStyle=col}
     bx+=bw+2+rnd()*6}
   return c}
+/* خلفيات ChatGPT للمستويات الأربعة */
+const BGI=[1,2,3,4].map(i=>{const im=new Image();im.src='img/bg'+i+'.jpg';return im});
 function drawBg(){
-  if(!SKY.length){SKY.push(skyline(7,220,520,'#0d1222',.12),skyline(3,120,330,'#141a30',.2))}
-  if(!CLOUD)CLOUD=clouds();
-  const m=hOf(pl.y),f=Math.min(1,m/TARGET);/* 0 = المدينة ، 1 = الفضاء */
-  const lerp=(a,b,k)=>a+(b-a)*k;
-  const g=x.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,`hsl(${lerp(228,262,f)},${lerp(45,60,f)}%,${lerp(5,3,f)}%)`);g.addColorStop(.65,`hsl(${lerp(250,275,f)},40%,${lerp(10,6,f)}%)`);g.addColorStop(1,f<.5?'#2a1430':'#140a24');
-  x.fillStyle=g;x.fillRect(0,0,W,H);
-  const sb=.25+f*.6;for(const s of stars){if(s.p<.4-f*.4)continue;x.globalAlpha=sb*(.5+.5*Math.abs(Math.sin(t*.02+s.x)));x.fillStyle='#cfe8ff';x.fillRect(s.x,s.y,s.r*.8,s.r*.8)}x.globalAlpha=1;
-  x.globalAlpha=.9*(1-f*.6);x.fillStyle='#e8ecf5';x.beginPath();x.arc(W*.2,H*.4,22,0,7);x.fill();x.globalAlpha=1;
-  if(f>.7){const k=(f-.7)/.3;x.save();x.globalAlpha=k;x.translate(W*.72,H*.62);const pg=x.createRadialGradient(-14,-14,4,0,0,46);pg.addColorStop(0,'#7c5cff');pg.addColorStop(1,'#2a1866');x.fillStyle=pg;x.beginPath();x.arc(0,0,46,0,7);x.fill();
-    x.strokeStyle='rgba(41,230,255,.6)';x.lineWidth=3;x.beginPath();x.ellipse(0,0,78,16,-.35,0,7);x.stroke();x.restore()}
-  const p1=Math.min(700,-camY*.02),p2=Math.min(900,-camY*.04);
-  x.globalAlpha=Math.max(0,1-f*2.2);x.drawImage(SKY[0],0,p1,W,H);x.drawImage(SKY[1],0,p2+40,W,H);x.globalAlpha=1;
-  const ca=Math.max(0,Math.min(1,(f-.15)/.1))*Math.max(0,Math.min(1,(.62-f)/.1));
-  if(ca>0){const oy=((-camY*.15)%H+H)%H;x.globalAlpha=ca;x.drawImage(CLOUD,0,oy-H,W,H);x.drawImage(CLOUD,0,oy,W,H);x.globalAlpha=1}
+  const m=hOf(pl.y),f=Math.min(1,m/TARGET),ok=BGI.every(i=>i.complete&&i.naturalWidth);
+  if(!ok){x.fillStyle='#07080f';x.fillRect(0,0,W,H)}
+  else{
+    /* كل مستوى خلفية، وبينهم مزج ناعم حوالين حدود المستوى */
+    const pos=f*4,zc=Math.min(3,Math.floor(pos)),k=zc>0?Math.min(1,(pos-zc)/.12):1,z0=Math.max(0,zc-1);
+    const par=((-camY*.03)%120);/* حركة خفيفة لفوق مع الطلوع */
+    const dh=H*1.1;const draw=(im,a)=>{x.globalAlpha=a;x.drawImage(im,0,-H*.1+par*.4,W,dh)};
+    if(k<1)draw(BGI[z0],1);draw(BGI[zc],k<1?k:1);x.globalAlpha=1;
+    /* تغميق خفيف في النص علشان الدرجات تبان */
+    const vg=x.createLinearGradient(0,0,0,H);vg.addColorStop(0,'rgba(5,6,12,.35)');vg.addColorStop(.5,'rgba(5,6,12,.15)');vg.addColorStop(1,'rgba(5,6,12,.05)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+  }
   if(zoneOf(m)==2&&Math.random()<.006)flash={c:'200,220,255',a:.35,t:0};
-  portrait(W/2,H*.5,190,.07);/* صورة ميكا الثابتة في الخلفية (خفيفة) */
   const z=zoneOf(m);if(z>zoneShown&&state=='play'){zoneShown=z;banner={txt:'المستوى '+(z+1)+' • '+ZONES[z].n,t:0,lvl:3,col:'#29e6ff'}}
 }
 /* الكاميرا بعيدة شوية: العالم كله بيتصغر حوالين نص الشاشة من تحت */
