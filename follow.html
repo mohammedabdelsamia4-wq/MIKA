@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>احتفال المتابعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800;900&display=swap" rel="stylesheet">
+<style>
+/* لوحة احتفال المتابعة للبث الموسيقي: خلفية شفافة فوق الكاميرا */
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:Tajawal,Cairo,Tahoma,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#card{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%) scale(.6);opacity:0;
+  min-width:58vw;max-width:88vw;padding:3.2vh 4vw 3.6vh;border-radius:2.2vh;text-align:center;color:#fff;
+  background:linear-gradient(160deg,rgba(10,12,24,.86),rgba(20,10,30,.86));
+  border:.25vh solid rgba(245,197,66,.9);box-shadow:0 0 4vh rgba(245,197,66,.45),inset 0 0 3vh rgba(41,230,255,.15);
+  transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .35s}
+#card.show{transform:translate(-50%,-50%) scale(1);opacity:1}
+#card.hide{transform:translate(-50%,-60%) scale(.9);opacity:0;transition:transform .5s,opacity .5s}
+#av{width:13vh;height:13vh;border-radius:50%;object-fit:cover;border:.5vh solid #f5c542;box-shadow:0 0 3vh rgba(245,197,66,.7);display:block;margin:-10vh auto 1.4vh;background:#222}
+#tag{font:800 2.6vh Tajawal;color:#29e6ff;letter-spacing:.1vh}
+#name{font:900 6.2vh Tajawal;margin:.6vh 0;color:#f5c542;text-shadow:0 0 2vh rgba(245,197,66,.6);word-break:break-word}
+#thx{font:800 3.2vh Tajawal}
+#dot{position:fixed;right:1.2vh;top:1.2vh;width:1.2vh;height:1.2vh;border-radius:50%;background:#ff3b5c;opacity:.8}
+#test{position:fixed;left:1vh;bottom:1vh;display:none;gap:.6vh}
+#test button{font:800 14px Tajawal;padding:8px 12px;border-radius:8px;border:1px solid #29e6ff;background:#0b1224;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="card"><img id="av" alt=""><div id="tag">متابع جديد</div><div id="name"></div><div id="thx">شكرًا للمتابعة 💛</div></div>
+<div id="dot" title="الاتصال بـ TikFinity"></div>
+<div id="test"><button id="b1">متابعة تجريبية</button><button id="b3">3 متابعات ورا بعض</button></div>
+<script>
+/* بيسمع لـ TikFinity Desktop (ws://localhost:21213) ويحتفل بكل متابع جديد مرة واحدة */
+const P=new URLSearchParams(location.search),TEST=P.has('test'),SOUND=!P.has('mute');
+const cv=document.getElementById('fx'),x=cv.getContext('2d');let W,H;
+function fit(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}fit();addEventListener('resize',fit);
+const card=document.getElementById('card'),nm=document.getElementById('name'),av=document.getElementById('av'),dot=document.getElementById('dot');
+const seen=new Set(),queue=[];let busy=false,parts=[];
+const COLS=['#f5c542','#29e6ff','#ff3b9a','#7dffc0','#ffffff'];
+function burst(cx,cy,n,spd){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(.4+Math.random())*spd;parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-spd*.3,l:70+Math.random()*40,c:COLS[i%COLS.length],s:(2+Math.random()*4)*devicePixelRatio,r:Math.random()*6,vr:(Math.random()-.5)*.3,conf:Math.random()<.5})}}
+function tick(){x.clearRect(0,0,W,H);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.12*devicePixelRatio;p.vx*=.985;p.r+=p.vr;p.l--;x.globalAlpha=Math.max(0,Math.min(1,p.l/30));x.fillStyle=p.c;
+  if(p.conf){x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillRect(-p.s,-p.s/2,p.s*2,p.s);x.restore()}else{x.beginPath();x.arc(p.x,p.y,p.s*.6,0,7);x.fill()}}
+  x.globalAlpha=1;parts=parts.filter(p=>p.l>0&&p.y<H+50);requestAnimationFrame(tick)}tick();
+let ac=null;function chime(){if(!SOUND)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t0=ac.currentTime;
+  [523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.09);g.gain.linearRampToValueAtTime(.16,t0+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t0+i*.09+.6);o.connect(g).connect(ac.destination);o.start(t0+i*.09);o.stop(t0+i*.09+.65)})}catch(e){}}
+function next(){if(busy||!queue.length)return;busy=true;const f=queue.shift();
+  nm.textContent=f.name;av.style.display=f.pic?'block':'none';if(f.pic)av.src=f.pic;
+  card.className='';void card.offsetWidth;card.className='show';chime();
+  const r=card.getBoundingClientRect(),cx=(r.left+r.width/2)*devicePixelRatio,cy=(r.top+r.height/2)*devicePixelRatio;
+  burst(cx,cy,140,9*devicePixelRatio);setTimeout(()=>burst(W*.2,H*.25,70,7*devicePixelRatio),350);setTimeout(()=>burst(W*.8,H*.25,70,7*devicePixelRatio),650);
+  setTimeout(()=>{card.className='show hide'},queue.length?2600:3800);
+  setTimeout(()=>{card.className='';busy=false;next()},queue.length?3100:4400)}
+function onFollow(d){const id=d.uniqueId||d.userId;if(!id||seen.has(id))return;seen.add(id);
+  queue.push({name:(d.nickname||d.uniqueId||'').toString().slice(0,24),pic:d.profilePictureUrl||''});next()}
+function connect(){let w;try{w=new WebSocket('ws://localhost:21213/')}catch(e){setTimeout(connect,3000);return}
+  w.onopen=()=>dot.style.background='#3dffa0';w.onclose=()=>{dot.style.background='#ff3b5c';setTimeout(connect,3000)};w.onerror=()=>{try{w.close()}catch(e){}};
+  w.onmessage=e=>{try{const m=JSON.parse(e.data),d=m.data||{};if(m.event=='follow'||(m.event=='social'&&/follow/i.test(d.displayType||'')))onFollow(d)}catch(err){}}}
+connect();
+if(TEST){document.getElementById('test').style.display='flex';let k=0;
+  document.getElementById('b1').onclick=()=>onFollow({uniqueId:'t'+(++k),nickname:'متابع تجريبي '+k});
+  document.getElementById('b3').onclick=()=>{for(let i=0;i<3;i++)onFollow({uniqueId:'t'+(++k),nickname:['Ahmed_99','سارة','الملك'][i]})}}
+</script>
+</body>
+</html>
