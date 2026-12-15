@@ -194,6 +194,8 @@ body.clear #likes .row,body.clear .duo .it{background:linear-gradient(90deg,rgba
 @keyframes valpop{40%{transform:scale(1.35);color:#fff}}
 #likes .row.newIn{animation:slideIn .55s cubic-bezier(.2,1.3,.4,1)}
 @keyframes slideIn{from{margin-right:-140px;opacity:0}}
+#likes .prev.empty .nm{color:#d9c8f0;font-size:20px;font-weight:700}
+#likes .prev .lb:first-child{color:#ffd45c;font-weight:800}
 #likes .prev{margin:0 16px 6px;background:linear-gradient(90deg,rgba(124,60,255,.55),rgba(255,60,170,.25));border:2px solid rgba(255,200,90,.45)}
 #likes .rows{margin:6px 16px 16px}
 #likeWin{background:radial-gradient(circle at 50% 40%,rgba(90,20,120,.97),rgba(16,6,30,.97))}
@@ -327,7 +329,8 @@ function renderList(el,items,max,valFn,emptyTxt){
 function renderLikes(){const items=Object.entries(R.likes).filter(([id,c])=>c>0&&U[id]&&active(U[id])).map(([id])=>[id,U[id]]).sort((a,b)=>R.likes[b[0]]-R.likes[a[0]]);
   renderList(document.getElementById('likeRows'),items,6,id=>'<i>❤</i>'+fmt(R.likes[id]),'كبّس وخد لقب رئيس التكبيس 👑');
   const pb=document.getElementById('prevBox');
-  pb.innerHTML=prevWin?`<div class="prev"><span class="lb">الفائز السابق</span>${avHTML(prevWin)}<span class="nm">${esc(prevWin.n)}</span><span class="lb">❤ ${fmt(prevWin.c)}</span></div>`:''}
+  pb.innerHTML=prevWin?`<div class="prev"><span class="lb">🏆 فائز الجولة السابقة</span>${avHTML(prevWin)}<span class="nm">${esc(prevWin.n)}</span><span class="lb">❤ ${fmt(prevWin.c)}</span></div>`
+    :`<div class="prev empty"><span class="lb">🏆 فائز الجولة السابقة</span><span class="nm">لسه محدش… كبّس وكن الأول</span></div>`}
 function renderShares(){const items=Object.entries(U).filter(([,u])=>u.shares>0&&active(u)).sort((a,b)=>b[1].shares-a[1].shares);
   renderList(document.getElementById('shareRows'),items,3,(id,u)=>'🔁 '+u.shares,'اعمل شير وهتطلع هنا ✨')}
 
