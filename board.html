@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الداعمين والتكبيس والشير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:Cairo,Tajawal,sans-serif;color:#fff}
+#stage{direction:rtl;position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.panel{position:absolute;background:linear-gradient(180deg,rgba(14,16,30,.78),rgba(10,12,24,.62));border:2px solid rgba(255,255,255,.10);border-radius:30px;box-shadow:0 10px 40px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.ttl{font-weight:900;font-size:40px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.sub{font-weight:600;font-size:22px;color:#b9c0d8}
+/* الأعلى دعم */
+#gifts{left:30px;top:250px;width:1020px;height:340px}
+#gifts .head{position:absolute;right:34px;top:14px;display:flex;gap:14px;align-items:baseline}
+#gifts .foot{position:absolute;left:30px;right:34px;bottom:12px;display:flex;justify-content:space-between}
+#slots{position:absolute;left:20px;right:20px;top:70px;height:220px;display:flex;justify-content:space-between;align-items:center;direction:ltr}
+.slot{width:184px;height:200px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.07);transition:transform .4s}
+.slot.first{width:220px;height:230px;border:3px solid #ffd45c;background:radial-gradient(circle at 50% 30%,rgba(255,212,92,.25),rgba(255,212,92,.04));box-shadow:0 0 30px rgba(255,212,92,.35)}
+.slot .crown{position:absolute;top:-30px;font-size:44px;display:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.slot.first .crown{display:block}
+.av{border-radius:50%;background:#2a2f4a center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;overflow:hidden}
+.slot .av{width:104px;height:104px;font-size:44px;border:3px solid rgba(255,255,255,.25)}
+.slot.first .av{width:124px;height:124px;border-color:#ffd45c}
+.slot .rk{position:absolute;top:96px;right:34px;width:38px;height:38px;border-radius:50%;background:#3a4066;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;border:2px solid #0d0f1c}
+.slot.first .rk{background:#ffd45c;color:#1b1400;top:112px;right:44px}
+.slot .nm{margin-top:8px;font-weight:800;font-size:25px;max-width:96%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .val{font-weight:900;font-size:25px;color:#ffd45c}
+.slot.empty .av{background:rgba(255,255,255,.06);color:#7d84a3;font-size:40px}
+.slot.empty .nm{color:#8d94b3;font-size:22px}
+.slot.empty .val{color:#7d84a3}
+.slot.pop{animation:pop .6s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* القوايم */
+.list{position:absolute;left:30px;width:500px}
+.list .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 22px 6px}
+.rows{position:relative;margin:4px 14px 14px}
+.row{position:absolute;left:0;right:0;height:58px;border-radius:30px;display:flex;align-items:center;gap:12px;padding:0 14px;box-sizing:border-box;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .4s;background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:2px solid rgba(255,255,255,.08)}
+.row .n{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;background:#3a4066}
+.row .av{width:42px;height:42px;flex:none;font-size:20px}
+.row .nm{flex:1;font-weight:800;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .val{font-weight:900;font-size:26px;flex:none}
+.row.r1{background:linear-gradient(90deg,rgba(255,212,92,.38),rgba(255,212,92,.10));border-color:rgba(255,212,92,.6)}
+.row.r1 .n{background:#ffd45c;color:#1b1400}
+.row.r2{background:linear-gradient(90deg,rgba(200,210,235,.30),rgba(200,210,235,.08))}
+.row.r2 .n{background:#c8d2eb;color:#141a2c}
+.row.r3{background:linear-gradient(90deg,rgba(226,138,74,.32),rgba(226,138,74,.08))}
+.row.r3 .n{background:#e28a4a;color:#1e0f00}
+.row.bump{animation:bump .5s}
+@keyframes bump{40%{filter:brightness(1.6)}}
+#likes{top:620px}
+#likes .val{color:#ff5a7a}
+#shares{top:1190px}
+#likes.winning{min-height:520px}
+#shares .val{color:#5ad8ff}
+.timer{font-weight:900;font-size:28px;padding:4px 16px;border-radius:16px;background:rgba(0,0,0,.45);border:2px solid rgba(255,90,122,.5);direction:ltr}
+.prev{margin:8px 14px 0;height:54px;border-radius:18px;display:flex;align-items:center;gap:12px;padding:0 14px;background:linear-gradient(90deg,rgba(124,92,255,.45),rgba(41,230,255,.18));border:2px solid rgba(160,140,255,.5)}
+.prev .av{width:38px;height:38px;font-size:18px}
+.prev .nm{flex:1;font-weight:800;font-size:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prev .lb{font-size:18px;color:#d9d3ff;font-weight:700}
+.emptyMsg{color:#8d94b3;font-weight:700;font-size:22px;text-align:center;padding:16px 0 20px}
+/* كارت فايز التكبيس */
+#likeWin{position:absolute;inset:0;border-radius:30px;background:rgba(12,10,24,.94);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:3}
+#likeWin.show{display:flex;animation:zin .6s cubic-bezier(.2,1.4,.4,1)}
+#likeWin .t{font-weight:900;font-size:40px;color:#ffd45c}
+#likeWin .wreath{position:relative;width:230px;height:230px;margin:14px 0;display:flex;align-items:center;justify-content:center}
+#likeWin .wreath svg{position:absolute;inset:0}
+#likeWin .av{width:150px;height:150px;font-size:60px;border:5px solid #ff5a7a}
+#likeWin .nm{font-weight:900;font-size:36px;max-width:440px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#likeWin .val{font-weight:900;font-size:34px;color:#ff5a7a}
+@keyframes zin{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+/* لقطة شكر الشير */
+#cele{position:absolute;left:0;width:1080px;top:1450px;height:420px;pointer-events:none}
+.cel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:celIn .7s cubic-bezier(.2,1.3,.4,1) both}
+.cel.out{animation:celOut .5s ease-in both}
+@keyframes celIn{0%{transform:translateY(160px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+@keyframes celOut{to{transform:translateY(60px) scale(.8);opacity:0}}
+.beams{position:absolute;left:50%;top:44%;width:1400px;height:1400px;margin:-700px 0 0 -700px;background:repeating-conic-gradient(from 0deg,rgba(255,220,120,.0) 0 9deg,rgba(255,220,120,.22) 11deg,rgba(255,220,120,0) 13deg 22deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 42%);mask:radial-gradient(circle,#000 8%,transparent 42%);animation:spin 9s linear infinite}
+.streak{position:absolute;height:10px;border-radius:10px;background:linear-gradient(90deg,transparent,#fff,transparent);filter:blur(1px);opacity:0;animation:streak 1.4s ease-out forwards}
+@keyframes streak{0%{opacity:0;transform:translateX(0) scaleX(.2)}30%{opacity:.95}100%{opacity:0;transform:translateX(var(--dx)) scaleX(1.3)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cel .crown{font-size:84px;margin-bottom:-20px;z-index:2;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.cel .ring{position:relative;width:200px;height:200px;border-radius:50%;padding:7px;background:conic-gradient(#ffd45c,#fff3b0,#e0a020,#ffd45c);box-shadow:0 0 50px rgba(255,212,92,.8)}
+.cel .ring .av{width:100%;height:100%;font-size:80px;border:5px solid #120d00;box-sizing:border-box}
+.cel .plate{margin-top:-18px;z-index:2;padding:8px 38px;border-radius:40px;background:linear-gradient(180deg,#2c2208,#120d00);border:3px solid #ffd45c;font-weight:900;font-size:40px;color:#ffe9a0;max-width:700px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 0 24px rgba(255,212,92,.5)}
+.cel .gift{position:absolute;right:-70px;bottom:-6px;width:96px;height:96px;border-radius:50%;background:#1b1530 center/70% no-repeat;border:3px solid #ffd45c;box-shadow:0 0 20px rgba(255,212,92,.6);z-index:3}
+.cel .cnt{position:absolute;left:-96px;top:50%;margin-top:-34px;font-weight:900;font-size:60px;color:#ffd45c;text-shadow:0 3px 12px rgba(0,0,0,.8);direction:ltr}
+.cel.giftc .ring{background:conic-gradient(#ff5ac8,#ffd45c,#5ad8ff,#ff5ac8)}
+.cel.hit .ring{animation:hit .45s}
+@keyframes hit{40%{transform:scale(1.12)}}
+.cel .msg{margin-top:10px;font-weight:900;font-size:36px;text-shadow:0 3px 12px rgba(0,0,0,.8)}
+/* لوحة التجربة */
+#test{position:fixed;left:8px;bottom:8px;z-index:99;display:flex;flex-wrap:wrap;gap:6px;max-width:560px;background:rgba(0,0,0,.75);padding:8px;border-radius:12px}
+#test button{font:700 14px Cairo,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid #555;background:#222;color:#fff;cursor:pointer}
+#conn{position:fixed;right:8px;bottom:8px;z-index:99;font:700 13px Cairo,sans-serif;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="gifts" class="panel">
+    <div class="head"><span class="ttl">الأعلى دعم</span><span class="sub">👑 المتصدر في النص</span></div>
+    <div id="slots"></div>
+    <div class="foot"><span class="sub" id="gCount"></span><span class="sub">كل هدية بتقرّبك من الصدارة</span></div>
+  </div>
+  <div id="likes" class="panel list">
+    <div id="prevBox"></div>
+    <div class="hd"><span class="ttl">رئيس التكبيس ❤️</span><span class="timer" id="timer">05:00</span></div>
+    <div class="rows" id="likeRows"></div>
+    <div id="likeWin"></div>
+  </div>
+  <div id="shares" class="panel list">
+    <div class="hd"><span class="ttl">الأعلى شير 🔁</span><span class="sub">شكرًا لكل اللي بينشر</span></div>
+    <div class="rows" id="shareRows"></div>
+  </div>
+  <div id="cele"></div>
+</div>
+<div id="conn"></div>
+<script>
+const Q=new URLSearchParams(location.search);
+const TEST=Q.has('test'), MUTE=Q.has('mute');
+const IDLE=(+Q.get('idle')||5)*60000;          // الاسم يتشال بعد 5 دقايق من غير تفاعل
+const ROUND=(+Q.get('round')||5)*60000;        // جولة التكبيس 5 دقايق
+const CEL_MS=7000, CEL_COOLDOWN=30000;         // لقطة الشير 7 ثواني، ولنفس الشخص مرة كل 30 ثانية
+const HOSTS=['momvpp','user6834665512770'];
+const ROWH=66;
+
+/* تحجيم المسرح 1080×1920 على أي مقاس */
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform=`translate(${(innerWidth-1080*s)/2}px,${(innerHeight-1920*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* الحالة */
+let U={};            // id -> {n,pic,coins,shares,last}
+let R={start:Date.now(),likes:{}};   // جولة التكبيس الحالية
+let prevWin=null;    // آخر فايز بالتكبيس
+let celLast={};      // آخر لقطة لكل شخص
+const now=()=>Date.now();
+function load(){try{const s=JSON.parse(localStorage.getItem('liveBoard3')||'null');if(s&&now()-s.ts<20*60000){U=s.U||{};R=s.R||R;prevWin=s.prevWin||null}}catch(e){}}
+function save(){try{localStorage.setItem('liveBoard3',JSON.stringify({ts:now(),U,R,prevWin}))}catch(e){}}
+load();setInterval(save,5000);
+
+function user(d){const id=String(d.uniqueId||d.userId||'');if(!id)return null;
+  const u=U[id]||(U[id]={n:'',pic:'',coins:0,shares:0,last:0});
+  u.n=String(d.nickname||d.uniqueId||u.n||'').slice(0,22);
+  if(d.profilePictureUrl)u.pic=d.profilePictureUrl;u.last=now();return [id,u]}
+const active=u=>now()-u.last<IDLE;
+/* الداعمين ثابتين طول ما هما في اللايف: تيك توك بيبعت قايمة اللي موجودين (topViewers) */
+let present=null,presentAt=0;
+const giftShown=(id,u)=>{if(!present||now()-presentAt>3*60000)return true;   // مفيش قايمة → يفضل ظاهر
+  return present.has(id)||now()-u.last<2*60000}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function avHTML(u,cls=''){const ini=esc((u.n||'؟').trim().charAt(0)||'؟');
+  return u.pic?`<div class="av ${cls}" style="background-image:url('${esc(u.pic)}')"></div>`:`<div class="av ${cls}">${ini}</div>`}
+const fmt=n=>n>=10000?(n/1000).toFixed(n>=100000?0:1)+'K':String(Math.round(n));
+
+/* ---------- الأعلى دعم ---------- */
+const slotsEl=document.getElementById('slots');
+const ORDER=[3,1,0,2,4];  // ترتيب الأماكن على الشاشة: 4 2 1 3 5
+let lastGiftTop=[];
+function renderGifts(){const top=Object.entries(U).filter(([id,u])=>u.coins>0&&giftShown(id,u)).sort((a,b)=>b[1].coins-a[1].coins).slice(0,5);
+  const ids=top.map(t=>t[0]);
+  slotsEl.innerHTML=ORDER.map(i=>{const t=top[i];const first=i===0?' first':'';
+    if(!t)return `<div class="slot empty${first}"><span class="crown">👑</span><div class="av">؟</div><span class="rk">${i+1}</span><div class="nm">مكانك مستنيك</div><div class="val">0 🪙</div></div>`;
+    const [id,u]=t,pop=lastGiftTop[i]!==id?' pop':'';
+    return `<div class="slot${first}${pop}"><span class="crown">👑</span>${avHTML(u)}<span class="rk">${i+1}</span><div class="nm">${esc(u.n)}</div><div class="val">${fmt(u.coins)} 🪙</div></div>`}).join('');
+  lastGiftTop=ids;
+  document.getElementById('gCount').textContent=top.length?`المشاركين: ${top.length}`:'';}
+
+/* ---------- قوايم بترتيب متحرك ---------- */
+function renderList(el,items,max,valFn,emptyTxt){
+  const keep=new Set();
+  items.slice(0,max).forEach(([id,u],i)=>{keep.add(id);let r=el.querySelector(`[data-id="${CSS.escape(id)}"]`);
+    const html=`<span class="n">${i+1}</span>${avHTML(u)}<span class="nm">${esc(u.n)}</span><span class="val">${valFn(id,u)}</span>`;
+    if(!r){r=document.createElement('div');r.className='row';r.dataset.id=id;r.style.opacity=0;r.style.transform=`translateY(${i*ROWH+30}px)`;el.appendChild(r);r.offsetWidth}
+    if(r.dataset.h!==html){if(r.dataset.h&&r.dataset.v!==String(valFn(id,u))){r.classList.remove('bump');r.offsetWidth;r.classList.add('bump')}r.innerHTML=html;r.dataset.h=html;r.dataset.v=String(valFn(id,u))}
+    r.className='row'+(i<3?' r'+(i+1):'')+(r.classList.contains('bump')?' bump':'');
+    r.style.opacity=1;r.style.transform=`translateY(${i*ROWH}px)`});
+  el.querySelectorAll('.row').forEach(r=>{if(!keep.has(r.dataset.id)){r.style.opacity=0;setTimeout(()=>{if(!keep.has(r.dataset.id)&&r.style.opacity==='0')r.remove()},450)}});
+  let m=el.querySelector('.emptyMsg');
+  if(!items.length){if(!m){m=document.createElement('div');m.className='emptyMsg';el.appendChild(m)}m.textContent=emptyTxt;el.style.height='auto'}
+  else{if(m)m.remove();el.style.height=Math.min(items.length,max)*ROWH+'px'}}
+
+function renderLikes(){const items=Object.entries(R.likes).filter(([id,c])=>c>0&&U[id]&&active(U[id])).map(([id])=>[id,U[id]]).sort((a,b)=>R.likes[b[0]]-R.likes[a[0]]);
+  renderList(document.getElementById('likeRows'),items,6,id=>'❤ '+fmt(R.likes[id]),'كبّس وخد لقب رئيس التكبيس 👑');
+  const pb=document.getElementById('prevBox');
+  pb.innerHTML=prevWin?`<div class="prev"><span class="lb">الفائز السابق</span>${avHTML(prevWin)}<span class="nm">${esc(prevWin.n)}</span><span class="lb">❤ ${fmt(prevWin.c)}</span></div>`:''}
+function renderShares(){const items=Object.entries(U).filter(([,u])=>u.shares>0&&active(u)).sort((a,b)=>b[1].shares-a[1].shares);
+  renderList(document.getElementById('shareRows'),items,3,(id,u)=>'🔁 '+u.shares,'اعمل شير وهتطلع هنا ✨')}
+
+/* ---------- جولة التكبيس ---------- */
+const timerEl=document.getElementById('timer'),winEl=document.getElementById('likeWin');
+let winT=0;
+const WREATH=`<svg viewBox="0 0 230 230"><g fill="#ffd45c">${Array.from({length:9},(_,i)=>{const a=(100+i*16)*Math.PI/180,x=115+100*Math.cos(a),y=115+100*Math.sin(a);return`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="20" transform="rotate(${(100+i*16+90)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}).join('')}${Array.from({length:9},(_,i)=>{const a=(80-i*16)*Math.PI/180,x=115+100*Math.cos(a),y=115+100*Math.sin(a);return`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="20" transform="rotate(${(80-i*16+90)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}).join('')}</g></svg>`;
+function endRound(){const best=Object.entries(R.likes).filter(([id])=>U[id]).sort((a,b)=>b[1]-a[1])[0];
+  if(best&&best[1]>0){const u=U[best[0]];prevWin={n:u.n,pic:u.pic,c:best[1]};
+    winEl.innerHTML=`<div class="t">الفائز بالتكبيس 👑</div><div class="wreath">${WREATH}${avHTML(u)}</div><div class="nm">${esc(u.n)}</div><div class="val">❤ ${fmt(best[1])}</div>`;
+    const lp=document.getElementById('likes');lp.classList.add('winning');winEl.classList.remove('show');winEl.offsetWidth;winEl.classList.add('show');clearTimeout(winT);winT=setTimeout(()=>{winEl.classList.remove('show');lp.classList.remove('winning')},8000);chime(true)}
+  R={start:now(),likes:{}};renderLikes();save()}
+function tick(){let left=ROUND-(now()-R.start);if(left<=0){endRound();left=ROUND}
+  const s=Math.ceil(left/1000);timerEl.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+setInterval(tick,250);
+
+/* ---------- لقطة الشكر تحت (الهدايا والشير) ---------- */
+const celEl=document.getElementById('cele');const celQ=[];let cur=null,curT=0;
+const STREAKS=()=>Array.from({length:8},(_,i)=>{const left=i%2?60+Math.random()*120:760+Math.random()*120,top=60+Math.random()*260,w=160+Math.random()*220,dx=(i%2?1:-1)*(200+Math.random()*200);return`<i class="streak" style="left:${left}px;top:${top}px;width:${w}px;--dx:${dx}px;animation-delay:${(Math.random()*.8).toFixed(2)}s"></i>`}).join('');
+function queueShare(id,u){if(now()-(celLast[id]||0)<CEL_COOLDOWN)return;if(cur&&cur.id===id&&cur.type==='share')return;if(celQ.some(q=>q.id===id&&q.type==='share'))return;
+  celLast[id]=now();celQ.push({type:'share',id,n:u.n,pic:u.pic});if(!cur)nextCel()}
+function queueGift(id,u,d,cnt){const g={img:d.giftPictureUrl||'',name:d.giftName||''};
+  if(cur&&cur.type==='gift'&&cur.id===id){cur.cnt+=cnt;cur.g=g;paintGift(true);armHide();return}   // لسه بيرمي → يفضل ثابت
+  const q=celQ.find(q=>q.type==='gift'&&q.id===id);if(q){q.cnt+=cnt;q.g=g;return}
+  const item={type:'gift',id,n:u.n,pic:u.pic,cnt,g};const i=celQ.findIndex(q=>q.type!=='gift');if(i<0)celQ.push(item);else celQ.splice(i,0,item);   // الهدايا قبل الشير
+  if(!cur)nextCel()}
+function armHide(){clearTimeout(curT);curT=setTimeout(hideCel,CEL_MS)}
+function hideCel(){const el=cur&&cur.el;if(!el)return;el.classList.add('out');setTimeout(()=>{el.remove();cur=null;nextCel()},500)}
+function paintGift(hit){const el=cur.el;el.querySelector('.cnt').textContent='×'+cur.cnt;const gi=el.querySelector('.gift');gi.style.backgroundImage=cur.g.img?`url('${esc(cur.g.img)}')`:'';gi.textContent=cur.g.img?'':'🎁';gi.style.cssText+=';display:flex;align-items:center;justify-content:center;font-size:52px';
+  if(hit){el.classList.remove('hit');el.offsetWidth;el.classList.add('hit')}}
+function nextCel(){const q=celQ.shift();if(!q)return;cur=q;const d=document.createElement('div');q.el=d;
+  if(q.type==='gift'){d.className='cel giftc';d.innerHTML=`<div class="beams"></div>${STREAKS()}<div class="crown">👑</div><div class="ring">${avHTML(q)}<div class="gift"></div><div class="cnt"></div></div><div class="plate">${esc(q.n)}</div><div class="msg">شكرًا على الهدية 🎁</div>`;celEl.appendChild(d);paintGift(false)}
+  else{d.className='cel';d.innerHTML=`<div class="beams"></div>${STREAKS()}<div class="crown">👑</div><div class="ring">${avHTML(q)}</div><div class="plate">${esc(q.n)}</div><div class="msg">شكرًا على الشير 💛</div>`;celEl.appendChild(d)}
+  chime(false);armHide()}
+
+/* صوت خفيف */
+let AC=null;function chime(big){if(MUTE)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;
+  (big?[523,659,784,1047]:[784,1175]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.09);g.gain.linearRampToValueAtTime(.18,t0+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t0+i*.09+.6);o.connect(g).connect(AC.destination);o.start(t0+i*.09);o.stop(t0+i*.09+.65)})}catch(e){}}
+
+/* ---------- الأحداث من TikFinity ---------- */
+const streak={};let lastShare={};
+function onTF(m){const ev=m.event,d=m.data||{};
+  if(ev==='chat'){const id=(d.uniqueId||'').toLowerCase();const host=HOSTS.includes(id)||d.isModerator;
+    if(host&&/^\s*صفر\s*$/.test(d.comment||'')){U={};R={start:now(),likes:{}};prevWin=null;celLast={};save();renderAll();return}}
+  if(ev==='roomUser'){const tv=d.topViewers||d.ranksList||[];if(tv.length){present=new Set(tv.map(v=>String((v.user||v).uniqueId||(v.user||v).userId||'')).filter(Boolean));presentAt=now();renderGifts()}return}
+  const r=user(d);if(!r)return;const [id,u]=r;
+  if(ev==='gift'){const coin=+(d.diamondCount||d.diamonds||1)||1;const k=id+'|'+(d.giftId||d.giftName);
+    let n=0;if(d.giftType==1){const rc=+d.repeatCount||1,prev=streak[k]||0;if(rc>prev)n=rc-prev;streak[k]=rc;if(d.repeatEnd)delete streak[k]}
+    else n=+d.repeatCount||1;
+    if(n>0){u.coins+=coin*n;queueGift(id,u,d,n)}renderGifts()}
+  else if(ev==='like'){R.likes[id]=(R.likes[id]||0)+(+d.likeCount||1);renderLikes()}
+  else if(ev==='share'||(ev==='social'&&/share/i.test(d.displayType||''))){
+    if(now()-(lastShare[id]||0)<1500)return;lastShare[id]=now();   // نفس الشير جاي مرتين
+    u.shares++;renderShares();queueShare(id,u)}
+}
+function renderAll(){renderGifts();renderLikes();renderShares()}
+renderAll();setInterval(renderAll,15000);   // علشان اللي خرج يتشال
+
+/* الاتصال */
+const conn=document.getElementById('conn');
+function connectTF(){let w;try{w=new WebSocket('ws://localhost:21213/')}catch(e){setTimeout(connectTF,3000);return}
+  w.onopen=()=>{if(TEST)conn.textContent='🟢 TikFinity'};w.onclose=()=>{if(TEST)conn.textContent='🔴 TikFinity مش متوصل';setTimeout(connectTF,3000)};
+  w.onerror=()=>{try{w.close()}catch(e){}};w.onmessage=e=>{try{onTF(JSON.parse(e.data))}catch(err){}}}
+connectTF();
+
+/* ---------- لوحة تجربة ?test ---------- */
+if(TEST){document.body.style.background='#1d2238 linear-gradient(160deg,#3b2236,#14324a)';
+  const names=['SAHER-10','Moaz Draz','Zw ⚡','Mohamed 777','DEMA','أبو جبل','Elshiko','نادر','Vy','sief Muhammad'];
+  const pick=()=>{const n=names[Math.floor(Math.random()*names.length)];return{uniqueId:'u_'+n,nickname:n}};
+  const T=document.createElement('div');T.id='test';document.body.appendChild(T);
+  const b=(t,f)=>{const x=document.createElement('button');x.textContent=t;x.onclick=f;T.appendChild(x)};
+  b('🌹 وردة',()=>onTF({event:'gift',data:{...pick(),giftName:'Rose',giftType:1,repeatCount:1,repeatEnd:true,diamondCount:1}}));
+  b('🍩 هدية 30',()=>onTF({event:'gift',data:{...pick(),giftName:'Doughnut',giftType:2,repeatCount:1,diamondCount:30}}));
+  b('🌹×10 نفس الشخص',()=>{for(let i=1;i<=10;i++)setTimeout(()=>onTF({event:'gift',data:{uniqueId:'u_SAHER-10',nickname:'SAHER-10',giftName:'Rose',giftType:1,repeatCount:i,repeatEnd:i==10,diamondCount:1}}),i*600)});
+  b('🦁 هدية 500',()=>onTF({event:'gift',data:{...pick(),giftName:'Lion',giftType:2,repeatCount:1,diamondCount:500}}));
+  b('❤️ 15 لايك',()=>onTF({event:'like',data:{...pick(),likeCount:15}}));
+  b('❤️×20 عشوائي',()=>{for(let i=0;i<20;i++)setTimeout(()=>onTF({event:'like',data:{...pick(),likeCount:15}}),i*80)});
+  b('🔁 شير',()=>onTF({event:'share',data:{...pick()}}));
+  b('🔁 3 شير مختلفين',()=>names.slice(0,3).forEach((n,i)=>setTimeout(()=>onTF({event:'share',data:{uniqueId:'s_'+n+Math.random(),nickname:n}}),i*100)));
+  b('⏭ خلّص جولة التكبيس',()=>{R.start=now()-ROUND-1});
+  b('💤 المكبسين والمشيرين خرجوا',()=>{for(const k in U)U[k].last-=6*60000;renderAll()});
+  b('🚪 داعم خرج',()=>{const ids=Object.keys(U).filter(k=>U[k].coins>0);present=new Set(ids.slice(1));presentAt=now();for(const k in U)U[k].last-=3*60000;renderAll()});
+  b('🧹 صفر',()=>onTF({event:'chat',data:{uniqueId:'momvpp',comment:'صفر'}}));
+}
+</script>
+</body>
+</html>
