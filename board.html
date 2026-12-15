@@ -167,6 +167,22 @@ body.clear #likes .row,body.clear .duo .it{background:linear-gradient(90deg,rgba
 body.clear .champ{background:none}
 body.clear .champ::before{content:"";position:absolute;inset:0;background:url(img/sup_card.webp) center/100% 100% no-repeat;opacity:.4}
 body.clear .champ .ring{background:conic-gradient(rgba(255,212,92,.9),rgba(255,243,176,.9),rgba(224,160,32,.9),rgba(255,212,92,.9))}
+
+/* الداعم الأول متحرك */
+.champ{animation:champFloat 3s ease-in-out infinite}
+#gCard .champ.pop{animation:pop .6s,champFloat 3s ease-in-out .6s infinite}
+@keyframes champFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.champ .ring{animation:ringGlow 1.8s ease-in-out infinite}
+.champ .ring::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(transparent 0 70%,#fff6c2 80%,transparent 90%);animation:spin 2.2s linear infinite;-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%)}
+@keyframes ringGlow{50%{box-shadow:0 0 34px rgba(255,212,92,1),0 0 60px rgba(255,90,200,.5)}}
+.champ .crw{animation:bob 1.6s ease-in-out infinite}
+.champ .nm{background:linear-gradient(90deg,#fff 0%,#fff 40%,#ffe9a0 50%,#fff 60%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nameShine 2.8s linear infinite;text-shadow:none;filter:drop-shadow(0 2px 4px #000)}
+body.clear .champ .nm,.champ .nm{text-shadow:none}
+@keyframes nameShine{from{background-position:100% 0}to{background-position:-150% 0}}
+.champ .val{animation:valBeat 1.6s ease-in-out infinite;display:inline-block}
+@keyframes valBeat{50%{transform:scale(1.08)}}
+.champ .spk{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6c2;box-shadow:0 0 8px #ffd45c;animation:twinkle 2s ease-in-out infinite;z-index:1}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}}
 /* ===== رئيس التكبيس (تصميم جديد) ===== */
 #likes{top:700px;transform:scale(.75);transform-origin:0 0;width:520px;background:linear-gradient(180deg,rgba(40,10,60,.82),rgba(18,6,32,.72));border:2px solid rgba(255,200,90,.45);box-shadow:0 0 30px rgba(255,60,160,.25),inset 0 0 40px rgba(160,40,255,.15);overflow:visible}
 #likes .lhead{position:relative;height:150px;margin:-46px 0 0}
@@ -304,12 +320,12 @@ function topG(){return Object.entries(U).filter(([id,u])=>u.coins>0&&giftShown(i
 function renderGifts(){const t=topG(),ids=t.map(x=>x[0]);const pop=i=>lastG[i]!==ids[i]&&ids[i]?' pop':'';
   const c=(i)=>t[i]?fmt(t[i][1].coins)+'<i class="coin"></i>':'';
   // الكارت
-  const ch=t[0]?`<div class="champ${pop(0)}"><span class="crw">👑</span><div class="ring">${avHTML(t[0][1])}</div><div class="info"><div class="nm">${esc(t[0][1].n)}</div><div class="val">${c(0)}</div></div></div>`
-    :`<div class="champ"><span class="crw">👑</span><div class="ring"><div class="av">؟</div></div><div class="info"><div class="nm">مكانك مستنيك</div></div></div>`;
-  const it=(i,k)=>t[i]?`<div class="it ${k}${pop(i)}"><span class="rk">${i+1}</span>${avHTML(t[i][1])}<span class="nm">${esc(t[i][1].n)}</span><span class="val">${c(i)}</span></div>`:`<div class="it ${k} empty">${i+1} • مكانك مستنيك</div>`;
+  const ch=t[0]?`<div class="champ${pop(0)}">${[[12,70],[30,20],[55,80],[70,30],[88,65]].map(([x,y],k)=>`<i class="spk" style="left:${x}%;top:${y}%;animation-delay:${k*.4}s"></i>`).join('')}<span class="crw">👑</span><div class="ring">${avHTML(t[0][1])}</div><div class="info"><div class="nm">${esc(t[0][1].n)}</div><div class="val">${c(0)}</div></div></div>`
+    :`<div class="champ"><span class="crw">👑</span><div class="ring"><div class="av">؟</div></div><div class="info"></div></div>`;
+  const it=(i,k)=>t[i]?`<div class="it ${k}${pop(i)}"><span class="rk">${i+1}</span>${avHTML(t[i][1])}<span class="nm">${esc(t[i][1].n)}</span><span class="val">${c(i)}</span></div>`:`<div class="it ${k} empty">${i+1}</div>`;
   gCard.innerHTML=`${ch}<div class="duo">${it(1,'s')}${it(2,'b')}</div><div class="duo">${it(3,'n')}${it(4,'n')}</div>`;
   // المنصة
-  const pd=(i)=>{const u=t[i]&&t[i][1];return `<div class="p p${i+1}${u?'':' empty'}${pop(i)}"><div class="fr"><div class="img wl"></div><div class="img wr"></div><div class="img ce"></div>${u?avHTML(u):'<div class="av">؟</div>'}<span class="rk">${i+1}</span></div><div class="nm">${u?esc(u.n):'القمة مستنياك'}</div><div class="val">${u?c(i):''}</div>${i===0?'<span class="tm" id="gTm"></span>':''}</div>`};
+  const pd=(i)=>{const u=t[i]&&t[i][1];return `<div class="p p${i+1}${u?'':' empty'}${pop(i)}"><div class="fr"><div class="img wl"></div><div class="img wr"></div><div class="img ce"></div>${u?avHTML(u):'<div class="av">؟</div>'}<span class="rk">${i+1}</span></div><div class="nm">${u?esc(u.n):''}</div><div class="val">${u?c(i):''}</div>${i===0?'<span class="tm" id="gTm"></span>':''}</div>`};
   gPod.innerHTML=pd(0)+pd(1)+pd(2);
   lastG=ids;gTick()}
 function gTick(){if(now()>=gSwapAt){gView^=1;gSwapAt=now()+(gView?POD_MS:LIST_MS);gCard.classList.toggle('off',gView===1);gPod.classList.toggle('off',gView===0)}
