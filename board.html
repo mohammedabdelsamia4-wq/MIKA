@@ -183,6 +183,8 @@ body.clear .champ .nm,.champ .nm{text-shadow:none}
 @keyframes valBeat{50%{transform:scale(1.08)}}
 .champ .spk{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6c2;box-shadow:0 0 8px #ffd45c;animation:twinkle 2s ease-in-out infinite;z-index:1}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}}
+#gifts{transition:opacity .4s}
+body.celeOn #gifts{opacity:0}
 /* ===== رئيس التكبيس (تصميم جديد) ===== */
 #likes{top:700px;transform:scale(.75);transform-origin:0 0;width:520px;background:linear-gradient(180deg,rgba(40,10,60,.82),rgba(18,6,32,.72));border:2px solid rgba(255,200,90,.45);box-shadow:0 0 30px rgba(255,60,160,.25),inset 0 0 40px rgba(160,40,255,.15);overflow:visible}
 #likes .lhead{position:relative;height:150px;margin:-46px 0 0}
@@ -227,7 +229,7 @@ body.clear .champ .nm,.champ .nm{text-shadow:none}
 #likeWin .spark{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffd45c;box-shadow:0 0 10px #ffd45c;animation:spark 1.6s ease-out infinite}
 @keyframes spark{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
 /* لقطة شكر الشير */
-#cele{position:absolute;left:0;width:1080px;top:1300px;height:470px;pointer-events:none}
+#cele{position:absolute;left:0;width:1080px;top:215px;z-index:5;transform:scale(.85);transform-origin:50% 0;height:470px;pointer-events:none}
 .cel>*{flex:none}
 .cel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:celIn .7s cubic-bezier(.2,1.3,.4,1) both}
 .cel.out{animation:celOut .5s ease-in both}
@@ -382,7 +384,7 @@ function armHide(){clearTimeout(curT);curT=setTimeout(hideCel,CEL_MS)}
 function hideCel(){const el=cur&&cur.el;if(!el)return;el.classList.add('out');setTimeout(()=>{el.remove();cur=null;nextCel()},500)}
 function paintGift(hit){const el=cur.el;el.querySelector('.cnt').textContent='×'+cur.cnt;const gi=el.querySelector('.gift');gi.style.backgroundImage=cur.g.img?`url('${esc(cur.g.img)}')`:'';gi.textContent=cur.g.img?'':'🎁';gi.style.cssText+=';display:flex;align-items:center;justify-content:center;font-size:52px';
   if(hit){el.classList.remove('hit');el.offsetWidth;el.classList.add('hit')}}
-function nextCel(){const q=celQ.shift();if(!q)return;cur=q;const d=document.createElement('div');q.el=d;
+function nextCel(){const q=celQ.shift();if(!q){document.body.classList.remove('celeOn');return}document.body.classList.add('celeOn');cur=q;const d=document.createElement('div');q.el=d;
   if(q.type==='gift'){d.className='cel giftc';d.innerHTML=`<div class="beams"></div>${STREAKS()}<div class="crown">👑</div><div class="ring">${avHTML(q)}<div class="gift"></div><div class="cnt"></div></div><div class="plate">${esc(q.n)}</div><div class="msg">شكرًا على الهدية 🎁</div>`;celEl.appendChild(d);paintGift(false)}
   else{d.className='cel';d.innerHTML=`<div class="beams"></div>${STREAKS()}<div class="crown">👑</div><div class="ring">${avHTML(q)}</div><div class="plate">${esc(q.n)}</div><div class="msg">شكرًا على الشير 💛</div>`;celEl.appendChild(d)}
   chime(false);armHide()}
