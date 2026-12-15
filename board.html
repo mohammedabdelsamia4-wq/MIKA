@@ -389,6 +389,8 @@ setInterval(tick,250);
 /* ---------- لقطة الشكر تحت (الهدايا والشير) ---------- */
 const celEl=document.getElementById('cele');const celQ=[];let cur=null,curT=0;
 const STREAKS=()=>Array.from({length:8},(_,i)=>{const left=i%2?60+Math.random()*120:760+Math.random()*120,top=60+Math.random()*260,w=160+Math.random()*220,dx=(i%2?1:-1)*(200+Math.random()*200);return`<i class="streak" style="left:${left}px;top:${top}px;width:${w}px;--dx:${dx}px;animation-delay:${(Math.random()*.8).toFixed(2)}s"></i>`}).join('');
+const followed=new Set();
+function queueFollow(id,u){if(followed.has(id))return;followed.add(id);celQ.push({type:'follow',id,n:u.n,pic:u.pic});if(!cur)nextCel()}
 function queueShare(id,u){if(now()-(celLast[id]||0)<CEL_COOLDOWN)return;if(cur&&cur.id===id&&cur.type==='share')return;if(celQ.some(q=>q.id===id&&q.type==='share'))return;
   celLast[id]=now();celQ.push({type:'share',id,n:u.n,pic:u.pic});if(!cur)nextCel()}
 function queueGift(id,u,d,cnt){const g={img:d.giftPictureUrl||'',name:d.giftName||''};
@@ -402,7 +404,7 @@ function paintGift(hit){const el=cur.el;el.querySelector('.cnt').textContent='×
   if(hit){el.classList.remove('hit');el.offsetWidth;el.classList.add('hit')}}
 function nextCel(){const q=celQ.shift();if(!q){document.body.classList.remove('celeOn');return}document.body.classList.add('celeOn');cur=q;const d=document.createElement('div');q.el=d;
   if(q.type==='gift'){d.className='cel giftc';d.innerHTML=`<div class="beams"></div>${STREAKS()}<div class="crown">👑</div><div class="ring">${avHTML(q)}<div class="gift"></div><div class="cnt"></div></div><div class="plate">${esc(q.n)}</div><div class="msg">شكرًا على الهدية 🎁</div>`;celEl.appendChild(d);paintGift(false)}
-  else{d.className='cel';d.innerHTML=`<div class="beams"></div>${STREAKS()}<div class="crown">👑</div><div class="ring">${avHTML(q)}</div><div class="plate">${esc(q.n)}</div><div class="msg">شكرًا على الشير 💛</div>`;celEl.appendChild(d)}
+  else{d.className='cel';d.innerHTML=`<div class="beams"></div>${STREAKS()}<div class="crown">👑</div><div class="ring">${avHTML(q)}</div><div class="plate">${esc(q.n)}</div><div class="msg">${q.type==='follow'?'شكرًا على المتابعة 🤍':'شكرًا على الشير 💛'}</div>`;celEl.appendChild(d)}
   chime(false);armHide()}
 
 /* صوت خفيف */
@@ -421,6 +423,7 @@ function onTF(m){const ev=m.event,d=m.data||{};
     else n=+d.repeatCount||1;
     if(n>0){u.coins+=coin*n;queueGift(id,u,d,n)}renderGifts()}
   else if(ev==='like'){R.likes[id]=(R.likes[id]||0)+(+d.likeCount||1);renderLikes()}
+  else if(ev==='follow'||(ev==='social'&&/follow/i.test(d.displayType||''))){queueFollow(id,u)}
   else if(ev==='share'||(ev==='social'&&/share/i.test(d.displayType||''))){
     if(now()-(lastShare[id]||0)<1500)return;lastShare[id]=now();   // نفس الشير جاي مرتين
     u.shares++;renderShares();queueShare(id,u)}
@@ -447,6 +450,7 @@ if(TEST){document.body.style.background='#1d2238 linear-gradient(160deg,#3b2236,
   b('🦁 هدية 500',()=>onTF({event:'gift',data:{...pick(),giftName:'Lion',giftType:2,repeatCount:1,diamondCount:500}}));
   b('❤️ 15 لايك',()=>onTF({event:'like',data:{...pick(),likeCount:15}}));
   b('❤️×20 عشوائي',()=>{for(let i=0;i<20;i++)setTimeout(()=>onTF({event:'like',data:{...pick(),likeCount:15}}),i*80)});
+  b('➕ متابعة',()=>onTF({event:'follow',data:{...pick()}}));
   b('🔁 شير',()=>onTF({event:'share',data:{...pick()}}));
   b('🔁 3 شير مختلفين',()=>names.slice(0,3).forEach((n,i)=>setTimeout(()=>onTF({event:'share',data:{uniqueId:'s_'+n+Math.random(),nickname:n}}),i*100)));
   b('🔄 بدّل شكل الداعمين',()=>{gSwapAt=0;gTick()});
