@@ -26,7 +26,8 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 .slot.first .av{width:124px;height:124px;border-color:#ffd45c}
 .slot .rk{position:absolute;top:96px;right:34px;width:38px;height:38px;border-radius:50%;background:#3a4066;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;border:2px solid #0d0f1c}
 .slot.first .rk{background:#ffd45c;color:#1b1400;top:112px;right:44px}
-.slot .nm{margin-top:8px;font-weight:800;font-size:25px;max-width:96%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot>*{flex:none}
+.slot .nm{line-height:1.4;margin-top:8px;font-weight:800;font-size:25px;max-width:96%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot .val{font-weight:900;font-size:25px;color:#ffd45c}
 .slot.empty .av{background:rgba(255,255,255,.06);color:#7d84a3;font-size:40px}
 .slot.empty .nm{color:#8d94b3;font-size:22px}
@@ -65,6 +66,7 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 #likeWin{position:absolute;inset:0;border-radius:30px;background:rgba(12,10,24,.94);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:3}
 #likeWin.show{display:flex;animation:zin .6s cubic-bezier(.2,1.4,.4,1)}
 #likeWin .t{font-weight:900;font-size:40px;color:#ffd45c}
+#likeWin>*{flex:none}
 #likeWin .wreath{position:relative;width:230px;height:230px;margin:14px 0;display:flex;align-items:center;justify-content:center}
 #likeWin .wreath svg{position:absolute;inset:0}
 #likeWin .av{width:150px;height:150px;font-size:60px;border:5px solid #ff5a7a}
@@ -72,7 +74,8 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 #likeWin .val{font-weight:900;font-size:34px;color:#ff5a7a}
 @keyframes zin{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 /* لقطة شكر الشير */
-#cele{position:absolute;left:0;width:1080px;top:1450px;height:420px;pointer-events:none}
+#cele{position:absolute;left:0;width:1080px;top:1420px;height:470px;pointer-events:none}
+.cel>*{flex:none}
 .cel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:celIn .7s cubic-bezier(.2,1.3,.4,1) both}
 .cel.out{animation:celOut .5s ease-in both}
 @keyframes celIn{0%{transform:translateY(160px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
@@ -81,17 +84,17 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 .streak{position:absolute;height:10px;border-radius:10px;background:linear-gradient(90deg,transparent,#fff,transparent);filter:blur(1px);opacity:0;animation:streak 1.4s ease-out forwards}
 @keyframes streak{0%{opacity:0;transform:translateX(0) scaleX(.2)}30%{opacity:.95}100%{opacity:0;transform:translateX(var(--dx)) scaleX(1.3)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.cel .crown{font-size:84px;margin-bottom:-20px;z-index:2;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));animation:bob 1.6s ease-in-out infinite}
+.cel .crown{font-size:84px;line-height:1;margin-bottom:-20px;z-index:2;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .cel .ring{position:relative;width:200px;height:200px;border-radius:50%;padding:7px;background:conic-gradient(#ffd45c,#fff3b0,#e0a020,#ffd45c);box-shadow:0 0 50px rgba(255,212,92,.8)}
 .cel .ring .av{width:100%;height:100%;font-size:80px;border:5px solid #120d00;box-sizing:border-box}
-.cel .plate{margin-top:-18px;z-index:2;padding:8px 38px;border-radius:40px;background:linear-gradient(180deg,#2c2208,#120d00);border:3px solid #ffd45c;font-weight:900;font-size:40px;color:#ffe9a0;max-width:700px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 0 24px rgba(255,212,92,.5)}
+.cel .plate{margin-top:-18px;z-index:2;padding:10px 40px;line-height:1.35;border-radius:40px;background:linear-gradient(180deg,#2c2208,#120d00);border:3px solid #ffd45c;font-weight:900;font-size:40px;color:#ffe9a0;max-width:700px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 0 24px rgba(255,212,92,.5)}
 .cel .gift{position:absolute;right:-70px;bottom:-6px;width:96px;height:96px;border-radius:50%;background:#1b1530 center/70% no-repeat;border:3px solid #ffd45c;box-shadow:0 0 20px rgba(255,212,92,.6);z-index:3}
 .cel .cnt{position:absolute;left:-96px;top:50%;margin-top:-34px;font-weight:900;font-size:60px;color:#ffd45c;text-shadow:0 3px 12px rgba(0,0,0,.8);direction:ltr}
 .cel.giftc .ring{background:conic-gradient(#ff5ac8,#ffd45c,#5ad8ff,#ff5ac8)}
 .cel.hit .ring{animation:hit .45s}
 @keyframes hit{40%{transform:scale(1.12)}}
-.cel .msg{margin-top:10px;font-weight:900;font-size:36px;text-shadow:0 3px 12px rgba(0,0,0,.8)}
+.cel .msg{line-height:1.4;margin-top:10px;font-weight:900;font-size:36px;text-shadow:0 3px 12px rgba(0,0,0,.8)}
 /* لوحة التجربة */
 #test{position:fixed;left:8px;bottom:8px;z-index:99;display:flex;flex-wrap:wrap;gap:6px;max-width:560px;background:rgba(0,0,0,.75);padding:8px;border-radius:12px}
 #test button{font:700 14px Cairo,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid #555;background:#222;color:#fff;cursor:pointer}
