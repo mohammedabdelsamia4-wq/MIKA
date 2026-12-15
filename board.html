@@ -113,7 +113,17 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 #gPod .p1 .fr{width:380px;height:294px}
 #gPod .p2 .fr,#gPod .p3 .fr{width:220px;height:150px}
 #gPod .fr .img{position:absolute;inset:0;background:center/contain no-repeat;z-index:1}
-#gPod .p1 .img{background-image:url(img/sup_wings1.webp);animation:flap 3s ease-in-out infinite}
+#gPod .p1 .img{background-image:url(img/sup_wings1.webp)}
+#gPod .img.wl{clip-path:inset(0 72% 0 0);transform-origin:28% 58%;animation:flapL 1.3s ease-in-out infinite}
+#gPod .img.wr{clip-path:inset(0 0 0 72%);transform-origin:72% 58%;animation:flapR 1.3s ease-in-out infinite}
+#gPod .img.ce{clip-path:inset(0 27% 0 27%)}
+#gPod .p2 .img.wl,#gPod .p3 .img.wl{clip-path:inset(0 77% 0 0);transform-origin:23% 55%}
+#gPod .p2 .img.wr,#gPod .p3 .img.wr{clip-path:inset(0 0 0 77%);transform-origin:77% 55%}
+#gPod .p2 .img.ce,#gPod .p3 .img.ce{clip-path:inset(0 22% 0 22%)}
+#gPod .p2 .img.wl,#gPod .p2 .img.wr{animation-delay:-.4s}#gPod .p3 .img.wl,#gPod .p3 .img.wr{animation-delay:-.8s}
+@keyframes flapL{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(14deg)}}
+@keyframes flapR{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-14deg)}}
+#gPod .p1 .fr{animation:flap 2.6s ease-in-out infinite}
 #gPod .p2 .img{background-image:url(img/sup_wings2.webp)}
 #gPod .p3 .img{background-image:url(img/sup_wings3.webp)}
 @keyframes flap{50%{transform:translateY(-6px) scale(1.03)}}
@@ -281,7 +291,7 @@ function renderGifts(){const t=topG(),ids=t.map(x=>x[0]);const pop=i=>lastG[i]!=
   const it=(i,k)=>t[i]?`<div class="it ${k}${pop(i)}"><span class="rk">${i+1}</span>${avHTML(t[i][1])}<span class="nm">${esc(t[i][1].n)}</span><span class="val">${c(i)}</span></div>`:`<div class="it ${k} empty">${i+1} • مكانك مستنيك</div>`;
   gCard.innerHTML=`<div class="ghd"><span>👑 ملك الداعمين</span><small>أعلى 5 داعمين</small></div>${ch}<div class="duo">${it(1,'s')}${it(2,'b')}</div><div class="duo">${it(3,'n')}${it(4,'n')}</div>`;
   // المنصة
-  const pd=(i)=>{const u=t[i]&&t[i][1];return `<div class="p p${i+1}${u?'':' empty'}${pop(i)}"><div class="fr"><div class="img"></div>${u?avHTML(u):'<div class="av">؟</div>'}<span class="rk">${i+1}</span></div><div class="nm">${u?esc(u.n):'القمة مستنياك'}</div><div class="val">${u?c(i):''}</div>${i===0?'<span class="tm" id="gTm"></span><span class="lb">👑 ملك الداعمين</span>':''}</div>`};
+  const pd=(i)=>{const u=t[i]&&t[i][1];return `<div class="p p${i+1}${u?'':' empty'}${pop(i)}"><div class="fr"><div class="img wl"></div><div class="img wr"></div><div class="img ce"></div>${u?avHTML(u):'<div class="av">؟</div>'}<span class="rk">${i+1}</span></div><div class="nm">${u?esc(u.n):'القمة مستنياك'}</div><div class="val">${u?c(i):''}</div>${i===0?'<span class="tm" id="gTm"></span><span class="lb">👑 ملك الداعمين</span>':''}</div>`};
   gPod.innerHTML=pd(0)+pd(1)+pd(2);
   lastG=ids;gTick()}
 function gTick(){if(now()>=gSwapAt){gView^=1;gSwapAt=now()+(gView?POD_MS:LIST_MS);gCard.classList.toggle('off',gView===1);gPod.classList.toggle('off',gView===0)}
