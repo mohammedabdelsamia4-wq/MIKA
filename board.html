@@ -240,7 +240,7 @@ body.clear #likes .row,body.clear .duo .it{background:linear-gradient(90deg,rgba
   </div>
   <div id="likes" class="panel list">
     <div class="lhead"><div class="lbanner"></div><div class="ltitle">رئيس التكبيس</div><div class="lemb"></div>
-      <div class="ltimer" id="timer">05:00</div><div class="lsub">❤️ كبّس وخد اللقب</div></div>
+      <div class="ltimer" id="timer">03:00</div><div class="lsub">❤️ كبّس وخد اللقب</div></div>
     <div id="prevBox"></div>
     <div class="rows" id="likeRows"></div>
     <div id="likeWin"></div>
@@ -257,7 +257,7 @@ const Q=new URLSearchParams(location.search);
 const TEST=Q.has('test'), MUTE=Q.has('mute');
 if(Q.has('clear'))document.body.classList.add('clear');
 const IDLE=(+Q.get('idle')||5)*60000;          // الاسم يتشال بعد 5 دقايق من غير تفاعل
-const ROUND=(+Q.get('round')||5)*60000;        // جولة التكبيس 5 دقايق
+const ROUND=(+Q.get('round')||3)*60000;        // جولة التكبيس 3 دقايق
 const CEL_MS=7000, CEL_COOLDOWN=30000;         // لقطة الشير 7 ثواني، ولنفس الشخص مرة كل 30 ثانية
 const HOSTS=['momvpp','user6834665512770'];
 const ROWH=66;
