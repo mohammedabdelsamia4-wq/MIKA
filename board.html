@@ -53,7 +53,7 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 @keyframes bump{40%{filter:brightness(1.6)}}
 #likes{top:620px}
 #likes .val{color:#ff5a7a}
-#shares{top:1230px}
+#shares{top:1300px}
 #likes.winning{min-height:640px}
 #shares .val{color:#5ad8ff}
 .timer{font-weight:900;font-size:28px;padding:4px 16px;border-radius:16px;background:rgba(0,0,0,.45);border:2px solid rgba(255,90,122,.5);direction:ltr}
@@ -74,8 +74,74 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 #likeWin .val{font-weight:900;font-size:34px;color:#ff5a7a}
 @keyframes zin{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 
+
+/* ===== الداعمين: شكلين بيتبدلوا ===== */
+#gifts{left:190px;top:220px;width:700px;height:440px;background:none;border:none;box-shadow:none;backdrop-filter:none}
+.gv{position:absolute;inset:0;transition:opacity .7s,transform .7s cubic-bezier(.2,1.2,.4,1)}
+.gv.off{opacity:0;transform:scale(.85) translateY(-20px);pointer-events:none}
+/* شكل الكارت */
+#gCard{left:40px;right:40px;bottom:auto;height:380px;border-radius:26px;background:linear-gradient(180deg,rgba(26,10,40,.86),rgba(12,6,24,.78));border:2px solid rgba(255,200,90,.45);box-shadow:0 0 26px rgba(255,60,170,.25)}
+#gCard .ghd{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 4px;font-weight:900;font-size:28px}
+#gCard .ghd small{font-size:18px;color:#c9b8e6;font-weight:700}
+.champ{position:relative;margin:4px 6px;height:190px;border-radius:24px;background:url(img/sup_card.webp) center/100% 100% no-repeat;overflow:hidden;display:flex;align-items:center;gap:18px;padding:0 22px;box-sizing:border-box}
+.champ::after{content:"";position:absolute;inset:8px;border-radius:18px;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);animation:shine 4s ease-in-out infinite}
+.champ .ring{margin-right:18px;position:relative;width:130px;height:130px;flex:none;border-radius:50%;padding:5px;background:conic-gradient(#ffd45c,#fff3b0,#e0a020,#ffd45c);box-shadow:0 0 20px rgba(255,212,92,.7)}
+.champ .ring .av{width:100%;height:100%;font-size:54px;border:3px solid #120d00;box-sizing:border-box}
+.champ .info{flex:1;min-width:0;z-index:1}
+.champ .lab{font-weight:800;font-size:22px;color:#ffd45c}
+.champ .nm{font-weight:900;font-size:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 8px #000}
+.champ .val{font-weight:900;font-size:34px;color:#ffe08a;text-shadow:0 2px 8px #000}
+.champ .crw{position:absolute;left:30px;top:16px;font-size:40px;z-index:1}
+.duo{display:flex;gap:12px;margin:10px 16px 0}
+.duo .it{flex:1;min-width:0;height:66px;border-radius:16px;display:flex;align-items:center;gap:10px;padding:0 12px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12)}
+.duo .it .rk{width:34px;height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px}
+.duo .it.s .rk{background:#c8d2eb;color:#141a2c}.duo .it.b .rk{background:#e28a4a;color:#1e0f00}
+.duo .it .av{width:44px;height:44px;flex:none;font-size:20px}
+.duo .it .nm{flex:1;min-width:0;font-weight:800;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duo .it .val{font-weight:900;font-size:22px;color:#ffd45c;flex:none}
+.duo .it.empty{color:#8d94b3;justify-content:center;font-weight:700;font-size:19px}
+#gCard .gft{text-align:center;margin-top:8px;font-weight:700;font-size:19px;color:#c9b8e6}
+/* شكل المنصة */
+#gPod .p{position:absolute;display:flex;flex-direction:column;align-items:center}
+#gPod .p>*{flex:none}
+#gPod .p1{left:50%;top:0;width:380px;margin-left:-190px}
+#gPod .p2{left:0;top:170px;width:220px}
+#gPod .p3{right:0;top:170px;width:220px}
+#gPod .fr{position:relative;display:flex;align-items:center;justify-content:center}
+#gPod .p1 .fr{width:380px;height:294px}
+#gPod .p2 .fr,#gPod .p3 .fr{width:220px;height:150px}
+#gPod .fr .img{position:absolute;inset:0;background:center/contain no-repeat;z-index:1}
+#gPod .p1 .img{background-image:url(img/sup_wings1.webp);animation:flap 3s ease-in-out infinite}
+#gPod .p2 .img{background-image:url(img/sup_wings2.webp)}
+#gPod .p3 .img{background-image:url(img/sup_wings3.webp)}
+@keyframes flap{50%{transform:translateY(-6px) scale(1.03)}}
+#gPod .fr .av{position:absolute;z-index:0;left:50%}
+#gPod .p1 .av{width:152px;height:152px;font-size:60px;margin-left:-76px;top:103px}
+#gPod .p2 .av,#gPod .p3 .av{width:100px;height:100px;font-size:40px;margin-left:-50px;top:26px}
+#gPod .nm{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 8px #000,0 0 2px #000;max-width:100%}
+#gPod .p1 .nm{font-size:38px;margin-top:-14px;letter-spacing:.5px}
+#gPod .p2 .nm,#gPod .p3 .nm{font-size:24px;margin-top:8px}
+#gPod .val{font-weight:900;color:#ffd45c;text-shadow:0 2px 8px #000}
+#gPod .p1 .val{font-size:32px}#gPod .p2 .val,#gPod .p3 .val{font-size:22px}
+#gPod .rk{position:absolute;bottom:-4px;left:50%;margin-left:-17px;width:34px;height:34px;border-radius:50%;background:#ffd45c;color:#1b1400;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;z-index:2}
+#gPod .p1 .rk{bottom:14px}
+#gPod .p2 .rk{background:#c8d2eb}#gPod .p3 .rk{background:#e28a4a}
+#gPod .tm{position:absolute;z-index:3;right:-70px;top:60px;font-weight:900;font-size:24px;padding:2px 12px;border-radius:12px;background:rgba(0,0,0,.6);direction:ltr}
+#gPod .lb{position:absolute;z-index:3;left:-110px;top:64px;font-weight:800;font-size:18px;padding:3px 12px;border-radius:12px;background:rgba(0,0,0,.6)}
+#gPod .empty .av{background:rgba(255,255,255,.08);color:#9aa0c0}
+#gPod .empty .nm{color:#c9cbe0;font-size:20px}
+.gv .pop{animation:pop .6s}
+/* فايز التكبيس: كارت صغير مكان القايمة */
+#likes.winning{min-height:540px}
+#likeWin{top:124px;padding-bottom:10px;box-sizing:border-box;border-radius:0 0 30px 30px}
+#likeWin .emb{display:none}
+#likeWin .t{font-size:32px}
+#likeWin .wreath{width:220px;height:180px;margin:4px 0}
+#likeWin .av{width:100px;height:100px;font-size:44px;margin-top:-18px;border-width:4px}
+#likeWin .nm{font-size:32px}
+#likeWin .val{font-size:30px}
 /* ===== رئيس التكبيس (تصميم جديد) ===== */
-#likes{top:610px;width:520px;background:linear-gradient(180deg,rgba(40,10,60,.82),rgba(18,6,32,.72));border:2px solid rgba(255,200,90,.45);box-shadow:0 0 30px rgba(255,60,160,.25),inset 0 0 40px rgba(160,40,255,.15);overflow:visible}
+#likes{top:690px;width:520px;background:linear-gradient(180deg,rgba(40,10,60,.82),rgba(18,6,32,.72));border:2px solid rgba(255,200,90,.45);box-shadow:0 0 30px rgba(255,60,160,.25),inset 0 0 40px rgba(160,40,255,.15);overflow:visible}
 #likes .lhead{position:relative;height:150px;margin:-46px 0 0}
 #likes .lbanner{position:absolute;left:50%;top:18px;width:470px;height:204px;margin-left:-235px;background:url(img/tap_banner.webp) center/contain no-repeat;transform:scale(.62);transform-origin:50% 0}
 #likes .ltitle{position:absolute;left:0;right:70px;top:44px;text-align:center;font-weight:900;font-size:38px;color:#fff;text-shadow:0 0 12px rgba(255,80,190,.9),0 2px 4px #000;letter-spacing:.5px}
@@ -146,9 +212,8 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 <body>
 <div id="stage">
   <div id="gifts" class="panel">
-    <div class="head"><span class="ttl">الأعلى دعم</span><span class="sub">👑 المتصدر في النص</span></div>
-    <div id="slots"></div>
-    <div class="foot"><span class="sub" id="gCount"></span><span class="sub">كل هدية بتقرّبك من الصدارة</span></div>
+    <div id="gCard" class="gv"></div>
+    <div id="gPod" class="gv off"></div>
   </div>
   <div id="likes" class="panel list">
     <div class="lhead"><div class="lbanner"></div><div class="ltitle">رئيس التكبيس</div><div class="lemb"></div>
@@ -202,18 +267,24 @@ function avHTML(u,cls=''){const ini=esc((u.n||'؟').trim().charAt(0)||'؟');
   return u.pic?`<div class="av ${cls}" style="background-image:url('${esc(u.pic)}')"></div>`:`<div class="av ${cls}">${ini}</div>`}
 const fmt=n=>n>=10000?(n/1000).toFixed(n>=100000?0:1)+'K':String(Math.round(n));
 
-/* ---------- الأعلى دعم ---------- */
-const slotsEl=document.getElementById('slots');
-const ORDER=[3,1,0,2,4];  // ترتيب الأماكن على الشاشة: 4 2 1 3 5
-let lastGiftTop=[];
-function renderGifts(){const top=Object.entries(U).filter(([id,u])=>u.coins>0&&giftShown(id,u)).sort((a,b)=>b[1].coins-a[1].coins).slice(0,5);
-  const ids=top.map(t=>t[0]);
-  slotsEl.innerHTML=ORDER.map(i=>{const t=top[i];const first=i===0?' first':'';
-    if(!t)return `<div class="slot empty${first}"><span class="crown">👑</span><div class="av">؟</div><span class="rk">${i+1}</span><div class="nm">مكانك مستنيك</div><div class="val">0 🪙</div></div>`;
-    const [id,u]=t,pop=lastGiftTop[i]!==id?' pop':'';
-    return `<div class="slot${first}${pop}"><span class="crown">👑</span>${avHTML(u)}<span class="rk">${i+1}</span><div class="nm">${esc(u.n)}</div><div class="val">${fmt(u.coins)} 🪙</div></div>`}).join('');
-  lastGiftTop=ids;
-  document.getElementById('gCount').textContent=top.length?`المشاركين: ${top.length}`:'';}
+/* ---------- الأعلى دعم: أول 3، شكلين بيتبدلوا كل 30 ثانية ---------- */
+const SWAP=30000;let gView=0,gSwapAt=now()+SWAP,lastG=[];
+const gCard=document.getElementById('gCard'),gPod=document.getElementById('gPod');
+function topG(){return Object.entries(U).filter(([id,u])=>u.coins>0&&giftShown(id,u)).sort((a,b)=>b[1].coins-a[1].coins).slice(0,3)}
+function renderGifts(){const t=topG(),ids=t.map(x=>x[0]);const pop=i=>lastG[i]!==ids[i]&&ids[i]?' pop':'';
+  const c=(i)=>t[i]?fmt(t[i][1].coins)+' 🪙':'';
+  // الكارت
+  const ch=t[0]?`<div class="champ${pop(0)}"><span class="crw">👑</span><div class="ring">${avHTML(t[0][1])}</div><div class="info"><div class="lab">بطل الداعمين</div><div class="nm">${esc(t[0][1].n)}</div><div class="val">${c(0)}</div></div></div>`
+    :`<div class="champ"><span class="crw">👑</span><div class="ring"><div class="av">؟</div></div><div class="info"><div class="lab">بطل الداعمين</div><div class="nm">مكانك مستنيك</div></div></div>`;
+  const it=(i,k)=>t[i]?`<div class="it ${k}${pop(i)}"><span class="rk">${i+1}</span>${avHTML(t[i][1])}<span class="nm">${esc(t[i][1].n)}</span><span class="val">${c(i)}</span></div>`:`<div class="it ${k} empty">${i+1} • مكانك مستنيك</div>`;
+  gCard.innerHTML=`<div class="ghd"><span>👑 ملك الداعمين</span><small>أعلى 3 دلوقتي</small></div>${ch}<div class="duo">${it(1,'s')}${it(2,'b')}</div><div class="gft">ادعم وخد الصدارة 👑</div>`;
+  // المنصة
+  const pd=(i)=>{const u=t[i]&&t[i][1];return `<div class="p p${i+1}${u?'':' empty'}${pop(i)}"><div class="fr"><div class="img"></div>${u?avHTML(u):'<div class="av">؟</div>'}<span class="rk">${i+1}</span></div><div class="nm">${u?esc(u.n):'القمة مستنياك'}</div><div class="val">${u?c(i):''}</div>${i===0?'<span class="tm" id="gTm"></span><span class="lb">👑 ملك الداعمين</span>':''}</div>`};
+  gPod.innerHTML=pd(0)+pd(1)+pd(2);
+  lastG=ids;gTick()}
+function gTick(){if(now()>=gSwapAt){gView^=1;gSwapAt=now()+SWAP;gCard.classList.toggle('off',gView===1);gPod.classList.toggle('off',gView===0)}
+  const e=document.getElementById('gTm');if(e){const s=Math.max(0,Math.ceil((gSwapAt-now())/1000));e.textContent='00:'+String(s).padStart(2,'0')}}
+setInterval(gTick,250);
 
 /* ---------- قوايم بترتيب متحرك ---------- */
 function renderList(el,items,max,valFn,emptyTxt){
@@ -244,7 +315,7 @@ function endRound(){const best=Object.entries(R.likes).filter(([id])=>U[id]).sor
   if(best&&best[1]>0){const u=U[best[0]];prevWin={n:u.n,pic:u.pic,c:best[1]};
     const sp=Array.from({length:14},(_,i)=>{const a=i/14*6.283,r=160+Math.random()*60;return`<i class="spark" style="left:50%;top:45%;--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px;animation-delay:${(Math.random()*1.2).toFixed(2)}s"></i>`}).join('');
     winEl.innerHTML=`${sp}<div class="emb"></div><div class="t">الفائز بالتكبيس</div><div class="wreath"><div class="wimg"></div>${avHTML(u)}</div><div class="nm">${esc(u.n)}</div><div class="val">❤ ${fmt(best[1])}</div>`;
-    const lp=document.getElementById('likes');lp.classList.add('winning');winEl.classList.remove('show');winEl.offsetWidth;winEl.classList.add('show');clearTimeout(winT);winT=setTimeout(()=>{winEl.classList.remove('show');lp.classList.remove('winning')},8000);chime(true)}
+    const lp=document.getElementById('likes');lp.classList.add('winning');winEl.classList.remove('show');winEl.offsetWidth;winEl.classList.add('show');clearTimeout(winT);winT=setTimeout(()=>{winEl.classList.remove('show');lp.classList.remove('winning')},10000);chime(true)}
   R={start:now(),likes:{}};renderLikes();save()}
 function tick(){let left=ROUND-(now()-R.start);if(left<=0){endRound();left=ROUND}
   const s=Math.ceil(left/1000);timerEl.classList.toggle('hot',s<=30);timerEl.textContent='⏱ '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
@@ -313,6 +384,7 @@ if(TEST){document.body.style.background='#1d2238 linear-gradient(160deg,#3b2236,
   b('❤️×20 عشوائي',()=>{for(let i=0;i<20;i++)setTimeout(()=>onTF({event:'like',data:{...pick(),likeCount:15}}),i*80)});
   b('🔁 شير',()=>onTF({event:'share',data:{...pick()}}));
   b('🔁 3 شير مختلفين',()=>names.slice(0,3).forEach((n,i)=>setTimeout(()=>onTF({event:'share',data:{uniqueId:'s_'+n+Math.random(),nickname:n}}),i*100)));
+  b('🔄 بدّل شكل الداعمين',()=>{gSwapAt=0;gTick()});
   b('⏭ خلّص جولة التكبيس',()=>{R.start=now()-ROUND-1});
   b('💤 المكبسين والمشيرين خرجوا',()=>{for(const k in U)U[k].last-=6*60000;renderAll()});
   b('🚪 داعم خرج',()=>{const ids=Object.keys(U).filter(k=>U[k].coins>0);present=new Set(ids.slice(1));presentAt=now();for(const k in U)U[k].last-=3*60000;renderAll()});
