@@ -76,7 +76,7 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 
 
 /* ===== الداعمين: شكلين بيتبدلوا ===== */
-#gifts{left:190px;top:350px;width:700px;height:440px;transform:scale(.8);transform-origin:50% 0;background:none;border:none;box-shadow:none;backdrop-filter:none}
+#gifts{left:190px;top:290px;width:700px;height:440px;transform:scale(.95);transform-origin:50% 0;background:none;border:none;box-shadow:none;backdrop-filter:none}
 .gv{position:absolute;inset:0;transition:opacity .7s,transform .7s cubic-bezier(.2,1.2,.4,1)}
 .gv.off{opacity:0;transform:scale(.85) translateY(-20px);pointer-events:none}
 /* شكل الكارت */
@@ -186,7 +186,7 @@ body.clear .champ .nm,.champ .nm{text-shadow:none}
 #gifts{transition:opacity .4s}
 
 /* ===== رئيس التكبيس (تصميم جديد) ===== */
-#likes{top:700px;transform:scale(.75);transform-origin:0 0;width:520px;background:linear-gradient(180deg,rgba(40,10,60,.82),rgba(18,6,32,.72));border:2px solid rgba(255,200,90,.45);box-shadow:0 0 30px rgba(255,60,160,.25),inset 0 0 40px rgba(160,40,255,.15);overflow:visible}
+#likes{top:770px;transform:scale(.92);transform-origin:0 0;width:520px;background:linear-gradient(180deg,rgba(40,10,60,.82),rgba(18,6,32,.72));border:2px solid rgba(255,200,90,.45);box-shadow:0 0 30px rgba(255,60,160,.25),inset 0 0 40px rgba(160,40,255,.15);overflow:visible}
 #likes .lhead{position:relative;height:150px;margin:-46px 0 0}
 #likes .lbanner{position:absolute;left:50%;top:18px;width:470px;height:204px;margin-left:-235px;background:url(img/tap_banner.webp) center/contain no-repeat;transform:scale(.62);transform-origin:50% 0}
 #likes .ltitle{position:absolute;left:0;right:70px;top:44px;text-align:center;font-weight:900;font-size:38px;color:#fff;text-shadow:0 0 12px rgba(255,80,190,.9),0 2px 4px #000;letter-spacing:.5px}
@@ -229,7 +229,7 @@ body.clear .champ .nm,.champ .nm{text-shadow:none}
 #likeWin .spark{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffd45c;box-shadow:0 0 10px #ffd45c;animation:spark 1.6s ease-out infinite}
 @keyframes spark{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
 /* لقطة شكر الشير */
-#cele{position:absolute;left:470px;width:520px;top:820px;z-index:5;transform:scale(.8);transform-origin:50% 0;height:470px;pointer-events:none}
+#cele{position:absolute;left:490px;width:520px;top:930px;z-index:5;transform:scale(.8);transform-origin:50% 0;height:470px;pointer-events:none}
 .cel>*{flex:none}
 .cel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:celIn .7s cubic-bezier(.2,1.3,.4,1) both}
 .cel.out{animation:celOut .5s ease-in both}
@@ -254,6 +254,22 @@ body.clear .champ .nm,.champ .nm{text-shadow:none}
 #test{position:fixed;left:8px;bottom:8px;z-index:99;display:flex;flex-wrap:wrap;gap:6px;max-width:560px;background:rgba(0,0,0,.75);padding:8px;border-radius:12px}
 #test button{font:700 14px Cairo,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid #555;background:#222;color:#fff;cursor:pointer}
 #conn{position:fixed;right:8px;bottom:8px;z-index:99;font:700 13px Cairo,sans-serif;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.6)}
+
+/* وضوح الأسماء فوق الخلفيات الزحمة */
+body.clear #likes .row,body.clear .duo .it{background:rgba(0,0,0,.42)!important}
+body.clear #likes .row.r1{background:linear-gradient(90deg,rgba(120,80,0,.65),rgba(0,0,0,.45))!important}
+body.clear #likes .row.r2{background:linear-gradient(90deg,rgba(90,100,130,.6),rgba(0,0,0,.45))!important}
+body.clear #likes .row.r3{background:linear-gradient(90deg,rgba(120,60,20,.6),rgba(0,0,0,.45))!important}
+#likes .row .nm{font-size:27px}
+#likes .row .val{font-size:28px}
+.duo .it .nm{font-size:25px}.duo .it .val{font-size:24px}
+body.clear .nm,body.clear .val{text-shadow:0 0 3px #000,0 0 3px #000,0 2px 4px #000}
+#gPod .nm{background:rgba(0,0,0,.6);padding:2px 14px;border-radius:14px}
+#gPod .p1 .nm{font-size:40px}#gPod .p2 .nm,#gPod .p3 .nm{font-size:26px}
+#gPod .val{background:rgba(0,0,0,.5);padding:0 12px;border-radius:12px;margin-top:4px}
+#gPod .empty .nm,#gPod .empty .val{background:none}
+body.clear .champ .info{background:rgba(0,0,0,.45);padding:6px 14px;border-radius:14px}
+.champ .nm{font-size:40px}
 </style>
 </head>
 <body>
