@@ -174,12 +174,14 @@ function onTF(m){const ev=m.event,d=m.data||{};const id=String(d.uniqueId||d.use
     const i=pickCountry(txt);if(i>=0)join(id,name,i);return}
   if(ev==='gift'){const coin=+(d.diamondCount||1)||1;const k=id+'|'+(d.giftId||d.giftName);let n=0;
     if(d.giftType==1){const rc=+d.repeatCount||1,prev=streak[k]||0;if(rc>prev)n=rc-prev;streak[k]=rc;if(d.repeatEnd)delete streak[k]}else n=+d.repeatCount||1;
+    if(n>0)tick();
     if(n>0){let lane=GIFT_LANE[String(d.giftId)];if(lane===undefined)lane=GIFT_NAME[String(d.giftName||'').toLowerCase()];
       if(lane!==undefined){if(team[id]!==lane)join(id,name,lane);add(lane,coin*n,name);flyGift(lane,n)}
       else credit(id,name,coin*n)}}
   else if(ev==='like'){likeAcc[id]=(likeAcc[id]||0)+(+d.likeCount||1);const p=Math.floor(likeAcc[id]/LIKES_PER_PT);if(p>0){likeAcc[id]-=p*LIKES_PER_PT;if(team[id]!==undefined)add(team[id],p,name)}}
   else if(ev==='share'||(ev==='social'&&/share/i.test(d.displayType||''))){if(team[id]!==undefined)add(team[id],SHARE_PTS,name)}
 }
+let lastTick=0;function tick(){if(MUTE)return;const t=now();if(t-lastTick<70)return;lastTick=t;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.setValueAtTime(1900,t0);o.frequency.exponentialRampToValueAtTime(900,t0+.04);g.gain.setValueAtTime(.12,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.06);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+.07)}catch(e){}}
 let AC=null;function chime(big){if(MUTE)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;(big?[523,659,784,1047]:[784,1175]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.1);g.gain.linearRampToValueAtTime(.2,t0+i*.1+.02);g.gain.exponentialRampToValueAtTime(.001,t0+i*.1+.7);o.connect(g).connect(AC.destination);o.start(t0+i*.1);o.stop(t0+i*.1+.75)})}catch(e){}}
 const conn=document.getElementById('conn');
 function connectTF(){let w;try{w=new WebSocket('ws://localhost:21213/')}catch(e){setTimeout(connectTF,3000);return}
