@@ -48,7 +48,7 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 .bc .nm{font-weight:900;font-size:27px;line-height:1.15;white-space:nowrap;text-shadow:0 2px 4px #000}
 .bc .flag{width:58px;height:39px;flex:none;border-radius:6px;background:#333 center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
 .bc .w{font-weight:900;font-size:30px;line-height:1.1;color:#ffe08a;text-shadow:0 2px 6px #000}
-.bc.empty{opacity:.45}
+.bc.empty{opacity:1}
 #hint{position:absolute;left:98px;right:98px;top:412px;height:52px;z-index:4;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:27px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.6),rgba(0,0,0,0));text-shadow:0 2px 4px #000;animation:hintPulse 2.4s ease-in-out infinite}
 @keyframes hintPulse{50%{color:#ffe08a}}
 /* تنبيهات */
@@ -127,8 +127,8 @@ function save(){try{localStorage.setItem('raceState',JSON.stringify({ts:now(),W,
 load();setInterval(save,4000);
 /* بناء الحارات */
 const track=document.getElementById('track');const LH=Math.floor(1310/N);
-const X0=172,X1=930;   // بداية ونهاية مسار الحصان (مكان مقدمة الحصان)
-document.getElementById('finish').style.left=(X1+6)+'px';
+const X0=172,X1=958;   // بداية ونهاية مسار الحصان (مكان مقدمة الحصان)
+document.getElementById('finish').style.left=(X1+8)+'px';
 const lanes=C.map((c,i)=>{const d=document.createElement('div');d.className='lane';d.style.top=(i*LH)+'px';d.style.height=LH+'px';d.style.setProperty('--c',c[4]);d.style.setProperty('--h',(i*67%360)+'deg');
   d.innerHTML=`<div class="bg"></div><div class="cn">${c[2]}</div><div class="rider"><div class="flag" style="background-image:url(${flagURL(c[0])})"></div><div class="horse idle"></div></div><div class="gift" style="background-image:url('${GIFT[c[0]][2]}')"></div><div class="pts" style="display:none">0</div>`;
   track.appendChild(d);return d});
