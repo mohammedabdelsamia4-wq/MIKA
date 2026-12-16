@@ -10,18 +10,18 @@
 html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:Cairo,Tajawal,sans-serif;color:#fff}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden}
 /* الملعب */
-#track{position:absolute;left:0;top:330px;width:1080px;height:1590px;background:#2f8f2f}
+#track{position:absolute;left:0;top:470px;width:1080px;height:1310px;background:#2f8f2f}
 .lane{position:absolute;left:0;width:1080px;overflow:visible}
 .lane:nth-child(odd) .bg{background:linear-gradient(180deg,#3aa33a,#2f952f)}
 .lane:nth-child(even) .bg{background:linear-gradient(180deg,#2e8a2e,#277e27)}
 .lane .bg{position:absolute;inset:0;border-bottom:2px solid rgba(255,255,255,.18)}
-.lane .cn{position:absolute;left:300px;right:120px;top:50%;transform:translateY(-50%);text-align:center;font-weight:900;font-size:44px;letter-spacing:6px;color:rgba(255,255,255,.16);white-space:nowrap;direction:ltr}
+.lane .cn{position:absolute;left:300px;right:120px;top:50%;transform:translateY(-50%);text-align:center;font-weight:900;font-size:38px;letter-spacing:6px;color:rgba(255,255,255,.16);white-space:nowrap;direction:ltr}
 .lane .gate{position:absolute;left:100px;top:50%;width:58px;height:58px;margin-top:-29px;border-radius:50%;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#ffe08a}
-.lane .rider{position:absolute;top:50%;height:86px;margin-top:-50px;display:flex;align-items:center;gap:6px;transition:left .6s cubic-bezier(.2,.9,.3,1);will-change:left}
-.lane .flag{width:46px;height:32px;border-radius:5px;background:#444 center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.5);flex:none}
-.lane .horse{width:140px;height:86px;background:url(img/horse_sheet.webp) 0 0/560px 86px no-repeat;animation:gallop .42s steps(4) infinite;filter:hue-rotate(var(--h)) saturate(1.6) drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 2px var(--c));flex:none}
+.lane .rider{position:absolute;top:50%;height:74px;margin-top:-40px;display:flex;align-items:center;gap:6px;transition:left .6s cubic-bezier(.2,.9,.3,1);will-change:left}
+.lane .flag{width:42px;height:28px;border-radius:5px;background:#444 center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.5);flex:none}
+.lane .horse{width:122px;height:75px;background:url(img/horse_sheet.webp) 0 0/488px 75px no-repeat;animation:gallop .42s steps(4) infinite;filter:hue-rotate(var(--h)) saturate(1.6) drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 2px var(--c));flex:none}
 .lane .horse.idle{animation-duration:.9s}
-@keyframes gallop{to{background-position:-560px 0}}
+@keyframes gallop{to{background-position:-488px 0}}
 .lane .pts{position:absolute;left:100px;top:50%;margin-top:-18px;font-weight:900;font-size:24px;padding:0 10px;border-radius:12px;background:rgba(0,0,0,.35);min-width:36px;text-align:center}
 .lane.boost .horse{filter:hue-rotate(var(--h)) saturate(1.6) drop-shadow(0 0 14px #ffd45c) drop-shadow(0 0 6px #fff)}
 .trail{position:absolute;top:50%;height:10px;margin-top:-8px;border-radius:10px;background:linear-gradient(90deg,transparent,rgba(255,230,120,.9));filter:blur(1px);pointer-events:none;animation:trail .7s ease-out forwards}
@@ -29,7 +29,7 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 .ringfx{position:absolute;top:50%;width:46px;height:46px;margin:-26px 0 0 -23px;border-radius:50%;border:3px solid rgba(255,255,255,.9);box-shadow:0 0 12px #fff;pointer-events:none;animation:ring .8s ease-out forwards}
 @keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.8);opacity:0}}
 
-.lane .gift{position:absolute;left:104px;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;background:rgba(0,0,0,.25) center/80% no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.lane .gift{position:absolute;left:104px;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:rgba(0,0,0,.25) center/80% no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
 .lane.boost .gift{box-shadow:0 0 0 3px #ffd45c,0 0 16px #ffd45c}
 .gfly{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:rgba(255,255,255,.18) center/80% no-repeat;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 12px #fff;pointer-events:none;transition:left .9s cubic-bezier(.3,.6,.4,1),opacity .3s}
 
@@ -39,18 +39,20 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 @keyframes hitk{40%{transform:translateY(-8px) scale(1.08)}}
 #finish{position:absolute;z-index:2;top:0;bottom:0;width:14px;background:repeating-linear-gradient(180deg,#fff 0 14px,#111 14px 28px);opacity:.9;box-shadow:0 0 10px rgba(0,0,0,.4)}
 /* لوحة الفوز فوق */
-#board{position:absolute;left:98px;right:98px;top:215px;height:105px;display:flex;gap:10px}
-.bc{flex:1;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,#3a2a05,#1c1402);border:3px solid #ffd45c;box-shadow:0 0 14px rgba(255,212,92,.45)}
+#board{position:absolute;left:100px;right:100px;top:285px;height:118px;display:flex;gap:10px}
+.bc{flex:1;min-width:0;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;background:linear-gradient(180deg,#3a2a05,#1c1402);border:3px solid #ffd45c;box-shadow:0 0 14px rgba(255,212,92,.45)}
 .bc.s{border-color:#c8d2eb;background:linear-gradient(180deg,#2c3346,#151a26);box-shadow:none}
 .bc.b{border-color:#e28a4a;background:linear-gradient(180deg,#3d2410,#1d1107);box-shadow:none}
-.bc .md{font-size:38px}
-.bc .flag{width:62px;height:42px;border-radius:6px;background:#333 center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
-.bc .w{font-weight:900;font-size:46px;color:#ffe08a;text-shadow:0 2px 6px #000}
+.bc .md{font-size:30px}
+.bc .info{display:flex;flex-direction:column;align-items:center;min-width:0}
+.bc .nm{font-weight:900;font-size:27px;line-height:1.15;white-space:nowrap;text-shadow:0 2px 4px #000}
+.bc .flag{width:58px;height:39px;flex:none;border-radius:6px;background:#333 center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.bc .w{font-weight:900;font-size:30px;line-height:1.1;color:#ffe08a;text-shadow:0 2px 6px #000}
 .bc.empty{opacity:.45}
-#hint{position:absolute;left:98px;right:98px;top:330px;height:52px;z-index:4;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:27px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.6),rgba(0,0,0,0));text-shadow:0 2px 4px #000;animation:hintPulse 2.4s ease-in-out infinite}
+#hint{position:absolute;left:98px;right:98px;top:412px;height:52px;z-index:4;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:27px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.6),rgba(0,0,0,0));text-shadow:0 2px 4px #000;animation:hintPulse 2.4s ease-in-out infinite}
 @keyframes hintPulse{50%{color:#ffe08a}}
 /* تنبيهات */
-#toasts{position:absolute;left:0;right:0;top:330px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+#toasts{position:absolute;left:0;right:0;top:410px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 .toast{display:flex;align-items:center;gap:10px;padding:6px 20px;border-radius:30px;background:rgba(0,0,0,.72);border:2px solid #ffd45c;font-weight:900;font-size:28px;animation:tin .4s ease-out,tout .4s ease-in 2.6s forwards}
 .toast .flag{width:42px;height:28px;border-radius:4px;background:center/cover}
 @keyframes tin{from{transform:translateY(-20px);opacity:0}}
@@ -124,13 +126,13 @@ function load(){try{const s=JSON.parse(localStorage.getItem('raceState')||'null'
 function save(){try{localStorage.setItem('raceState',JSON.stringify({ts:now(),W,team,P}))}catch(e){}}
 load();setInterval(save,4000);
 /* بناء الحارات */
-const track=document.getElementById('track');const LH=Math.floor(1590/N);
+const track=document.getElementById('track');const LH=Math.floor(1310/N);
 const X0=172,X1=930;   // بداية ونهاية مسار الحصان (مكان مقدمة الحصان)
 document.getElementById('finish').style.left=(X1+6)+'px';
 const lanes=C.map((c,i)=>{const d=document.createElement('div');d.className='lane';d.style.top=(i*LH)+'px';d.style.height=LH+'px';d.style.setProperty('--c',c[4]);d.style.setProperty('--h',(i*67%360)+'deg');
   d.innerHTML=`<div class="bg"></div><div class="cn">${c[2]}</div><div class="rider"><div class="flag" style="background-image:url(${flagURL(c[0])})"></div><div class="horse idle"></div></div><div class="gift" style="background-image:url('${GIFT[c[0]][2]}')"></div><div class="pts" style="display:none">0</div>`;
   track.appendChild(d);return d});
-function place(i,fx){const L=lanes[i],r=L.querySelector('.rider');const f=Math.min(1,P[i]/GOAL);const x=X0+(X1-X0-186)*f;   // 186 = عرض العلم + الحصان
+function place(i,fx){const L=lanes[i],r=L.querySelector('.rider');const f=Math.min(1,P[i]/GOAL);const x=X0+(X1-X0-170)*f;   // 170 = عرض العلم + الحصان
   const old=parseFloat(r.style.left)||X0;r.style.left=x+'px';L.querySelector('.pts').textContent=Math.floor(P[i]);
   const h=L.querySelector('.horse');h.classList.toggle('idle',P[i]<=0);
   if(fx&&x>old+2){const t=document.createElement('i');t.className='trail';t.style.zIndex=1;t.style.left=(old+40)+'px';t.style.width=(x-old+60)+'px';L.appendChild(t);setTimeout(()=>t.remove(),800);
@@ -140,8 +142,8 @@ C.forEach((_,i)=>place(i,false));
 /* لوحة أعلى 3 */
 const boardEl=document.getElementById('board');
 function renderBoard(){const o=W.map((w,i)=>[i,w]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);const k=['','s','b'],m=['🥇','🥈','🥉'];
-  boardEl.innerHTML=[0,1,2].map(j=>{const e=o[j];if(!e)return`<div class="bc ${k[j]} empty"><span class="md">${m[j]}</span><span class="w">—</span></div>`;
-    return`<div class="bc ${k[j]}"><span class="md">${m[j]}</span><div class="flag" style="background-image:url(${flagURL(C[e[0]][0])})"></div><span class="w">${e[1]}</span></div>`}).join('')}
+  boardEl.innerHTML=[0,1,2].map(j=>{const e=o[j];if(!e)return`<div class="bc ${k[j]} empty"><span class="md">${m[j]}</span><div class="info"><span class="nm">—</span></div></div>`;
+    return`<div class="bc ${k[j]}"><span class="md">${m[j]}</span><div class="flag" style="background-image:url(${flagURL(C[e[0]][0])})"></div><div class="info"><span class="nm">${C[e[0]][1]}</span><span class="w">🏆 ${e[1]}</span></div></div>`}).join('')}
 renderBoard();
 /* تنبيهات */
 const toastsEl=document.getElementById('toasts');
@@ -150,7 +152,7 @@ function toast(html){while(toastsEl.children.length>=1)toastsEl.firstChild.remov
 function flyGift(i,count){const L=lanes[i],r=L.querySelector('.rider');const tx=(parseFloat(r.style.left)||X0)+60;const img=GIFT[C[i][0]][2];
   for(let k=0;k<Math.min(5,count);k++)setTimeout(()=>{const g=document.createElement('i');g.className='gfly';g.style.backgroundImage=`url('${img}')`;g.style.left='108px';L.appendChild(g);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.left=tx+'px'}));setTimeout(()=>{g.style.opacity=0;hitHorse(i)},850);setTimeout(()=>g.remove(),1200)},k*140)}
-function hitHorse(i){const L=lanes[i],r=L.querySelector('.rider');const fx=(parseFloat(r.style.left)||X0)+52+70,fy=L.offsetHeight/2+30;tick();
+function hitHorse(i){const L=lanes[i],r=L.querySelector('.rider');const fx=(parseFloat(r.style.left)||X0)+48+60,fy=L.offsetHeight/2+26;tick();
   for(let k=0;k<14;k++){const p=document.createElement('i');p.className='spk';const a=Math.PI*(1+Math.random()),v=30+Math.random()*60;
     p.style.left=(fx+(Math.random()*60-30))+'px';p.style.top=fy+'px';p.style.setProperty('--x',(Math.cos(a)*v).toFixed(0)+'px');p.style.setProperty('--y',(Math.sin(a)*v*.7-10).toFixed(0)+'px');
     p.style.background=['#fff6c2','#ffd45c','#ff9a3c','#fff'][k%4];L.appendChild(p);setTimeout(()=>p.remove(),700)}
