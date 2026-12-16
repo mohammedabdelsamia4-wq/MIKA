@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سباق الدول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:Cairo,Tajawal,sans-serif;color:#fff}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden}
+/* الملعب */
+#track{position:absolute;left:0;top:330px;width:1080px;height:1590px;background:#2f8f2f}
+.lane{position:absolute;left:0;width:1080px;overflow:visible}
+.lane:nth-child(odd) .bg{background:linear-gradient(180deg,#3aa33a,#2f952f)}
+.lane:nth-child(even) .bg{background:linear-gradient(180deg,#2e8a2e,#277e27)}
+.lane .bg{position:absolute;inset:0;border-bottom:2px solid rgba(255,255,255,.18)}
+.lane .cn{position:absolute;left:300px;right:120px;top:50%;transform:translateY(-50%);text-align:center;font-weight:900;font-size:44px;letter-spacing:6px;color:rgba(255,255,255,.16);white-space:nowrap;direction:ltr}
+.lane .gate{position:absolute;left:100px;top:50%;width:58px;height:58px;margin-top:-29px;border-radius:50%;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#ffe08a}
+.lane .rider{position:absolute;top:50%;height:86px;margin-top:-50px;display:flex;align-items:center;gap:6px;transition:left .6s cubic-bezier(.2,.9,.3,1);will-change:left}
+.lane .flag{width:46px;height:32px;border-radius:5px;background:#444 center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.5);flex:none}
+.lane .horse{width:140px;height:86px;background:url(img/horse_sheet.webp) 0 0/560px 86px no-repeat;animation:gallop .42s steps(4) infinite;filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 2px var(--c));flex:none}
+.lane .horse.idle{animation-duration:.9s}
+@keyframes gallop{to{background-position:-560px 0}}
+.lane .pts{position:absolute;left:100px;top:50%;margin-top:-18px;font-weight:900;font-size:24px;padding:0 10px;border-radius:12px;background:rgba(0,0,0,.35);min-width:36px;text-align:center}
+.lane.boost .horse{filter:drop-shadow(0 0 14px #ffd45c) drop-shadow(0 0 6px #fff)}
+.trail{position:absolute;top:50%;height:10px;margin-top:-8px;border-radius:10px;background:linear-gradient(90deg,transparent,rgba(255,230,120,.9));filter:blur(1px);pointer-events:none;animation:trail .7s ease-out forwards}
+@keyframes trail{from{opacity:1}to{opacity:0;transform:scaleX(.3);transform-origin:right}}
+.ringfx{position:absolute;top:50%;width:46px;height:46px;margin:-26px 0 0 -23px;border-radius:50%;border:3px solid rgba(255,255,255,.9);box-shadow:0 0 12px #fff;pointer-events:none;animation:ring .8s ease-out forwards}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.8);opacity:0}}
+#finish{position:absolute;z-index:2;top:0;bottom:0;width:14px;background:repeating-linear-gradient(180deg,#fff 0 14px,#111 14px 28px);opacity:.9;box-shadow:0 0 10px rgba(0,0,0,.4)}
+/* لوحة الفوز فوق */
+#board{position:absolute;left:98px;right:98px;top:215px;height:105px;display:flex;gap:10px}
+.bc{flex:1;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,#3a2a05,#1c1402);border:3px solid #ffd45c;box-shadow:0 0 14px rgba(255,212,92,.45)}
+.bc.s{border-color:#c8d2eb;background:linear-gradient(180deg,#2c3346,#151a26);box-shadow:none}
+.bc.b{border-color:#e28a4a;background:linear-gradient(180deg,#3d2410,#1d1107);box-shadow:none}
+.bc .md{font-size:38px}
+.bc .flag{width:62px;height:42px;border-radius:6px;background:#333 center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.bc .w{font-weight:900;font-size:46px;color:#ffe08a;text-shadow:0 2px 6px #000}
+.bc.empty{opacity:.45}
+#hint{position:absolute;left:98px;right:98px;top:330px;height:52px;z-index:4;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:27px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.6),rgba(0,0,0,0));text-shadow:0 2px 4px #000;animation:hintPulse 2.4s ease-in-out infinite}
+@keyframes hintPulse{50%{color:#ffe08a}}
+/* تنبيهات */
+#toasts{position:absolute;left:0;right:0;top:330px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;padding:6px 20px;border-radius:30px;background:rgba(0,0,0,.72);border:2px solid #ffd45c;font-weight:900;font-size:28px;animation:tin .4s ease-out,tout .4s ease-in 2.6s forwards}
+.toast .flag{width:42px;height:28px;border-radius:4px;background:center/cover}
+@keyframes tin{from{transform:translateY(-20px);opacity:0}}
+@keyframes tout{to{opacity:0;transform:translateY(-10px)}}
+/* الفايز */
+#win{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 50% 45%,rgba(60,30,0,.75),rgba(0,0,0,.6) 60%)}
+#win.show{display:flex;animation:zin .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes zin{from{transform:scale(.6);opacity:0}}
+#win .crown{font-size:120px;line-height:1;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+#win .flag{width:300px;height:200px;border-radius:16px;background:center/cover;border:6px solid #ffd45c;box-shadow:0 0 60px rgba(255,212,92,.9)}
+#win .t{margin-top:22px;font-weight:900;font-size:72px;text-shadow:0 0 20px rgba(255,212,92,.9),0 4px 8px #000}
+#win .s{font-weight:900;font-size:44px;color:#ffe08a;text-shadow:0 3px 8px #000}
+#win .top{margin-top:14px;font-weight:700;font-size:30px;color:#fff;text-shadow:0 2px 6px #000}
+.conf{position:absolute;top:-30px;width:14px;height:22px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(2000px) rotate(720deg)}}
+#test{position:fixed;left:8px;bottom:8px;z-index:99;display:flex;flex-wrap:wrap;gap:6px;max-width:560px;background:rgba(0,0,0,.8);padding:8px;border-radius:12px}
+#test button{font:700 14px Cairo,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid #555;background:#222;color:#fff;cursor:pointer}
+#conn{position:fixed;right:8px;bottom:8px;z-index:99;font:700 13px Cairo,sans-serif;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="board"></div>
+  <div id="track"><div id="finish"></div></div>
+  <div id="hint">اكتب اسم دولتك في الشات 🏇 وكل هدية بتقدّم حصانها</div>
+  <div id="toasts"></div>
+  <div id="win"></div>
+</div>
+<div id="conn"></div>
+<script>
+const Q=new URLSearchParams(location.search);const TEST=Q.has('test'),MUTE=Q.has('mute');
+const GOAL=+Q.get('goal')||150;            // نقاط الوصول لخط النهاية (1 كوين = 1 نقطة)
+const LIKES_PER_PT=+Q.get('likes')||30;    // كل 30 لايك = نقطة
+const SHARE_PTS=1;
+const HOSTS=['momvpp','user6834665512770'];
+// الدول: كود العلم، الاسم، كلمات الاختيار في الشات، لون التوهج
+const C=[
+ ['sa','السعودية','SAUDI ARABIA',['السعودية','السعوديه','سعودي','سعوديه','السعودي','ksa','saudi','🇸🇦'],'#5dff8a'],
+ ['eg','مصر','EGYPT',['مصر','مصري','مصريه','مصرية','egypt','🇪🇬'],'#ffd45c'],
+ ['ye','اليمن','YEMEN',['اليمن','يمن','يمني','يمنية','yemen','🇾🇪'],'#ff6b6b'],
+ ['iq','العراق','IRAQ',['العراق','عراق','عراقي','عراقية','iraq','🇮🇶'],'#7fd7ff'],
+ ['kw','الكويت','KUWAIT',['الكويت','كويت','كويتي','كويتية','kuwait','🇰🇼'],'#5dff8a'],
+ ['dz','الجزائر','ALGERIA',['الجزائر','جزائر','جزائري','جزائرية','dz','algeria','🇩🇿'],'#b6ff6b'],
+ ['ma','المغرب','MOROCCO',['المغرب','مغرب','مغربي','مغربية','morocco','🇲🇦'],'#ff8a5c'],
+ ['ps','فلسطين','PALESTINE',['فلسطين','فلسطيني','فلسطينية','palestine','🇵🇸'],'#ff5c8a'],
+ ['sy','سوريا','SYRIA',['سوريا','سوريه','سوري','سورية','syria','🇸🇾'],'#c9a7ff'],
+ ['jo','الأردن','JORDAN',['الأردن','الاردن','اردن','أردني','اردني','jordan','🇯🇴'],'#ffffff'],
+ ['ae','الإمارات','UAE',['الإمارات','الامارات','امارات','إماراتي','اماراتي','uae','🇦🇪'],'#5dffd2'],
+ ['qa','قطر','QATAR',['قطر','قطري','قطرية','qatar','🇶🇦'],'#d06bff'],
+ ['om','عُمان','OMAN',['عمان','عُمان','عماني','عمانية','oman','🇴🇲'],'#ff6b6b'],
+ ['bh','البحرين','BAHRAIN',['البحرين','بحرين','بحريني','بحرينية','bahrain','🇧🇭'],'#ff9db0'],
+ ['tn','تونس','TUNISIA',['تونس','تونسي','تونسية','tunisia','🇹🇳'],'#ff7070'],
+ ['ly','ليبيا','LIBYA',['ليبيا','ليبي','ليبية','libya','🇱🇾'],'#9dff9d'],
+];
+const N=C.length;const flagURL=c=>`img/flags/${c}.webp`;
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform=`translate(${(innerWidth-1080*s)/2}px,${(innerHeight-1920*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+const now=()=>Date.now();const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* الحالة */
+let P=new Array(N).fill(0);      // نقاط السباق الحالي
+let W=new Array(N).fill(0);      // مرات الفوز
+let team={};                     // مستخدم -> رقم الدولة
+let pend={};                     // نقاط مستنية المستخدم يختار دولته
+let likeAcc={};                  // لايكات متراكمة لكل مستخدم
+let topD={};                      // أكتر داعم في السباق الحالي لكل دولة: {name, pts}
+let racing=true;
+function load(){try{const s=JSON.parse(localStorage.getItem('raceState')||'null');if(s&&now()-s.ts<6*3600e3){W=s.W||W;team=s.team||{};if(now()-s.ts<20*60e3)P=s.P||P}}catch(e){}}
+function save(){try{localStorage.setItem('raceState',JSON.stringify({ts:now(),W,team,P}))}catch(e){}}
+load();setInterval(save,4000);
+/* بناء الحارات */
+const track=document.getElementById('track');const LH=Math.floor(1590/N);
+const X0=165,X1=930;   // بداية ونهاية مسار الحصان (مكان مقدمة الحصان)
+document.getElementById('finish').style.left=(X1+6)+'px';
+const lanes=C.map((c,i)=>{const d=document.createElement('div');d.className='lane';d.style.top=(i*LH)+'px';d.style.height=LH+'px';d.style.setProperty('--c',c[4]);
+  d.innerHTML=`<div class="bg"></div><div class="cn">${c[2]}</div><div class="rider"><div class="flag" style="background-image:url(${flagURL(c[0])})"></div><div class="horse idle"></div></div><div class="pts">0</div>`;
+  track.appendChild(d);return d});
+function place(i,fx){const L=lanes[i],r=L.querySelector('.rider');const f=Math.min(1,P[i]/GOAL);const x=X0+(X1-X0-186)*f;   // 186 = عرض العلم + الحصان
+  const old=parseFloat(r.style.left)||X0;r.style.left=x+'px';L.querySelector('.pts').textContent=Math.floor(P[i]);
+  const h=L.querySelector('.horse');h.classList.toggle('idle',P[i]<=0);
+  if(fx&&x>old+2){const t=document.createElement('i');t.className='trail';t.style.left=(old+40)+'px';t.style.width=(x-old+60)+'px';L.appendChild(t);setTimeout(()=>t.remove(),800);
+    const g=document.createElement('i');g.className='ringfx';g.style.left=(x+60)+'px';L.appendChild(g);setTimeout(()=>g.remove(),900);
+    L.classList.add('boost');clearTimeout(L._b);L._b=setTimeout(()=>L.classList.remove('boost'),700)}}
+C.forEach((_,i)=>place(i,false));
+/* لوحة أعلى 3 */
+const boardEl=document.getElementById('board');
+function renderBoard(){const o=W.map((w,i)=>[i,w]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);const k=['','s','b'],m=['🥇','🥈','🥉'];
+  boardEl.innerHTML=[0,1,2].map(j=>{const e=o[j];if(!e)return`<div class="bc ${k[j]} empty"><span class="md">${m[j]}</span><span class="w">—</span></div>`;
+    return`<div class="bc ${k[j]}"><span class="md">${m[j]}</span><div class="flag" style="background-image:url(${flagURL(C[e[0]][0])})"></div><span class="w">${e[1]}</span></div>`}).join('')}
+renderBoard();
+/* تنبيهات */
+const toastsEl=document.getElementById('toasts');
+function toast(html){while(toastsEl.children.length>=1)toastsEl.firstChild.remove();document.getElementById('hint').style.visibility='hidden';clearTimeout(toast._h);toast._h=setTimeout(()=>document.getElementById('hint').style.visibility='',3100);const t=document.createElement('div');t.className='toast';t.innerHTML=html;toastsEl.appendChild(t);setTimeout(()=>t.remove(),3100)}
+/* إضافة نقاط */
+function add(i,pts,who){if(!racing||pts<=0)return;P[i]+=pts;place(i,true);
+  if(who){const tp=topD[i]||(topD[i]={n:'',p:0,acc:{}});tp.acc[who]=(tp.acc[who]||0)+pts;if(tp.acc[who]>tp.p){tp.p=tp.acc[who];tp.n=who}}
+  if(P[i]>=GOAL)finish(i)}
+function finish(i){racing=false;W[i]++;renderBoard();save();chime(true);
+  const w=document.getElementById('win');const tp=topD[i];
+  w.innerHTML=`<div class="crown">👑</div><div class="flag" style="background-image:url(${flagURL(C[i][0])})"></div><div class="t">${C[i][1]} فازت!</div><div class="s">+1 🏆 (${W[i]})</div>${tp&&tp.n?`<div class="top">⭐ بطل السباق: ${esc(tp.n)}</div>`:''}`;
+  for(let k=0;k<70;k++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*1080+'px';c.style.background=['#ffd45c','#ff5c8a','#5dff8a','#7fd7ff','#fff'][k%5];c.style.animationDuration=(2.5+Math.random()*2)+'s';c.style.animationDelay=(Math.random()*1)+'s';w.appendChild(c)}
+  w.classList.add('show');
+  setTimeout(()=>{w.classList.remove('show');P.fill(0);topD={};C.forEach((_,j)=>place(j,false));racing=true;save()},7000)}
+/* اختيار الدولة من الشات */
+const norm=s=>String(s||'').toLowerCase().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').trim();
+const KEYS=[];C.forEach((c,i)=>c[3].forEach(k=>KEYS.push([norm(k),i])));KEYS.sort((a,b)=>b[0].length-a[0].length);
+function pickCountry(text){const t=norm(text);for(const [k,i] of KEYS){if(k&&t.includes(k))return i}return -1}
+function join(id,name,i){const was=team[id];team[id]=i;if(was!==i)toast(`<div class="flag" style="background-image:url(${flagURL(C[i][0])})"></div>${esc(name)} مع ${C[i][1]}`);
+  if(pend[id]){add(i,pend[id],name);delete pend[id]}save()}
+/* الأحداث */
+const streak={};const remind={};
+function credit(id,name,pts){const i=team[id];if(i===undefined){pend[id]=(pend[id]||0)+pts;
+  if(now()-(remind[id]||0)>20000){remind[id]=now();toast(`✍️ ${esc(name)} اكتب اسم دولتك علشان هديتك تتحسب`)}return}
+  add(i,pts,name)}
+function onTF(m){const ev=m.event,d=m.data||{};const id=String(d.uniqueId||d.userId||'');const name=String(d.nickname||d.uniqueId||'').slice(0,20);if(!id)return;
+  if(ev==='chat'){const txt=d.comment||'';const host=HOSTS.includes(id.toLowerCase())||d.isModerator;
+    if(host&&/^\s*صفر\s*$/.test(txt)){W.fill(0);P.fill(0);team={};pend={};topD={};renderBoard();C.forEach((_,j)=>place(j,false));save();return}
+    if(host&&/^\s*ابدأ\s*$/.test(txt)){P.fill(0);topD={};C.forEach((_,j)=>place(j,false));racing=true;save();return}
+    const i=pickCountry(txt);if(i>=0)join(id,name,i);return}
+  if(ev==='gift'){const coin=+(d.diamondCount||1)||1;const k=id+'|'+(d.giftId||d.giftName);let n=0;
+    if(d.giftType==1){const rc=+d.repeatCount||1,prev=streak[k]||0;if(rc>prev)n=rc-prev;streak[k]=rc;if(d.repeatEnd)delete streak[k]}else n=+d.repeatCount||1;
+    if(n>0)credit(id,name,coin*n)}
+  else if(ev==='like'){likeAcc[id]=(likeAcc[id]||0)+(+d.likeCount||1);const p=Math.floor(likeAcc[id]/LIKES_PER_PT);if(p>0){likeAcc[id]-=p*LIKES_PER_PT;if(team[id]!==undefined)add(team[id],p,name)}}
+  else if(ev==='share'||(ev==='social'&&/share/i.test(d.displayType||''))){if(team[id]!==undefined)add(team[id],SHARE_PTS,name)}
+}
+let AC=null;function chime(big){if(MUTE)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;(big?[523,659,784,1047]:[784,1175]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.1);g.gain.linearRampToValueAtTime(.2,t0+i*.1+.02);g.gain.exponentialRampToValueAtTime(.001,t0+i*.1+.7);o.connect(g).connect(AC.destination);o.start(t0+i*.1);o.stop(t0+i*.1+.75)})}catch(e){}}
+const conn=document.getElementById('conn');
+function connectTF(){let w;try{w=new WebSocket('ws://localhost:21213/')}catch(e){setTimeout(connectTF,3000);return}
+  w.onopen=()=>{if(TEST)conn.textContent='🟢 TikFinity'};w.onclose=()=>{if(TEST)conn.textContent='🔴 TikFinity مش متوصل';setTimeout(connectTF,3000)};
+  w.onerror=()=>{try{w.close()}catch(e){}};w.onmessage=e=>{try{onTF(JSON.parse(e.data))}catch(err){}}}
+connectTF();
+if(TEST){document.body.style.background='#111';
+  const names=['SAHER-10','Moaz Draz','Zw','Mohamed 777','DEMA','أبو جبل','Elshiko','نادر'];
+  const T=document.createElement('div');T.id='test';document.body.appendChild(T);
+  const b=(t,f)=>{const x=document.createElement('button');x.textContent=t;x.onclick=f;T.appendChild(x)};
+  const rnd=()=>{const n=names[Math.floor(Math.random()*names.length)];return{uniqueId:'u_'+n,nickname:n}};
+  b('💬 الكل يختار دول',()=>names.forEach((n,i)=>onTF({event:'chat',data:{uniqueId:'u_'+n,nickname:n,comment:C[(i*3)%N][3][0]}})));
+  b('🌹 وردة',()=>onTF({event:'gift',data:{...rnd(),giftName:'Rose',giftType:1,repeatCount:1,repeatEnd:true,diamondCount:1}}));
+  b('🍩 هدية 30',()=>onTF({event:'gift',data:{...rnd(),giftName:'Doughnut',giftType:2,repeatCount:1,diamondCount:30}}));
+  b('🦁 هدية 100',()=>onTF({event:'gift',data:{...rnd(),giftName:'Big',giftType:2,repeatCount:1,diamondCount:100}}));
+  b('❤️ لايكات',()=>{for(let i=0;i<10;i++)onTF({event:'like',data:{...rnd(),likeCount:15}})});
+  b('🔁 شير',()=>onTF({event:'share',data:rnd()}));
+  b('👤 جديد يبعت قبل ما يختار',()=>onTF({event:'gift',data:{uniqueId:'new_'+Math.random(),nickname:'زائر جديد',giftName:'Rose',giftType:2,repeatCount:1,diamondCount:5}}));
+  b('🏁 خلّص السباق',()=>{const i=Math.floor(Math.random()*N);add(i,GOAL,'تجربة')});
+  b('🧹 صفر',()=>onTF({event:'chat',data:{uniqueId:'momvpp',nickname:'host',comment:'صفر'}}));
+}
+</script>
+</body>
+</html>
