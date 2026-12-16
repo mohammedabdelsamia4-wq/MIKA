@@ -70,6 +70,8 @@ html,body{margin:0;height:100%;background:#0b220f;overflow:hidden;font-family:Ca
 #win .top{margin-top:14px;font-weight:700;font-size:30px;color:#fff;text-shadow:0 2px 6px #000}
 .conf{position:absolute;top:-30px;width:14px;height:22px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(2000px) rotate(720deg)}}
+#pause{position:absolute;left:100px;right:100px;top:780px;z-index:8;display:none;text-align:center;font-weight:900;font-size:52px;padding:26px 0;border-radius:26px;background:rgba(0,0,0,.78);border:3px solid #ffd45c;text-shadow:0 3px 8px #000}
+body.paused #pause{display:block}
 #test{position:fixed;left:8px;bottom:8px;z-index:99;display:flex;flex-wrap:wrap;gap:6px;max-width:560px;background:rgba(0,0,0,.8);padding:8px;border-radius:12px}
 #test button{font:700 14px Cairo,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid #555;background:#222;color:#fff;cursor:pointer}
 #conn{position:fixed;right:8px;bottom:8px;z-index:99;font:700 13px Cairo,sans-serif;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.6)}
@@ -82,6 +84,7 @@ html,body{margin:0;height:100%;background:#0b220f;overflow:hidden;font-family:Ca
   <div id="hint">اكتب اسم دولتك 🏇 وانضم بالتكبيس والشير</div>
   <div id="toasts"></div>
   <div id="win"></div>
+  <div id="pause">⏸ اللعبة متوقفة مؤقتًا</div>
 </div>
 <div id="conn"></div>
 <script>
@@ -123,7 +126,8 @@ let team={};                     // مستخدم -> رقم الدولة
 let pend={};                     // نقاط مستنية المستخدم يختار دولته
 let likeAcc={};                  // لايكات متراكمة لكل مستخدم
 let topD={};                      // أكتر داعم في السباق الحالي لكل دولة: {name, pts}
-let racing=true;
+let racing=true,paused=false;try{paused=localStorage.getItem('racePaused')==='1'}catch(e){}
+function setPause(v){paused=v;document.body.classList.toggle('paused',v);try{localStorage.setItem('racePaused',v?'1':'0')}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem('raceState')||'null');if(s&&now()-s.ts<6*3600e3){W=s.W||W;team=s.team||{};if(now()-s.ts<20*60e3)P=s.P||P}}catch(e){}}
 function save(){try{localStorage.setItem('raceState',JSON.stringify({ts:now(),W,team,P}))}catch(e){}}
 load();setInterval(save,4000);
@@ -141,6 +145,7 @@ function place(i,fx){const L=lanes[i],r=L.querySelector('.rider');const f=Math.m
     const g=document.createElement('i');g.className='ringfx';g.style.left=(x+60)+'px';L.appendChild(g);setTimeout(()=>g.remove(),900);
     L.classList.add('boost');clearTimeout(L._b);L._b=setTimeout(()=>L.classList.remove('boost'),700)}}
 C.forEach((_,i)=>place(i,false));
+document.body.classList.toggle('paused',paused);
 /* لوحة أعلى 3 */
 const boardEl=document.getElementById('board');
 function renderBoard(){const o=W.map((w,i)=>[i,w]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);const k=['','s','b'],m=['🥇','🥈','🥉'];
@@ -164,7 +169,7 @@ function hitHorse(i){const L=lanes[i],r=L.querySelector('.rider');const fx=(pars
   const h=r.querySelector('.horse');h.classList.remove('hit');h.offsetWidth;h.classList.add('hit')}
 const GIFT_LANE={},GIFT_NAME={};C.forEach((c,i)=>{GIFT_LANE[GIFT[c[0]][0]]=i;GIFT_NAME[GIFT[c[0]][1].toLowerCase()]=i});
 /* إضافة نقاط */
-function add(i,pts,who){if(!racing||pts<=0)return;P[i]+=pts;place(i,true);
+function add(i,pts,who){if(paused||!racing||pts<=0)return;P[i]+=pts;place(i,true);
   if(who){const tp=topD[i]||(topD[i]={n:'',p:0,acc:{}});tp.acc[who]=(tp.acc[who]||0)+pts;if(tp.acc[who]>tp.p){tp.p=tp.acc[who];tp.n=who}}
   if(P[i]>=GOAL)finish(i)}
 function finish(i){racing=false;W[i]++;renderBoard();save();chime(true);
@@ -187,6 +192,8 @@ function credit(id,name,pts){const i=team[id];if(i===undefined){pend[id]=(pend[i
 function onTF(m){const ev=m.event,d=m.data||{};const id=String(d.uniqueId||d.userId||'');const name=String(d.nickname||d.uniqueId||'').slice(0,20);if(!id)return;
   if(ev==='chat'){const txt=d.comment||'';const host=HOSTS.includes(id.toLowerCase())||d.isModerator;
     if(host&&/^\s*صفر\s*$/.test(txt)){W.fill(0);P.fill(0);team={};pend={};topD={};renderBoard();C.forEach((_,j)=>place(j,false));save();return}
+    if(host&&/^\s*(وقف|ايقاف|إيقاف|stop)\s*$/i.test(txt)){setPause(true);return}
+    if(host&&/^\s*(شغل|شغّل|كمل|كمّل|start)\s*$/i.test(txt)){setPause(false);return}
     if(host&&/^\s*ابدأ\s*$/.test(txt)){P.fill(0);topD={};C.forEach((_,j)=>place(j,false));racing=true;save();return}
     const i=pickCountry(txt);if(i>=0)join(id,name,i);return}
   if(ev==='gift'){const coin=+(d.diamondCount||1)||1;const k=id+'|'+(d.giftId||d.giftName);let n=0;
@@ -232,6 +239,8 @@ if(TEST){
   b('🔁 شير',()=>onTF({event:'share',data:rnd()}));
   b('👤 جديد يبعت قبل ما يختار',()=>onTF({event:'gift',data:{uniqueId:'new_'+Math.random(),nickname:'زائر جديد',giftName:'Rose',giftType:2,repeatCount:1,diamondCount:5}}));
   b('🏁 خلّص السباق',()=>{const i=Math.floor(Math.random()*N);add(i,GOAL,'تجربة')});
+  b('⏸ وقف',()=>onTF({event:'chat',data:{uniqueId:'momvpp',nickname:'host',comment:'وقف'}}));
+  b('▶️ شغل',()=>onTF({event:'chat',data:{uniqueId:'momvpp',nickname:'host',comment:'شغل'}}));
   b('🧹 صفر',()=>onTF({event:'chat',data:{uniqueId:'momvpp',nickname:'host',comment:'صفر'}}));
 }
 </script>
