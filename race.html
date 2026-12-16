@@ -181,7 +181,13 @@ function onTF(m){const ev=m.event,d=m.data||{};const id=String(d.uniqueId||d.use
   else if(ev==='like'){likeAcc[id]=(likeAcc[id]||0)+(+d.likeCount||1);const p=Math.floor(likeAcc[id]/LIKES_PER_PT);if(p>0){likeAcc[id]-=p*LIKES_PER_PT;if(team[id]!==undefined)add(team[id],p,name)}}
   else if(ev==='share'||(ev==='social'&&/share/i.test(d.displayType||''))){if(team[id]!==undefined)add(team[id],SHARE_PTS,name)}
 }
-let lastTick=0;function tick(){if(MUTE)return;const t=now();if(t-lastTick<70)return;lastTick=t;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.setValueAtTime(1900,t0);o.frequency.exponentialRampToValueAtTime(900,t0+.04);g.gain.setValueAtTime(.12,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.06);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+.07)}catch(e){}}
+let lastTick=0,NB=null;
+function tick(){if(MUTE)return;const t=now();if(t-lastTick<260)return;lastTick=t;   // صوت حوافر حصان بيجري
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.06,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
+    const t0=AC.currentTime;[[0,1],[.075,.7],[.15,.85],[.28,.6]].forEach(([dt,v])=>{
+      const n=AC.createBufferSource();n.buffer=NB;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900+Math.random()*300;const g=AC.createGain();g.gain.value=.55*v;n.connect(f).connect(g).connect(AC.destination);n.start(t0+dt);
+      const o=AC.createOscillator(),og=AC.createGain();o.type='sine';o.frequency.setValueAtTime(150,t0+dt);o.frequency.exponentialRampToValueAtTime(60,t0+dt+.07);og.gain.setValueAtTime(.35*v,t0+dt);og.gain.exponentialRampToValueAtTime(.001,t0+dt+.09);o.connect(og).connect(AC.destination);o.start(t0+dt);o.stop(t0+dt+.1)})}catch(e){}}
 let AC=null;function chime(big){if(MUTE)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;(big?[523,659,784,1047]:[784,1175]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.1);g.gain.linearRampToValueAtTime(.2,t0+i*.1+.02);g.gain.exponentialRampToValueAtTime(.001,t0+i*.1+.7);o.connect(g).connect(AC.destination);o.start(t0+i*.1);o.stop(t0+i*.1+.75)})}catch(e){}}
 const conn=document.getElementById('conn');
 function connectTF(){let w;try{w=new WebSocket('ws://localhost:21213/')}catch(e){setTimeout(connectTF,3000);return}
