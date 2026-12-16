@@ -19,15 +19,19 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 .lane .gate{position:absolute;left:100px;top:50%;width:58px;height:58px;margin-top:-29px;border-radius:50%;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#ffe08a}
 .lane .rider{position:absolute;top:50%;height:86px;margin-top:-50px;display:flex;align-items:center;gap:6px;transition:left .6s cubic-bezier(.2,.9,.3,1);will-change:left}
 .lane .flag{width:46px;height:32px;border-radius:5px;background:#444 center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.5);flex:none}
-.lane .horse{width:140px;height:86px;background:url(img/horse_sheet.webp) 0 0/560px 86px no-repeat;animation:gallop .42s steps(4) infinite;filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 2px var(--c));flex:none}
+.lane .horse{width:140px;height:86px;background:url(img/horse_sheet.webp) 0 0/560px 86px no-repeat;animation:gallop .42s steps(4) infinite;filter:hue-rotate(var(--h)) saturate(1.6) drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 2px var(--c));flex:none}
 .lane .horse.idle{animation-duration:.9s}
 @keyframes gallop{to{background-position:-560px 0}}
 .lane .pts{position:absolute;left:100px;top:50%;margin-top:-18px;font-weight:900;font-size:24px;padding:0 10px;border-radius:12px;background:rgba(0,0,0,.35);min-width:36px;text-align:center}
-.lane.boost .horse{filter:drop-shadow(0 0 14px #ffd45c) drop-shadow(0 0 6px #fff)}
+.lane.boost .horse{filter:hue-rotate(var(--h)) saturate(1.6) drop-shadow(0 0 14px #ffd45c) drop-shadow(0 0 6px #fff)}
 .trail{position:absolute;top:50%;height:10px;margin-top:-8px;border-radius:10px;background:linear-gradient(90deg,transparent,rgba(255,230,120,.9));filter:blur(1px);pointer-events:none;animation:trail .7s ease-out forwards}
 @keyframes trail{from{opacity:1}to{opacity:0;transform:scaleX(.3);transform-origin:right}}
 .ringfx{position:absolute;top:50%;width:46px;height:46px;margin:-26px 0 0 -23px;border-radius:50%;border:3px solid rgba(255,255,255,.9);box-shadow:0 0 12px #fff;pointer-events:none;animation:ring .8s ease-out forwards}
 @keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.8);opacity:0}}
+
+.lane .gift{position:absolute;left:104px;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;background:rgba(0,0,0,.25) center/80% no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.lane.boost .gift{box-shadow:0 0 0 3px #ffd45c,0 0 16px #ffd45c}
+.gfly{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:rgba(255,255,255,.18) center/80% no-repeat;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 12px #fff;pointer-events:none;transition:left .9s cubic-bezier(.3,.6,.4,1),opacity .3s}
 #finish{position:absolute;z-index:2;top:0;bottom:0;width:14px;background:repeating-linear-gradient(180deg,#fff 0 14px,#111 14px 28px);opacity:.9;box-shadow:0 0 10px rgba(0,0,0,.4)}
 /* لوحة الفوز فوق */
 #board{position:absolute;left:98px;right:98px;top:215px;height:105px;display:flex;gap:10px}
@@ -74,7 +78,7 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 <div id="conn"></div>
 <script>
 const Q=new URLSearchParams(location.search);const TEST=Q.has('test'),MUTE=Q.has('mute');
-const GOAL=+Q.get('goal')||150;            // نقاط الوصول لخط النهاية (1 كوين = 1 نقطة)
+const GOAL=+Q.get('goal')||250;            // نقاط الوصول لخط النهاية (1 كوين = 1 نقطة)
 const LIKES_PER_PT=+Q.get('likes')||30;    // كل 30 لايك = نقطة
 const SHARE_PTS=1;
 const HOSTS=['momvpp','user6834665512770'];
@@ -97,6 +101,7 @@ const C=[
  ['tn','تونس','TUNISIA',['تونس','تونسي','تونسية','tunisia','🇹🇳'],'#ff7070'],
  ['ly','ليبيا','LIBYA',['ليبيا','ليبي','ليبية','libya','🇱🇾'],'#9dff9d'],
 ];
+const GIFT={"sa": ["13059", "Love KSA", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/15e67a2aa48cc4d3877a2715d5bec0f7.png~tplv-obj.webp"], "eg": ["16358", "Love Egypt", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/aaa87a6adbe3cc7ce5f7e8cc4428147e.png~tplv-obj.webp"], "ye": ["5655", "Rose", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.webp"], "iq": ["5269", "TikTok", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/802a21ae29f9fae5abe3693de9f874bd~tplv-obj.webp"], "kw": ["6064", "GG", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/3f02fa9594bd1495ff4e8aa5ae265eef~tplv-obj.webp"], "dz": ["5827", "Ice Cream Cone", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/968820bc85e274713c795a6aef3f7c67~tplv-obj.webp"], "ma": ["16610", "Love Morocco", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/aaa5839e596c700f9d38cddee0a21303.png~tplv-obj.webp"], "ps": ["15231", "Love you so much", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/fc549cf1bc61f9c8a1c97ebab68dced7.png~tplv-obj.webp"], "sy": ["17217", "Yalla!habibi!", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/faa296d681e6767db39af8ca45933e6d.png~tplv-obj.webp"], "jo": ["17480", "Coffee", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/02492214b9bd50fee2d69fd0d089c025.png~tplv-obj.webp"], "ae": ["18106", "I Love UAE", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/bf9c3141cc20f107df87c8fb3b572b5d.png~tplv-obj.webp"], "qa": ["1585399", "Qatar Heart", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/4fa930532b6b82fad55bd79ed66f1518.png~tplv-obj.webp"], "om": ["14642", "Love Oman", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/553c1fe2686114ea5350676cb8dba838.png~tplv-obj.webp"], "bh": ["6788", "Glow Stick", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/8e1a5d66370c5586545e358e37c10d25~tplv-obj.webp"], "tn": ["6246", "Thumbs Up", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/570a663e27bdc460e05556fd1596771a~tplv-obj.webp"], "ly": ["6247", "Heart", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/dd300fd35a757d751301fba862a258f1~tplv-obj.webp"]};
 const N=C.length;const flagURL=c=>`img/flags/${c}.webp`;
 const stage=document.getElementById('stage');
 function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform=`translate(${(innerWidth-1080*s)/2}px,${(innerHeight-1920*s)/2}px) scale(${s})`}
@@ -115,15 +120,15 @@ function save(){try{localStorage.setItem('raceState',JSON.stringify({ts:now(),W,
 load();setInterval(save,4000);
 /* بناء الحارات */
 const track=document.getElementById('track');const LH=Math.floor(1590/N);
-const X0=165,X1=930;   // بداية ونهاية مسار الحصان (مكان مقدمة الحصان)
+const X0=172,X1=930;   // بداية ونهاية مسار الحصان (مكان مقدمة الحصان)
 document.getElementById('finish').style.left=(X1+6)+'px';
-const lanes=C.map((c,i)=>{const d=document.createElement('div');d.className='lane';d.style.top=(i*LH)+'px';d.style.height=LH+'px';d.style.setProperty('--c',c[4]);
-  d.innerHTML=`<div class="bg"></div><div class="cn">${c[2]}</div><div class="rider"><div class="flag" style="background-image:url(${flagURL(c[0])})"></div><div class="horse idle"></div></div><div class="pts">0</div>`;
+const lanes=C.map((c,i)=>{const d=document.createElement('div');d.className='lane';d.style.top=(i*LH)+'px';d.style.height=LH+'px';d.style.setProperty('--c',c[4]);d.style.setProperty('--h',(i*67%360)+'deg');
+  d.innerHTML=`<div class="bg"></div><div class="cn">${c[2]}</div><div class="rider"><div class="flag" style="background-image:url(${flagURL(c[0])})"></div><div class="horse idle"></div></div><div class="gift" style="background-image:url('${GIFT[c[0]][2]}')"></div><div class="pts" style="display:none">0</div>`;
   track.appendChild(d);return d});
 function place(i,fx){const L=lanes[i],r=L.querySelector('.rider');const f=Math.min(1,P[i]/GOAL);const x=X0+(X1-X0-186)*f;   // 186 = عرض العلم + الحصان
   const old=parseFloat(r.style.left)||X0;r.style.left=x+'px';L.querySelector('.pts').textContent=Math.floor(P[i]);
   const h=L.querySelector('.horse');h.classList.toggle('idle',P[i]<=0);
-  if(fx&&x>old+2){const t=document.createElement('i');t.className='trail';t.style.left=(old+40)+'px';t.style.width=(x-old+60)+'px';L.appendChild(t);setTimeout(()=>t.remove(),800);
+  if(fx&&x>old+2){const t=document.createElement('i');t.className='trail';t.style.zIndex=1;t.style.left=(old+40)+'px';t.style.width=(x-old+60)+'px';L.appendChild(t);setTimeout(()=>t.remove(),800);
     const g=document.createElement('i');g.className='ringfx';g.style.left=(x+60)+'px';L.appendChild(g);setTimeout(()=>g.remove(),900);
     L.classList.add('boost');clearTimeout(L._b);L._b=setTimeout(()=>L.classList.remove('boost'),700)}}
 C.forEach((_,i)=>place(i,false));
@@ -136,6 +141,11 @@ renderBoard();
 /* تنبيهات */
 const toastsEl=document.getElementById('toasts');
 function toast(html){while(toastsEl.children.length>=1)toastsEl.firstChild.remove();document.getElementById('hint').style.visibility='hidden';clearTimeout(toast._h);toast._h=setTimeout(()=>document.getElementById('hint').style.visibility='',3100);const t=document.createElement('div');t.className='toast';t.innerHTML=html;toastsEl.appendChild(t);setTimeout(()=>t.remove(),3100)}
+/* الهدية بتجري ورا الحصان */
+function flyGift(i,count){const L=lanes[i],r=L.querySelector('.rider');const tx=(parseFloat(r.style.left)||X0)+60;const img=GIFT[C[i][0]][2];
+  for(let k=0;k<Math.min(5,count);k++)setTimeout(()=>{const g=document.createElement('i');g.className='gfly';g.style.backgroundImage=`url('${img}')`;g.style.left='108px';L.appendChild(g);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.left=tx+'px'}));setTimeout(()=>{g.style.opacity=0},850);setTimeout(()=>g.remove(),1200)},k*140)}
+const GIFT_LANE={},GIFT_NAME={};C.forEach((c,i)=>{GIFT_LANE[GIFT[c[0]][0]]=i;GIFT_NAME[GIFT[c[0]][1].toLowerCase()]=i});
 /* إضافة نقاط */
 function add(i,pts,who){if(!racing||pts<=0)return;P[i]+=pts;place(i,true);
   if(who){const tp=topD[i]||(topD[i]={n:'',p:0,acc:{}});tp.acc[who]=(tp.acc[who]||0)+pts;if(tp.acc[who]>tp.p){tp.p=tp.acc[who];tp.n=who}}
@@ -164,7 +174,9 @@ function onTF(m){const ev=m.event,d=m.data||{};const id=String(d.uniqueId||d.use
     const i=pickCountry(txt);if(i>=0)join(id,name,i);return}
   if(ev==='gift'){const coin=+(d.diamondCount||1)||1;const k=id+'|'+(d.giftId||d.giftName);let n=0;
     if(d.giftType==1){const rc=+d.repeatCount||1,prev=streak[k]||0;if(rc>prev)n=rc-prev;streak[k]=rc;if(d.repeatEnd)delete streak[k]}else n=+d.repeatCount||1;
-    if(n>0)credit(id,name,coin*n)}
+    if(n>0){let lane=GIFT_LANE[String(d.giftId)];if(lane===undefined)lane=GIFT_NAME[String(d.giftName||'').toLowerCase()];
+      if(lane!==undefined){if(team[id]!==lane)join(id,name,lane);add(lane,coin*n,name);flyGift(lane,n)}
+      else credit(id,name,coin*n)}}
   else if(ev==='like'){likeAcc[id]=(likeAcc[id]||0)+(+d.likeCount||1);const p=Math.floor(likeAcc[id]/LIKES_PER_PT);if(p>0){likeAcc[id]-=p*LIKES_PER_PT;if(team[id]!==undefined)add(team[id],p,name)}}
   else if(ev==='share'||(ev==='social'&&/share/i.test(d.displayType||''))){if(team[id]!==undefined)add(team[id],SHARE_PTS,name)}
 }
@@ -180,6 +192,8 @@ if(TEST){document.body.style.background='#111';
   const b=(t,f)=>{const x=document.createElement('button');x.textContent=t;x.onclick=f;T.appendChild(x)};
   const rnd=()=>{const n=names[Math.floor(Math.random()*names.length)];return{uniqueId:'u_'+n,nickname:n}};
   b('💬 الكل يختار دول',()=>names.forEach((n,i)=>onTF({event:'chat',data:{uniqueId:'u_'+n,nickname:n,comment:C[(i*3)%N][3][0]}})));
+  b('🇸🇦 أحب السعودية ×5',()=>onTF({event:'gift',data:{uniqueId:'u_ksa',nickname:'سعودي',giftId:13059,giftName:'Love KSA',giftType:1,repeatCount:5,repeatEnd:true,diamondCount:1}}));
+  b('🎁 هدية دولة عشوائية',()=>{const c=C[Math.floor(Math.random()*N)];const g=GIFT[c[0]];onTF({event:'gift',data:{...rnd(),giftId:+g[0],giftName:g[1],giftType:1,repeatCount:1+Math.floor(Math.random()*10),repeatEnd:true,diamondCount:1}})});
   b('🌹 وردة',()=>onTF({event:'gift',data:{...rnd(),giftName:'Rose',giftType:1,repeatCount:1,repeatEnd:true,diamondCount:1}}));
   b('🍩 هدية 30',()=>onTF({event:'gift',data:{...rnd(),giftName:'Doughnut',giftType:2,repeatCount:1,diamondCount:30}}));
   b('🦁 هدية 100',()=>onTF({event:'gift',data:{...rnd(),giftName:'Big',giftType:2,repeatCount:1,diamondCount:100}}));
