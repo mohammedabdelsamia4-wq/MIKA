@@ -181,13 +181,18 @@ function onTF(m){const ev=m.event,d=m.data||{};const id=String(d.uniqueId||d.use
   else if(ev==='like'){likeAcc[id]=(likeAcc[id]||0)+(+d.likeCount||1);const p=Math.floor(likeAcc[id]/LIKES_PER_PT);if(p>0){likeAcc[id]-=p*LIKES_PER_PT;if(team[id]!==undefined)add(team[id],p,name)}}
   else if(ev==='share'||(ev==='social'&&/share/i.test(d.displayType||''))){if(team[id]!==undefined)add(team[id],SHARE_PTS,name)}
 }
-let lastTick=0,NB=null;
-function tick(){if(MUTE)return;const t=now();if(t-lastTick<260)return;lastTick=t;   // صوت حوافر حصان بيجري
+let lastTick=0,NB=null,beat=0;
+function tick(){if(MUTE)return;const t=now();if(t-lastTick<140)return;lastTick=t;   // نقرة طبلة
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
-    if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.06,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
-    const t0=AC.currentTime;[[0,1],[.075,.7],[.15,.85],[.28,.6]].forEach(([dt,v])=>{
-      const n=AC.createBufferSource();n.buffer=NB;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900+Math.random()*300;const g=AC.createGain();g.gain.value=.55*v;n.connect(f).connect(g).connect(AC.destination);n.start(t0+dt);
-      const o=AC.createOscillator(),og=AC.createGain();o.type='sine';o.frequency.setValueAtTime(150,t0+dt);o.frequency.exponentialRampToValueAtTime(60,t0+dt+.07);og.gain.setValueAtTime(.35*v,t0+dt);og.gain.exponentialRampToValueAtTime(.001,t0+dt+.09);o.connect(og).connect(AC.destination);o.start(t0+dt);o.stop(t0+dt+.1)})}catch(e){}}
+    if(!NB){NB=AC.createBuffer(1,Math.floor(AC.sampleRate*.02),AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}
+    const t0=AC.currentTime+.005,hi=(beat++%2===1);         // دُم ... تَك بالتبادل
+    const comp=AC.createDynamicsCompressor();comp.connect(AC.destination);
+    const f0=hi?260:150,f1=hi?140:62,dur=hi?.16:.32;
+    const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f1,t0+dur*.6);
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(hi?.5:.8,t0+.004);g.gain.exponentialRampToValueAtTime(.001,t0+dur);o.connect(g).connect(comp);o.start(t0);o.stop(t0+dur+.02);
+    const o2=AC.createOscillator(),g2=AC.createGain();o2.type='triangle';o2.frequency.setValueAtTime(f0*1.5,t0);o2.frequency.exponentialRampToValueAtTime(f1*1.5,t0+dur*.5);
+    g2.gain.setValueAtTime(hi?.18:.12,t0);g2.gain.exponentialRampToValueAtTime(.001,t0+dur*.6);o2.connect(g2).connect(comp);o2.start(t0);o2.stop(t0+dur);
+    const n=AC.createBufferSource();n.buffer=NB;const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=hi?2500:1500;const ng=AC.createGain();ng.gain.value=hi?.35:.2;n.connect(hp).connect(ng).connect(comp);n.start(t0)}catch(e){}}
 let AC=null;function chime(big){if(MUTE)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;(big?[523,659,784,1047]:[784,1175]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.1);g.gain.linearRampToValueAtTime(.2,t0+i*.1+.02);g.gain.exponentialRampToValueAtTime(.001,t0+i*.1+.7);o.connect(g).connect(AC.destination);o.start(t0+i*.1);o.stop(t0+i*.1+.75)})}catch(e){}}
 const conn=document.getElementById('conn');
 function connectTF(){let w;try{w=new WebSocket('ws://localhost:21213/')}catch(e){setTimeout(connectTF,3000);return}
