@@ -32,6 +32,11 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 .lane .gift{position:absolute;left:104px;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;background:rgba(0,0,0,.25) center/80% no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
 .lane.boost .gift{box-shadow:0 0 0 3px #ffd45c,0 0 16px #ffd45c}
 .gfly{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:rgba(255,255,255,.18) center/80% no-repeat;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 12px #fff;pointer-events:none;transition:left .9s cubic-bezier(.3,.6,.4,1),opacity .3s}
+
+.spk{position:absolute;width:7px;height:7px;border-radius:50%;box-shadow:0 0 8px #ffd45c,0 0 3px #fff;pointer-events:none;z-index:3;animation:spk .6s ease-out forwards}
+@keyframes spk{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.lane .horse.hit{animation:gallop .42s steps(4) infinite,hitk .3s ease-out}
+@keyframes hitk{40%{transform:translateY(-8px) scale(1.08)}}
 #finish{position:absolute;z-index:2;top:0;bottom:0;width:14px;background:repeating-linear-gradient(180deg,#fff 0 14px,#111 14px 28px);opacity:.9;box-shadow:0 0 10px rgba(0,0,0,.4)}
 /* لوحة الفوز فوق */
 #board{position:absolute;left:98px;right:98px;top:215px;height:105px;display:flex;gap:10px}
@@ -144,7 +149,12 @@ function toast(html){while(toastsEl.children.length>=1)toastsEl.firstChild.remov
 /* الهدية بتجري ورا الحصان */
 function flyGift(i,count){const L=lanes[i],r=L.querySelector('.rider');const tx=(parseFloat(r.style.left)||X0)+60;const img=GIFT[C[i][0]][2];
   for(let k=0;k<Math.min(5,count);k++)setTimeout(()=>{const g=document.createElement('i');g.className='gfly';g.style.backgroundImage=`url('${img}')`;g.style.left='108px';L.appendChild(g);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.left=tx+'px'}));setTimeout(()=>{g.style.opacity=0},850);setTimeout(()=>g.remove(),1200)},k*140)}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.left=tx+'px'}));setTimeout(()=>{g.style.opacity=0;hitHorse(i)},850);setTimeout(()=>g.remove(),1200)},k*140)}
+function hitHorse(i){const L=lanes[i],r=L.querySelector('.rider');const fx=(parseFloat(r.style.left)||X0)+52+70,fy=L.offsetHeight/2+30;tick();
+  for(let k=0;k<14;k++){const p=document.createElement('i');p.className='spk';const a=Math.PI*(1+Math.random()),v=30+Math.random()*60;
+    p.style.left=(fx+(Math.random()*60-30))+'px';p.style.top=fy+'px';p.style.setProperty('--x',(Math.cos(a)*v).toFixed(0)+'px');p.style.setProperty('--y',(Math.sin(a)*v*.7-10).toFixed(0)+'px');
+    p.style.background=['#fff6c2','#ffd45c','#ff9a3c','#fff'][k%4];L.appendChild(p);setTimeout(()=>p.remove(),700)}
+  const h=r.querySelector('.horse');h.classList.remove('hit');h.offsetWidth;h.classList.add('hit')}
 const GIFT_LANE={},GIFT_NAME={};C.forEach((c,i)=>{GIFT_LANE[GIFT[c[0]][0]]=i;GIFT_NAME[GIFT[c[0]][1].toLowerCase()]=i});
 /* إضافة نقاط */
 function add(i,pts,who){if(!racing||pts<=0)return;P[i]+=pts;place(i,true);
@@ -174,15 +184,15 @@ function onTF(m){const ev=m.event,d=m.data||{};const id=String(d.uniqueId||d.use
     const i=pickCountry(txt);if(i>=0)join(id,name,i);return}
   if(ev==='gift'){const coin=+(d.diamondCount||1)||1;const k=id+'|'+(d.giftId||d.giftName);let n=0;
     if(d.giftType==1){const rc=+d.repeatCount||1,prev=streak[k]||0;if(rc>prev)n=rc-prev;streak[k]=rc;if(d.repeatEnd)delete streak[k]}else n=+d.repeatCount||1;
-    if(n>0)tick();
     if(n>0){let lane=GIFT_LANE[String(d.giftId)];if(lane===undefined)lane=GIFT_NAME[String(d.giftName||'').toLowerCase()];
       if(lane!==undefined){if(team[id]!==lane)join(id,name,lane);add(lane,coin*n,name);flyGift(lane,n)}
-      else credit(id,name,coin*n)}}
+      else{credit(id,name,coin*n);if(team[id]!==undefined)flyGift(team[id],n)}}}
   else if(ev==='like'){likeAcc[id]=(likeAcc[id]||0)+(+d.likeCount||1);const p=Math.floor(likeAcc[id]/LIKES_PER_PT);if(p>0){likeAcc[id]-=p*LIKES_PER_PT;if(team[id]!==undefined)add(team[id],p,name)}}
   else if(ev==='share'||(ev==='social'&&/share/i.test(d.displayType||''))){if(team[id]!==undefined)add(team[id],SHARE_PTS,name)}
 }
-let lastTick=0,NB=null,beat=0;
-function tick(){if(MUTE)return;const t=now();if(t-lastTick<140)return;lastTick=t;   // نقرة طبلة
+let lastTick=0,NB=null,beat=0;const SFX=new Audio('img/gallop_hit.mp3');SFX.preload='auto';let sfxOK=false;SFX.addEventListener('canplaythrough',()=>sfxOK=true);
+function tick(){if(MUTE)return;const t=now();if(t-lastTick<140)return;lastTick=t;
+  if(sfxOK){try{const a=SFX.cloneNode();a.volume=.8;a.play().catch(()=>{});return}catch(e){}}   // نقرة طبلة
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
     if(!NB){NB=AC.createBuffer(1,Math.floor(AC.sampleRate*.02),AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}
     const t0=AC.currentTime+.005,hi=(beat++%2===1);         // دُم ... تَك بالتبادل
