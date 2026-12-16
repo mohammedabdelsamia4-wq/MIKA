@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:Cairo,Tajawal,sans-serif;color:#fff}
-#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:linear-gradient(180deg,#071a0b,#0e2a12 30%,#123516)}
 /* الملعب */
 #track{position:absolute;left:0;top:470px;width:1080px;height:1310px;background:#2f8f2f}
 .lane{position:absolute;left:0;width:1080px;overflow:visible}
@@ -111,7 +111,8 @@ const C=[
 const GIFT={"sa": ["13059", "Love KSA", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/resource/15e67a2aa48cc4d3877a2715d5bec0f7.png~tplv-obj.webp"], "eg": ["16358", "Love Egypt", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/aaa87a6adbe3cc7ce5f7e8cc4428147e.png~tplv-obj.webp"], "ye": ["5655", "Rose", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.webp"], "iq": ["5269", "TikTok", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/802a21ae29f9fae5abe3693de9f874bd~tplv-obj.webp"], "kw": ["6064", "GG", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/3f02fa9594bd1495ff4e8aa5ae265eef~tplv-obj.webp"], "dz": ["5827", "Ice Cream Cone", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/968820bc85e274713c795a6aef3f7c67~tplv-obj.webp"], "ma": ["16610", "Love Morocco", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/aaa5839e596c700f9d38cddee0a21303.png~tplv-obj.webp"], "ps": ["15231", "Love you so much", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/fc549cf1bc61f9c8a1c97ebab68dced7.png~tplv-obj.webp"], "sy": ["17217", "Yalla!habibi!", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/faa296d681e6767db39af8ca45933e6d.png~tplv-obj.webp"], "jo": ["17480", "Coffee", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/02492214b9bd50fee2d69fd0d089c025.png~tplv-obj.webp"], "ae": ["18106", "I Love UAE", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/bf9c3141cc20f107df87c8fb3b572b5d.png~tplv-obj.webp"], "qa": ["1585399", "Qatar Heart", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/4fa930532b6b82fad55bd79ed66f1518.png~tplv-obj.webp"], "om": ["14642", "Love Oman", "https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/553c1fe2686114ea5350676cb8dba838.png~tplv-obj.webp"], "bh": ["6788", "Glow Stick", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/8e1a5d66370c5586545e358e37c10d25~tplv-obj.webp"], "tn": ["6246", "Thumbs Up", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/570a663e27bdc460e05556fd1596771a~tplv-obj.webp"], "ly": ["6247", "Heart", "https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/dd300fd35a757d751301fba862a258f1~tplv-obj.webp"]};
 const N=C.length;const flagURL=c=>`img/flags/${c}.webp`;
 const stage=document.getElementById('stage');
-function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform=`translate(${(innerWidth-1080*s)/2}px,${(innerHeight-1920*s)/2}px) scale(${s})`}
+const BOT=+(Q.get('bottom')||110);   // مسافة شريط الكومنت تحت
+let SH=1920;function fit(){const s=innerWidth/1080;SH=Math.max(1200,innerHeight/s);stage.style.height=SH+'px';stage.style.transform=`scale(${s})`;if(window.layoutLanes)layoutLanes()}
 addEventListener('resize',fit);fit();
 const now=()=>Date.now();const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* الحالة */
@@ -126,8 +127,8 @@ function load(){try{const s=JSON.parse(localStorage.getItem('raceState')||'null'
 function save(){try{localStorage.setItem('raceState',JSON.stringify({ts:now(),W,team,P}))}catch(e){}}
 load();setInterval(save,4000);
 /* بناء الحارات */
-const track=document.getElementById('track');const LH=Math.floor(1310/N);
-const X0=172,X1=958;   // بداية ونهاية مسار الحصان (مكان مقدمة الحصان)
+const track=document.getElementById('track');let LH=Math.floor(1310/N);
+const X0=172,X1=1080-44;   // بداية ونهاية مسار الحصان (مكان مقدمة الحصان)
 document.getElementById('finish').style.left=(X1+8)+'px';
 const lanes=C.map((c,i)=>{const d=document.createElement('div');d.className='lane';d.style.top=(i*LH)+'px';d.style.height=LH+'px';d.style.setProperty('--c',c[4]);d.style.setProperty('--h',(i*67%360)+'deg');
   d.innerHTML=`<div class="bg"></div><div class="cn">${c[2]}</div><div class="rider"><div class="flag" style="background-image:url(${flagURL(c[0])})"></div><div class="horse idle"></div></div><div class="gift" style="background-image:url('${GIFT[c[0]][2]}')"></div><div class="pts" style="display:none">0</div>`;
@@ -138,6 +139,7 @@ function place(i,fx){const L=lanes[i],r=L.querySelector('.rider');const f=Math.m
   if(fx&&x>old+2){const t=document.createElement('i');t.className='trail';t.style.zIndex=1;t.style.left=(old+40)+'px';t.style.width=(x-old+60)+'px';L.appendChild(t);setTimeout(()=>t.remove(),800);
     const g=document.createElement('i');g.className='ringfx';g.style.left=(x+60)+'px';L.appendChild(g);setTimeout(()=>g.remove(),900);
     L.classList.add('boost');clearTimeout(L._b);L._b=setTimeout(()=>L.classList.remove('boost'),700)}}
+window.layoutLanes=function(){const th=Math.max(800,SH-470-BOT);track.style.height=th+'px';LH=Math.floor(th/N);lanes.forEach((d,i)=>{d.style.top=(i*LH)+'px';d.style.height=LH+'px'})};layoutLanes();
 C.forEach((_,i)=>place(i,false));
 /* لوحة أعلى 3 */
 const boardEl=document.getElementById('board');
