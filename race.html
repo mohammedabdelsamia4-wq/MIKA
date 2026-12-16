@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:Cairo,Tajawal,sans-serif;color:#fff}
-#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden}
+html,body{margin:0;height:100%;background:#0b220f;overflow:hidden;font-family:Cairo,Tajawal,sans-serif;color:#fff}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:linear-gradient(180deg,#071a0b,#0e2a12 25%,#123516)}
 /* الملعب */
 #track{position:absolute;left:0;top:470px;width:1080px;height:1310px;background:#2f8f2f}
 .lane{position:absolute;left:0;width:1080px;overflow:visible}
@@ -211,7 +211,7 @@ function connectTF(){let w;try{w=new WebSocket('ws://localhost:21213/')}catch(e)
   w.onopen=()=>{if(TEST)conn.textContent='🟢 TikFinity'};w.onclose=()=>{if(TEST)conn.textContent='🔴 TikFinity مش متوصل';setTimeout(connectTF,3000)};
   w.onerror=()=>{try{w.close()}catch(e){}};w.onmessage=e=>{try{onTF(JSON.parse(e.data))}catch(err){}}}
 connectTF();
-if(TEST){document.body.style.background='#111';
+if(TEST){
   const names=['SAHER-10','Moaz Draz','Zw','Mohamed 777','DEMA','أبو جبل','Elshiko','نادر'];
   const T=document.createElement('div');T.id='test';document.body.appendChild(T);
   const b=(t,f)=>{const x=document.createElement('button');x.textContent=t;x.onclick=f;T.appendChild(x)};
