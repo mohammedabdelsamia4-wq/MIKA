@@ -270,6 +270,44 @@ body.clear .nm,body.clear .val{text-shadow:0 0 3px #000,0 0 3px #000,0 2px 4px #
 #gPod .empty .nm,#gPod .empty .val{background:none}
 body.clear .champ .info{background:rgba(0,0,0,.45);padding:6px 14px;border-radius:14px}
 .champ .nm{font-size:40px}
+
+/* ===== وضع ببجي ?pubg : اللعبة بعرض الشاشة في النص ===== */
+#gameFrame,#strip{display:none}
+body.pubg #gameFrame{display:block;position:absolute;left:0;top:600px;width:1080px;height:608px;box-sizing:border-box;border-top:4px solid #ffd45c;border-bottom:4px solid #ffd45c;box-shadow:0 -6px 24px rgba(255,90,200,.55),0 6px 24px rgba(255,90,200,.55);pointer-events:none}
+body.pubg.test #gameFrame{background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 20px,transparent 20px 40px)}
+body.pubg #gameFrame .gfl{position:absolute;right:110px;top:-24px;font:900 26px Cairo;padding:2px 16px;border-radius:14px;background:linear-gradient(90deg,#ff3fae,#7a3cff);box-shadow:0 0 12px rgba(255,60,170,.7)}
+body.pubg #likes{display:none}
+body.pubg #gifts{top:225px;transform:scale(.84)}
+body.pubg #strip{display:flex;position:absolute;left:98px;width:884px;top:1222px;height:118px;border-radius:24px;align-items:center;gap:14px;padding:0 16px;box-sizing:border-box;background:linear-gradient(90deg,rgba(60,10,70,.78),rgba(20,6,34,.65));border:2px solid rgba(255,200,90,.55);box-shadow:0 0 18px rgba(255,60,170,.3);overflow:hidden}
+#strip .sl{flex:none;width:165px;text-align:center}
+#strip .st{font-weight:900;font-size:28px;text-shadow:0 0 10px rgba(255,80,190,.9),0 2px 3px #000}
+#strip .stm{display:inline-block;margin-top:2px;font-weight:900;font-size:26px;padding:0 14px;border-radius:14px;background:rgba(0,0,0,.55);border:2px solid rgba(255,90,170,.6);direction:ltr}
+#strip .stm.hot{color:#ff4d6d;border-color:#ff4d6d;animation:hot .8s infinite}
+#strip .sr{flex:1;display:flex;gap:10px;min-width:0}
+#strip .c{flex:1;min-width:0;height:88px;border-radius:18px;display:flex;align-items:center;gap:8px;padding:0 8px;position:relative;background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.12)}
+#strip .c.r1{border-color:#ffd45c;background:linear-gradient(90deg,rgba(140,95,0,.75),rgba(0,0,0,.55));box-shadow:0 0 14px rgba(255,212,92,.45)}
+#strip .c.r2{border-color:#c8d2eb}#strip .c.r3{border-color:#e28a4a}
+#strip .c .md{display:none;width:38px;height:44px;flex:none;background:center/contain no-repeat;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;padding-bottom:10px;box-sizing:border-box}
+#strip .c.r1 .md{background-image:url(img/tap_medal1.webp);color:#5a3a00}#strip .c.r2 .md{background-image:url(img/tap_medal2.webp);color:#2b3145}#strip .c.r3 .md{background-image:url(img/tap_medal3.webp);color:#4a2208}
+#strip .c .av{width:56px;height:56px;flex:none;font-size:22px;border:2px solid rgba(255,255,255,.4)}
+#strip .c .tx{min-width:0;flex:1}
+#strip .c .nm{font-weight:900;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 3px #000,0 2px 4px #000}
+#strip .c .val{font-weight:900;font-size:24px;color:#ff6fa8;text-shadow:0 0 3px #000}
+#strip .c .rkb{position:absolute;left:6px;top:4px;width:24px;height:24px;border-radius:50%;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;background:#3a4066;z-index:1}
+#strip .c.r1 .rkb{background:#ffd45c;color:#1b1400}#strip .c.r2 .rkb{background:#c8d2eb;color:#141a2c}#strip .c.r3 .rkb{background:#e28a4a;color:#1e0f00}
+#strip .c.bump{animation:bump .5s}
+#strip .emp{color:#d9c8f0;font-weight:800;font-size:24px;align-self:center;text-shadow:0 2px 4px #000}
+#strip .sw{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:16px;background:linear-gradient(90deg,#6e4a00,#4a0a55);z-index:2}
+#strip .sw.show{display:flex;animation:zin .5s cubic-bezier(.2,1.4,.4,1)}
+#strip .sw .wr{position:relative;width:110px;height:100px;flex:none;display:flex;align-items:center;justify-content:center}
+#strip .sw .wr .wimg{position:absolute;inset:0;background:url(img/tap_wreath.webp) center/contain no-repeat}
+#strip .sw .av{width:62px;height:62px;font-size:26px;margin-top:-10px;border:3px solid #ffd45c}
+#strip .sw .t{font-weight:900;font-size:30px;color:#ffd45c;text-shadow:0 2px 6px #000}
+#strip .sw .nm{font-weight:900;font-size:32px;text-shadow:0 2px 6px #000;max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#strip .sw .val{font-weight:900;font-size:30px;color:#ff6fa8}
+body.pubg #cele{left:0;width:1080px;top:200px;transform:scale(.72)}
+body.pubg.celeOn #gifts{opacity:0}
+body.pubg .cel .plate{max-width:600px!important}
 </style>
 </head>
 <body>
@@ -289,6 +327,8 @@ body.clear .champ .info{background:rgba(0,0,0,.45);padding:6px 14px;border-radiu
     <div class="hd"><span class="ttl">الأعلى شير 🔁</span><span class="sub">شكرًا لكل اللي بينشر</span></div>
     <div class="rows" id="shareRows"></div>
   </div>
+  <div id="gameFrame"><span class="gfl">🎮 PUBG</span></div>
+  <div id="strip"><div class="sl"><div class="st">جولة تكبيس</div><div class="stm" id="stTimer">03:00</div></div><div class="sr" id="stRows"></div><div class="sw" id="stWin"></div></div>
   <div id="cele"></div>
 </div>
 <div id="conn"></div>
@@ -296,6 +336,7 @@ body.clear .champ .info{background:rgba(0,0,0,.45);padding:6px 14px;border-radiu
 const Q=new URLSearchParams(location.search);
 const TEST=Q.has('test'), MUTE=Q.has('mute');
 if(Q.has('clear'))document.body.classList.add('clear');
+const PUBG=Q.has('pubg');if(PUBG)document.body.classList.add('pubg');if(TEST)document.body.classList.add('test');
 const IDLE=(+Q.get('idle')||5)*60000;          // الاسم يتشال بعد 5 دقايق من غير تفاعل
 const ROUND=(+Q.get('round')||3)*60000;        // جولة التكبيس 3 دقايق
 const CEL_MS=7000, CEL_COOLDOWN=30000;         // لقطة الشير 7 ثواني، ولنفس الشخص مرة كل 30 ثانية
@@ -364,11 +405,17 @@ function renderList(el,items,max,valFn,emptyTxt){
   if(!items.length){if(!m){m=document.createElement('div');m.className='emptyMsg';el.appendChild(m)}m.textContent=emptyTxt;el.style.height='auto'}
   else{if(m)m.remove();el.style.height=Math.min(items.length,max)*ROWH+'px'}}
 
-function renderLikes(){const items=Object.entries(R.likes).filter(([id,c])=>c>0&&U[id]&&active(U[id])).map(([id])=>[id,U[id]]).sort((a,b)=>R.likes[b[0]]-R.likes[a[0]]);
+function renderLikes(){if(PUBG)renderStrip();const items=Object.entries(R.likes).filter(([id,c])=>c>0&&U[id]&&active(U[id])).map(([id])=>[id,U[id]]).sort((a,b)=>R.likes[b[0]]-R.likes[a[0]]);
   renderList(document.getElementById('likeRows'),items,6,id=>'<i>❤</i>'+fmt(R.likes[id]),'كبّس وخد لقب رئيس التكبيس 👑');
   const pb=document.getElementById('prevBox');
   pb.innerHTML=prevWin?`<div class="prev"><span class="lb">🏆 فائز الجولة السابقة</span>${avHTML(prevWin)}<span class="nm">${esc(prevWin.n)}</span><span class="lb">❤ ${fmt(prevWin.c)}</span></div>`
     :`<div class="prev empty"><span class="lb">🏆 فائز الجولة السابقة</span><span class="nm">لسه محدش… كبّس وكن الأول</span></div>`}
+let lastStrip={};
+function renderStrip(){const items=Object.entries(R.likes).filter(([id,c])=>c>0&&U[id]&&active(U[id])).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const el=document.getElementById('stRows');
+  if(!items.length){el.innerHTML='<div class="emp">كبّس وخد اللقب 👑</div>';return}
+  el.innerHTML=items.map(([id,c],i)=>{const u=U[id],b=lastStrip[id]!==undefined&&lastStrip[id]!==c?' bump':'';return`<div class="c r${i+1}${b}"><span class="rkb">${i+1}</span>${avHTML(u)}<div class="tx"><div class="nm">${esc(u.n)}</div><div class="val">❤ ${fmt(c)}</div></div></div>`}).join('');
+  lastStrip={};items.forEach(([id,c])=>lastStrip[id]=c)}
 function renderShares(){const items=Object.entries(U).filter(([,u])=>u.shares>0&&active(u)).sort((a,b)=>b[1].shares-a[1].shares);
   renderList(document.getElementById('shareRows'),items,3,(id,u)=>'🔁 '+u.shares,'اعمل شير وهتطلع هنا ✨')}
 
@@ -380,10 +427,11 @@ function endRound(){const best=Object.entries(R.likes).filter(([id])=>U[id]).sor
   if(best&&best[1]>0){const u=U[best[0]];prevWin={n:u.n,pic:u.pic,c:best[1]};
     const sp=Array.from({length:14},(_,i)=>{const a=i/14*6.283,r=160+Math.random()*60;return`<i class="spark" style="left:50%;top:45%;--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px;animation-delay:${(Math.random()*1.2).toFixed(2)}s"></i>`}).join('');
     winEl.innerHTML=`${sp}<div class="emb"></div><div class="t">الفائز بالتكبيس</div><div class="wreath"><div class="wimg"></div>${avHTML(u)}</div><div class="nm">${esc(u.n)}</div><div class="val">❤ ${fmt(best[1])}</div>`;
+    if(PUBG){const sw=document.getElementById('stWin');sw.innerHTML=`<span class="t">🏆 الفائز بالتكبيس</span><div class="wr"><div class="wimg"></div>${avHTML(u)}</div><span class="nm">${esc(u.n)}</span><span class="val">❤ ${fmt(best[1])}</span>`;sw.classList.remove('show');sw.offsetWidth;sw.classList.add('show');setTimeout(()=>sw.classList.remove('show'),10000)}
     const lp=document.getElementById('likes');lp.classList.add('winning');winEl.classList.remove('show');winEl.offsetWidth;winEl.classList.add('show');clearTimeout(winT);winT=setTimeout(()=>{winEl.classList.remove('show');lp.classList.remove('winning')},10000);chime(true)}
   R={start:now(),likes:{}};renderLikes();save()}
 function tick(){let left=ROUND-(now()-R.start);if(left<=0){endRound();left=ROUND}
-  const s=Math.ceil(left/1000);timerEl.classList.toggle('hot',s<=30);timerEl.textContent='⏱ '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+  const s=Math.ceil(left/1000);timerEl.classList.toggle('hot',s<=30);{const st=document.getElementById('stTimer');st.classList.toggle('hot',s<=30);st.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}timerEl.textContent='⏱ '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 setInterval(tick,250);
 
 /* ---------- لقطة الشكر تحت (الهدايا والشير) ---------- */
