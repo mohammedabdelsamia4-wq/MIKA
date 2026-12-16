@@ -87,7 +87,7 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 const Q=new URLSearchParams(location.search);const TEST=Q.has('test'),MUTE=Q.has('mute');
 const GOAL=+Q.get('goal')||100;            // نقاط الوصول لخط النهاية (1 كوين = 1 نقطة)
 const LIKES_PER_PT=+Q.get('likes')||100;   // كل 100 لايك = نقطة واحدة
-const SHARE_PTS=0.4;   // الشير = 0.4 نقطة (كل 5 شير = نقطتين)
+const SHARE_PTS=1;   // كل شير = نقطة
 const HOSTS=['momvpp','user6834665512770'];
 // الدول: كود العلم، الاسم، كلمات الاختيار في الشات، لون التوهج
 const C=[
