@@ -37,7 +37,7 @@ html,body{margin:0;-webkit-font-smoothing:antialiased;text-rendering:geometricPr
 .lane .gift{position:absolute;left:104px;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:rgba(0,0,0,.25) center/80% no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
 .lane.boost .gift{box-shadow:0 0 0 3px #ffd45c,0 0 16px #ffd45c}
 .lane .gift .gl{display:flex;align-items:center;justify-content:center;height:100%;font:900 11px/1.05 Cairo,sans-serif;text-align:center;color:#ffe08a;padding:2px;box-sizing:border-box}
-.gfly{position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:rgba(255,255,255,.18) center/80% no-repeat;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 12px #fff;pointer-events:none;transition:left .9s cubic-bezier(.3,.6,.4,1),opacity .3s}
+.gfly{position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,#ffe08a 55%,rgba(255,180,40,0) 75%);box-shadow:0 0 14px 4px rgba(255,212,92,.8);pointer-events:none;transition:left .9s cubic-bezier(.3,.6,.4,1),opacity .3s}
 
 .spk{position:absolute;width:7px;height:7px;border-radius:50%;box-shadow:0 0 8px #ffd45c,0 0 3px #fff;pointer-events:none;z-index:3;animation:spk .6s ease-out forwards}
 @keyframes spk{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
@@ -172,7 +172,7 @@ function learnImg(d){const gid=String(d.giftId||'');if(!gid||!d.giftPictureUrl)r
   const el=lanes[i].querySelector('.gift');el.innerHTML='';el.style.backgroundImage=`url('${d.giftPictureUrl}')`}
 /* الهدية بتجري ورا الحصان */
 function flyGift(i,count){const L=lanes[i],r=L.querySelector('.rider');const tx=(parseFloat(r.style.left)||X0)+60;const img=GIFT[C[i][0]][2]||'';
-  for(let k=0;k<Math.min(5,count);k++)setTimeout(()=>{const g=document.createElement('i');g.className='gfly';g.style.backgroundImage=`url('${img}')`;g.style.left='108px';L.appendChild(g);
+  for(let k=0;k<Math.min(5,count);k++)setTimeout(()=>{const g=document.createElement('i');g.className='gfly';g.style.left='108px';L.appendChild(g);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.left=tx+'px'}));setTimeout(()=>{g.style.opacity=0;hitHorse(i)},850);setTimeout(()=>g.remove(),1200)},k*140)}
 function hitHorse(i){const L=lanes[i],r=L.querySelector('.rider');const fx=(parseFloat(r.style.left)||X0)+40+44,fy=L.offsetHeight/2+18;tick();
   for(let k=0;k<14;k++){const p=document.createElement('i');p.className='spk';const a=Math.PI*(1+Math.random()),v=30+Math.random()*60;
