@@ -12,10 +12,15 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 /* الملعب */
 #track{position:absolute;left:0;top:500px;width:1080px;height:800px;background:#2f8f2f}
 .lane{position:absolute;left:0;width:1080px;overflow:visible}
-.lane:nth-child(odd) .bg{background:linear-gradient(180deg,#3aa33a,#2f952f)}
-.lane:nth-child(even) .bg{background:linear-gradient(180deg,#2e8a2e,#277e27)}
-.lane .bg{position:absolute;inset:0;border-bottom:2px solid rgba(255,255,255,.18)}
-.lane .cn{position:absolute;left:300px;right:120px;top:50%;transform:translateY(-50%);text-align:center;font-weight:900;font-size:30px;letter-spacing:6px;color:rgba(255,255,255,.16);white-space:nowrap;direction:ltr}
+.lane:nth-child(odd) .bg{background-color:#35a035}
+.lane:nth-child(even) .bg{background-color:#2b862b}
+.lane .bg{position:absolute;inset:0;border-bottom:2px solid rgba(255,255,255,.18);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 70px,rgba(0,0,0,.05) 70px 140px),linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.08));
+  background-size:140px 100%,100% 100%;animation:turf .7s linear infinite}
+@keyframes turf{from{background-position:0 0,0 0}to{background-position:-140px 0,0 0}}
+.lane .cn{position:absolute;left:160px;right:60px;top:50%;transform:translateY(-50%);overflow:hidden;font-weight:900;font-size:30px;letter-spacing:6px;color:rgba(255,255,255,.16);white-space:nowrap;direction:ltr;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lane .cn span{display:inline-block;animation:cnRun 9s linear infinite}
+@keyframes cnRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .lane .gate{position:absolute;left:100px;top:50%;width:58px;height:58px;margin-top:-29px;border-radius:50%;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#ffe08a}
 .lane .rider{position:absolute;top:50%;height:52px;margin-top:-28px;display:flex;align-items:center;gap:6px;transition:left .6s cubic-bezier(.2,.9,.3,1);will-change:left}
 .lane .flag{width:36px;height:24px;border-radius:5px;background:#444 center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.5);flex:none}
@@ -136,7 +141,7 @@ const track=document.getElementById('track');const LH=Math.floor(800/N);
 const X0=158,X1=958;   // بداية ونهاية مسار الحصان (مكان مقدمة الحصان)
 document.getElementById('finish').style.left=(X1+8)+'px';
 const lanes=C.map((c,i)=>{const d=document.createElement('div');d.className='lane';d.style.top=(i*LH)+'px';d.style.height=LH+'px';d.style.setProperty('--c',c[4]);d.style.setProperty('--h',(i*67%360)+'deg');
-  d.innerHTML=`<div class="bg"></div><div class="cn">${c[2]}</div><div class="rider"><div class="flag" style="background-image:url(${flagURL(c[0])})"></div><div class="horse idle"></div></div><div class="gift" data-g="${GIFT[c[0]][0]}" style="${GIFT[c[0]][2]?`background-image:url('${GIFT[c[0]][2]}')`:''}">${GIFT[c[0]][2]?'':`<span class="gl">${GIFT[c[0]][1]}</span>`}</div><div class="pts" style="display:none">0</div>`;
+  d.innerHTML=`<div class="bg"></div><div class="cn"><span>${(c[2]+' \u00a0•\u00a0 ').repeat(8)}</span></div><div class="rider"><div class="flag" style="background-image:url(${flagURL(c[0])})"></div><div class="horse idle"></div></div><div class="gift" data-g="${GIFT[c[0]][0]}" style="${GIFT[c[0]][2]?`background-image:url('${GIFT[c[0]][2]}')`:''}">${GIFT[c[0]][2]?'':`<span class="gl">${GIFT[c[0]][1]}</span>`}</div><div class="pts" style="display:none">0</div>`;
   track.appendChild(d);return d});
 function place(i,fx){const L=lanes[i],r=L.querySelector('.rider');const f=Math.min(1,P[i]/GOAL);const x=X0+(X1-X0-130)*f;   // 130 = عرض العلم + الحصان
   const old=parseFloat(r.style.left)||X0;r.style.left=x+'px';L.querySelector('.pts').textContent=Math.floor(P[i]);
