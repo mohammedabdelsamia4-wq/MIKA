@@ -324,7 +324,7 @@ body.pubg .cel .plate{max-width:600px!important}
     <div id="likeWin"></div>
   </div>
   <div id="shares" class="panel list">
-    <div class="hd"><span class="ttl">الأعلى شير 🔁</span><span class="sub">شكرًا لكل اللي بينشر</span></div>
+    <div class="hd"><span class="ttl">الأعلى شير 🔁</span><span class="sub"></span></div>
     <div class="rows" id="shareRows"></div>
   </div>
   <div id="gameFrame"><span class="gfl">🎮 PUBG</span></div>
@@ -406,18 +406,18 @@ function renderList(el,items,max,valFn,emptyTxt){
   else{if(m)m.remove();el.style.height=Math.min(items.length,max)*ROWH+'px'}}
 
 function renderLikes(){if(PUBG)renderStrip();const items=Object.entries(R.likes).filter(([id,c])=>c>0&&U[id]&&active(U[id])).map(([id])=>[id,U[id]]).sort((a,b)=>R.likes[b[0]]-R.likes[a[0]]);
-  renderList(document.getElementById('likeRows'),items,6,id=>'<i>❤</i>'+fmt(R.likes[id]),'كبّس وخد لقب رئيس التكبيس 👑');
+  renderList(document.getElementById('likeRows'),items,6,id=>'<i>❤</i>'+fmt(R.likes[id]),'❤️');
   const pb=document.getElementById('prevBox');
   pb.innerHTML=prevWin?`<div class="prev"><span class="lb">🏆 فائز الجولة السابقة</span>${avHTML(prevWin)}<span class="nm">${esc(prevWin.n)}</span><span class="lb">❤ ${fmt(prevWin.c)}</span></div>`
     :`<div class="prev empty"><span class="lb">🏆 فائز الجولة السابقة</span><span class="nm">لسه محدش… كبّس وكن الأول</span></div>`}
 let lastStrip={};
 function renderStrip(){const items=Object.entries(R.likes).filter(([id,c])=>c>0&&U[id]&&active(U[id])).sort((a,b)=>b[1]-a[1]).slice(0,3);
   const el=document.getElementById('stRows');
-  if(!items.length){el.innerHTML='<div class="emp">كبّس وخد اللقب 👑</div>';return}
+  if(!items.length){el.innerHTML='<div class="emp">❤️</div>';return}
   el.innerHTML=items.map(([id,c],i)=>{const u=U[id],b=lastStrip[id]!==undefined&&lastStrip[id]!==c?' bump':'';return`<div class="c r${i+1}${b}"><span class="rkb">${i+1}</span>${avHTML(u)}<div class="tx"><div class="nm">${esc(u.n)}</div><div class="val">❤ ${fmt(c)}</div></div></div>`}).join('');
   lastStrip={};items.forEach(([id,c])=>lastStrip[id]=c)}
 function renderShares(){const items=Object.entries(U).filter(([,u])=>u.shares>0&&active(u)).sort((a,b)=>b[1].shares-a[1].shares);
-  renderList(document.getElementById('shareRows'),items,3,(id,u)=>'🔁 '+u.shares,'اعمل شير وهتطلع هنا ✨')}
+  renderList(document.getElementById('shareRows'),items,3,(id,u)=>'🔁 '+u.shares,'')}
 
 /* ---------- جولة التكبيس ---------- */
 const timerEl=document.getElementById('timer'),winEl=document.getElementById('likeWin');

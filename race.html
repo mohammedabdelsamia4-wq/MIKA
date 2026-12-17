@@ -81,7 +81,7 @@ body.paused #pause{display:block}
 <div id="stage">
   <div id="board"></div>
   <div id="track"><div id="finish"></div></div>
-  <div id="hint">اكتب اسم دولتك 🏇 وانضم بالتكبيس والشير</div>
+  <div id="hint">اكتب اسم دولتك في الشات 🏇</div>
   <div id="toasts"></div>
   <div id="win"></div>
   <div id="pause">⏸ اللعبة متوقفة مؤقتًا</div>
@@ -187,7 +187,7 @@ function join(id,name,i){const was=team[id];team[id]=i;if(was!==i)toast(`<div cl
 /* الأحداث */
 const streak={};const remind={};
 function credit(id,name,pts){const i=team[id];if(i===undefined){pend[id]=(pend[id]||0)+pts;
-  if(now()-(remind[id]||0)>20000){remind[id]=now();toast(`✍️ ${esc(name)} اكتب اسم دولتك علشان هديتك تتحسب`)}return}
+  if(now()-(remind[id]||0)>20000){remind[id]=now();toast(`✍️ ${esc(name)} اكتب اسم دولتك`)}return}
   add(i,pts,name)}
 function onTF(m){const ev=m.event,d=m.data||{};const id=String(d.uniqueId||d.userId||'');const name=String(d.nickname||d.uniqueId||'').slice(0,20);if(!id)return;
   if(ev==='chat'){const txt=d.comment||'';const host=HOSTS.includes(id.toLowerCase())||d.isModerator;
