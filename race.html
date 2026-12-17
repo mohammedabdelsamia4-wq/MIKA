@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:Cairo,Tajawal,sans-serif;color:#fff}
+html,body{margin:0;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;height:100%;background:transparent;overflow:hidden;font-family:Cairo,Tajawal,sans-serif;color:#fff}
 #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:linear-gradient(180deg,transparent 0,transparent 325px,#071a0b 325px,#0e2a12 500px,#123516 1300px,transparent 1300px)}
 /* الملعب */
 #track{position:absolute;left:0;top:500px;width:1080px;height:800px;background:#2f8f2f}
@@ -24,12 +24,12 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 .lane .gate{position:absolute;left:100px;top:50%;width:58px;height:58px;margin-top:-29px;border-radius:50%;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#ffe08a}
 .lane .rider{position:absolute;top:50%;height:52px;margin-top:-28px;display:flex;align-items:center;gap:6px;transition:left .6s cubic-bezier(.2,.9,.3,1);will-change:left}
 .lane .flag{width:36px;height:24px;border-radius:5px;background:#444 center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.5);flex:none}
-.lane .horse{width:88px;height:54px;background:url(img/horse_sheet.webp) 0 0/352px 54px no-repeat;animation:gallop .42s steps(4) infinite;filter:hue-rotate(var(--h)) saturate(1.6) drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 2px var(--c));flex:none}
+.lane .horse{width:88px;height:54px;background:url(img/horse_sheet.webp) 0 0/352px 54px no-repeat;animation:gallop .42s steps(4) infinite;filter:hue-rotate(var(--h)) saturate(1.6) drop-shadow(0 0 1.5px var(--c)) drop-shadow(0 0 1px #000);flex:none;image-rendering:-webkit-optimize-contrast}
 .lane .horse.idle{animation-duration:.9s}
 @keyframes gallop{to{background-position:-352px 0}}
 .lane .pts{position:absolute;left:100px;top:50%;margin-top:-18px;font-weight:900;font-size:24px;padding:0 10px;border-radius:12px;background:rgba(0,0,0,.35);min-width:36px;text-align:center}
 .lane.boost .horse{filter:hue-rotate(var(--h)) saturate(1.6) drop-shadow(0 0 14px #ffd45c) drop-shadow(0 0 6px #fff)}
-.trail{position:absolute;top:50%;height:10px;margin-top:-8px;border-radius:10px;background:linear-gradient(90deg,transparent,rgba(255,230,120,.9));filter:blur(1px);pointer-events:none;animation:trail .7s ease-out forwards}
+.trail{position:absolute;top:50%;height:10px;margin-top:-8px;border-radius:10px;background:linear-gradient(90deg,transparent,rgba(255,230,120,.9));pointer-events:none;animation:trail .7s ease-out forwards}
 @keyframes trail{from{opacity:1}to{opacity:0;transform:scaleX(.3);transform-origin:right}}
 .ringfx{position:absolute;top:50%;width:46px;height:46px;margin:-26px 0 0 -23px;border-radius:50%;border:3px solid rgba(255,255,255,.9);box-shadow:0 0 12px #fff;pointer-events:none;animation:ring .8s ease-out forwards}
 @keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.8);opacity:0}}
@@ -44,6 +44,12 @@ html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-famil
 .lane .horse.hit{animation:gallop .42s steps(4) infinite,hitk .3s ease-out}
 @keyframes hitk{40%{transform:translateY(-8px) scale(1.08)}}
 #finish{position:absolute;z-index:2;top:0;bottom:0;width:14px;background:repeating-linear-gradient(180deg,#fff 0 14px,#111 14px 28px);opacity:.9;box-shadow:0 0 10px rgba(0,0,0,.4)}
+/* غيوم */
+.cloud{position:absolute;z-index:5;pointer-events:none;background:center/contain no-repeat;opacity:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+#cloudG{left:2px;top:500px;width:250px;height:520px;background-image:url(img/cloud1.webp)}
+#cloudF{left:845px;top:500px;width:250px;height:520px;background-image:url(img/cloud2.webp)}
+.cloud.go{animation:cloudIn 4.5s ease-in-out forwards}
+@keyframes cloudIn{0%{opacity:0;transform:translateY(-140px)}15%{opacity:.95}80%{opacity:.95}100%{opacity:0;transform:translateY(330px)}}
 /* لوحة الفوز فوق */
 #board{position:absolute;left:100px;right:100px;top:335px;height:104px;display:flex;gap:10px}
 .bc{flex:1;min-width:0;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;background:linear-gradient(180deg,#3a2a05,#1c1402);border:3px solid #ffd45c;box-shadow:0 0 14px rgba(255,212,92,.45)}
@@ -86,6 +92,7 @@ body.paused #pause{display:block}
 <div id="stage">
   <div id="board"></div>
   <div id="track"><div id="finish"></div></div>
+  <div class="cloud" id="cloudG"></div><div class="cloud" id="cloudF"></div>
   <div id="hint">اكتب اسم بلدك وانضم 🏇</div>
   <div id="toasts"></div>
   <div id="win"></div>
@@ -121,7 +128,7 @@ const GIFT={"sa": ["13059", "Love KSA", "https://p16-webcast.tiktokcdn.com/img/m
 try{const gi=JSON.parse(localStorage.getItem('raceGiftImg')||'{}');for(const k in GIFT)if(!GIFT[k][2]&&gi[GIFT[k][0]])GIFT[k][2]=gi[GIFT[k][0]]}catch(e){}
 const N=C.length;const flagURL=c=>`img/flags/${c}.webp`;
 const stage=document.getElementById('stage');
-function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform=`translate(${(innerWidth-1080*s)/2}px,${(innerHeight-1920*s)/2}px) scale(${s})`}
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform=`translate(${Math.round((innerWidth-1080*s)/2)}px,${Math.round((innerHeight-1920*s)/2)}px) scale(${Math.abs(s-1)<0.01?1:s})`}
 addEventListener('resize',fit);fit();
 const now=()=>Date.now();const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* الحالة */
@@ -250,6 +257,11 @@ if(TEST){
   b('▶️ شغل',()=>onTF({event:'chat',data:{uniqueId:'momvpp',nickname:'host',comment:'شغل'}}));
   b('🧹 صفر',()=>onTF({event:'chat',data:{uniqueId:'momvpp',nickname:'host',comment:'صفر'}}));
 }
+
+// غيوم: كل 10 ثواني غيمة على عمود الهدايا، وغيمة خط النهاية بعدها بـ5 ثواني
+(function(){const g=document.getElementById('cloudG'),f=document.getElementById('cloudF');
+function puff(el){el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}
+setInterval(()=>puff(g),10000);setTimeout(()=>{puff(f);setInterval(()=>puff(f),10000)},5000);puff(g)})();
 </script>
 </body>
 </html>
