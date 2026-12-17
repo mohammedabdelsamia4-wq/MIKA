@@ -207,8 +207,10 @@ function onTF(m){const ev=m.event,d=m.data||{};const id=String(d.uniqueId||d.use
 }
 let lastTick=0,NB=null,beat=0;const SFX=new Audio('img/gallop_hit.mp3');SFX.preload='auto';let sfxOK=false;SFX.addEventListener('canplaythrough',()=>sfxOK=true);
 function tick(){if(MUTE)return;const t=now();if(t-lastTick<140)return;lastTick=t;
-  if(sfxOK){try{const a=SFX.cloneNode();a.volume=.8;a.play().catch(()=>{});return}catch(e){}}   // نقرة طبلة
-  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  try{const a=SFX.cloneNode();a.volume=.9;const pr=a.play();if(pr&&pr.then){pr.catch(()=>synthDrum());return}return}catch(e){}
+  synthDrum()}
+function synthDrum(){   // نقرة طبلة (احتياطي لو الملف ما اشتغلش)
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
     if(!NB){NB=AC.createBuffer(1,Math.floor(AC.sampleRate*.02),AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}
     const t0=AC.currentTime+.005,hi=(beat++%2===1);         // دُم ... تَك بالتبادل
     const comp=AC.createDynamicsCompressor();comp.connect(AC.destination);
