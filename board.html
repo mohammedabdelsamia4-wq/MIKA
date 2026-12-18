@@ -309,6 +309,9 @@ body.pubg #strip{display:flex;position:absolute;left:98px;width:884px;top:1222px
 body.pubg #cele{left:0;width:1080px;top:200px;transform:scale(.72)}
 body.pubg.celeOn #gifts{opacity:0}
 body.pubg .cel .plate{max-width:600px!important}
+body.gta #likes,body.gta #shares{display:none!important}
+body.gta #gifts{top:205px!important}
+body.gta #cele{left:280px!important;width:520px!important;top:1232px!important;transform:scale(.74)!important}
 </style>
 </head>
 <body>
@@ -338,6 +341,7 @@ const Q=new URLSearchParams(location.search);
 const TEST=Q.has('test'), MUTE=Q.has('mute');
 if(Q.has('clear'))document.body.classList.add('clear');
 if(Q.has('thanks'))document.body.classList.add('thanks');
+if(Q.has('gta'))document.body.classList.add('gta');
 const PUBG=Q.has('pubg');if(PUBG)document.body.classList.add('pubg');if(TEST)document.body.classList.add('test');
 const IDLE=(+Q.get('idle')||5)*60000;          // الاسم يتشال بعد 5 دقايق من غير تفاعل
 const ROUND=(+Q.get('round')||3)*60000;        // جولة التكبيس 3 دقايق
