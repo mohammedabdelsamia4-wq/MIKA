@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Dead Zone - قايمة الهدايا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:transparent;overflow:hidden;font-family:'Cairo',sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{position:fixed;inset:0;display:flex;justify-content:space-between;align-items:flex-start;padding:24px;box-sizing:border-box;pointer-events:none}
+body.one .wrap{justify-content:center}
+.panel{width:430px;background:linear-gradient(180deg,rgba(20,26,28,.88),rgba(12,15,17,.92));border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.55);border:2px solid var(--c)}
+.head{display:flex;align-items:center;gap:10px;padding:12px 18px;background:linear-gradient(90deg,var(--c),transparent 130%);color:#fff;font-weight:900;font-size:30px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.head span{font-size:34px}
+.zom{--c:#d9572b}
+.hero{--c:#1fae8c}
+.row{display:flex;align-items:center;gap:12px;padding:8px 14px;border-top:1px solid rgba(255,255,255,.07)}
+.row img{width:62px;height:62px;border-radius:12px;flex:none;object-fit:cover}
+.txt{flex:1;color:#fff;font-weight:800;font-size:23px;line-height:1.25}
+.coin{flex:none;display:flex;align-items:center;gap:6px;background:rgba(255,200,40,.14);border:1px solid rgba(255,200,40,.5);color:#ffd34d;font-weight:900;font-size:22px;padding:2px 12px;border-radius:999px;direction:ltr}
+.coin i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,#ffc21a 55%,#c98a00);display:inline-block}
+.foot{padding:9px 14px;text-align:center;color:#ffe7a6;font-weight:800;font-size:19px;background:rgba(255,255,255,.05)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel zom" id="zom">
+    <div class="head"><span>🧟</span>عاوز تقتلني؟</div>
+    <div class="row"><img src="img/dz/bolt.png"><div class="txt">2 زومبي جوكر</div><div class="coin"><i></i>1</div></div>
+    <div class="row"><img src="img/dz/banana.png"><div class="txt">3 زومبي عمالقة</div><div class="coin"><i></i>10</div></div>
+    <div class="row"><img src="img/dz/cone.png"><div class="txt">10 زومبي</div><div class="coin"><i></i>20</div></div>
+    <div class="row"><img src="img/dz/mushroom.png"><div class="txt">زومبي يهجم على الشاشة</div><div class="coin"><i></i>20</div></div>
+    <div class="row"><img src="img/dz/capsule.png"><div class="txt">ملك الزومبي العملاق</div><div class="coin"><i></i>30</div></div>
+    <div class="row"><img src="img/dz/chip.png"><div class="txt">زومبي خفي</div><div class="coin"><i></i>100</div></div>
+    <div class="row"><img src="img/dz/mystery.png"><div class="txt">25 زومبي مرة واحدة!</div><div class="coin"><i></i>500</div></div>
+  </div>
+  <div class="panel hero" id="hero">
+    <div class="head"><span>🛡️</span>عاوز تساعدني؟</div>
+    <div class="row"><img src="img/dz/drop.png"><div class="txt">سرعة البرق 15 ثانية</div><div class="coin"><i></i>30</div></div>
+    <div class="row"><img src="img/dz/box.png"><div class="txt">جندي يحميني</div><div class="coin"><i></i>100</div></div>
+    <div class="row"><img src="img/dz/gear.png"><div class="txt">الزومبي يرقصوا 30 ثانية</div><div class="coin"><i></i>199</div></div>
+    <div class="row"><img src="img/dz/anchor.png"><div class="txt">رصاص مالوش آخر 45 ثانية</div><div class="coin"><i></i>500</div></div>
+    <div class="row"><img src="img/dz/backpack.png"><div class="txt">مستحيل أموت 90 ثانية</div><div class="coin"><i></i>3000</div></div>
+    <div class="foot">🔥 كل حاجة بتطلع باسمك وصورتك!</div>
+  </div>
+</div>
+<script>
+const Q=new URLSearchParams(location.search);
+if(Q.has('zombie')){document.getElementById('hero').remove();document.body.classList.add('one')}
+if(Q.has('help')){document.getElementById('zom').remove();document.body.classList.add('one')}
+</script>
+</body>
+</html>
