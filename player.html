@@ -683,7 +683,7 @@ let lastF=0;function frame(ms){requestAnimationFrame(frame);if(LIVE&&ms-lastF<30
 let typeT;function typeName(){clearInterval(typeT);const a=Array.from(C.name),b=document.querySelector('#lower b');let i=0;b.textContent='';b.classList.add('ty');b.style.setProperty('--w','0');typeT=setInterval(()=>{b.textContent=a.slice(0,++i).join('')||' ';if(i>=a.length){clearInterval(typeT);setTimeout(()=>b.classList.remove('ty'),900)}},130)}
 function brand(){document.querySelector('#lower b').textContent=C.name;document.querySelector('#lower span').textContent=C.sub}
 function applyFlags(){document.body.classList.toggle('cam',C.cam);document.body.classList.toggle('nopet',!C.pet)}
-if(!LIVE)document.body.classList.add('demo');
+const SHOW=!LIVE&&Q.has('show');if(!LIVE&&!SHOW)document.body.classList.add('demo');
 applyFlags();fit();setTicker();brand();setTheme(autoT?'wolf':C.theme);setBg('');if(!C.cam&&!bgs.some(b=>b.classList.contains('on')))paintBg(null);idle();drawRail();requestAnimationFrame(frame);
 setInterval(side,6000);setTimeout(side,800);
 setInterval(()=>{if(!busy&&now()-holdTill>1500)idle()},6000);
@@ -728,6 +728,10 @@ if(!LIVE){const P=$('panel');
   sec('لينك LIVE Studio');const out=el('div');out.id='out';P.append(out);const cp=btn(P,'انسخ اللينك',async()=>{try{await navigator.clipboard.writeText(out.textContent);cp.textContent='اتنسخ ✓'}catch(e){getSelection().selectAllChildren(out);cp.textContent='اللينك متحدد، دوس Ctrl+C'}setTimeout(()=>cp.textContent='انسخ اللينك',2500)});
   function link(){const p=new URLSearchParams({live:'1',theme:autoSel?'auto':C.theme==='auto'?theme:C.theme,name:C.name,sub:C.sub,text:C.text,words:C.words,mood:C.mood,step:C.step,big:C.big});if(C.cam)p.set('cam','1');if(!C.vip)p.set('novip','1');if(!C.pet)p.set('nopet','1');if(C.talk)p.set('talk','1');if(C.lines.trim())p.set('lines',C.lines);const base=/^https?:/.test(location.protocol)?location.origin+location.pathname:'https://mohammedabdelsamia4-wq.github.io/MIKA/player.html';out.textContent=base+'?'+p}
   link();
+  // ?show : عرض تلقائي ملو الشاشة للموبايل
+  if(SHOW){const G=n=>{const g=GL.find(x=>x[0]===n);onTF({event:'gift',data:{...any(),giftName:g[0],giftId:g[1],giftType:2,repeatCount:1,diamondCount:g[2]}})},lk=()=>{for(let i=0;i<8;i++)setTimeout(()=>onTF({event:'like',data:{...any(),likeCount:15}}),i*400)};
+    const steps=[[3,lk],[8,()=>G('Doughnut')],[15,()=>G('Lion')],[24,()=>{const p=any(),u=user(p);onTF({event:'like',data:{...p,likeCount:C.step-u.likes%C.step}})}],[34,()=>{const p=any();delete club[p.uniqueId];onTF({event:'member',data:{...p,teamMemberLevel:3}})}],[41,()=>onTF({event:'share',data:any()})],[47,()=>G('Money Gun')],[56,lk],[62,()=>G('Perfume')]];
+    const loop=()=>{steps.forEach(([t,f])=>setTimeout(f,t*1000));setTimeout(loop,70000)};loop()}
   who.forEach((n,i)=>{const u=user(P1(n));u.likes=[960,842,731,655,520,410,388,240,175,96,60,22][i];if(i<3)u.coins=[1250,430,99][i];if(i>4&&i<7)u.shares=i-3});total=Object.values(U).reduce((a,u)=>a+u.likes,0)+12000;heroU=null;idle();drawRail()}
 </script>
 </body>
