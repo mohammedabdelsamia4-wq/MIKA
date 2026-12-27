@@ -32,7 +32,10 @@ input[type=text],input[type=search]{width:100%;font:500 16px Alexandria,sans-ser
 </style></head><body>
 <header><h1>تحكم لايف M7Md</h1><span class="st" id="sp" role="status">المشغّل: بيدوّر…</span><span class="st" id="sf" role="status">TikFinity: —</span></header>
 <main>
-<section class="wide" id="setup"><h2>أول مرة: اربط المشغّل</h2><p class="n" style="margin:0">حط اللينك ده في LIVE Studio مكان القديم. فيه مفتاحك الخاص، فما تنشروش لحد.</p><div class="lnk" id="pl"></div><div class="g"><button class="p" id="cp">انسخ لينك LIVE Studio</button><button id="cc">افتح التحكم على الموبايل</button></div></section>
+<section class="wide" id="setup"><h2>اللوحة مش مربوطة بالمشغّل</h2>
+<p style="margin-bottom:8px">لو المشغّل محطوط في LIVE Studio، انسخ اللينك بتاعه من هناك والزقه هنا:</p>
+<input type="text" id="pk" dir="ltr" autocomplete="off" placeholder="https://…player.html?live=1&key=…" aria-label="لينك المشغّل من LIVE Studio"><div class="row"><button class="p" id="pb" style="flex:1">اربط</button></div><p class="n" id="pe" role="alert" style="color:#ffb3bb"></p>
+<hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><p style="margin:0">أو حط اللينك ده في LIVE Studio مكان القديم. فيه مفتاحك الخاص، فما تنشروش لحد.</p><div class="lnk" id="pl"></div><div class="g"><button id="cp">انسخ لينك LIVE Studio</button><button id="cc">افتح التحكم على الموبايل</button></div></section>
 <section><h2>الثيم</h2><div class="g" id="th"></div></section>
 <section><h2>مزاج الديب</h2><div class="g" id="mo"></div></section>
 <section class="wide"><h2>حركة للديب دلوقتي</h2><div class="g" id="ac"></div></section>
@@ -70,9 +73,13 @@ const player=base+'player.html?live=1&v=7&key='+key,remote=base+'control.html#ke
 let tT;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),2200)}
 async function copy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){prompt('انسخ اللينك:',t)}}
 $('cp').onclick=()=>copy(player,'اتنسخ. الزقه في LIVE Studio');
+$('pb').onclick=()=>{const v=$('pk').value.trim(),k=(v.match(/[?&#]key=([\w-]+)/)||[])[1];if(!v)return $('pk').focus();if(!okKey(k)){$('pe').textContent='اللينك ده مفيهوش مفتاح (key). انسخ اللينك اللي تحت وحطه في LIVE Studio بداله.';return}
+  if(k===key){$('pe').textContent='ده نفس المفتاح اللي هنا. اتأكد إن المصدر ظاهر في LIVE Studio واعمله ريفريش.';return}
+  try{localStorage.setItem('m7mdKey',k)}catch(e){$('pe').textContent='المتصفح مانع الحفظ. افتح اللوحة في نافذة عادية مش خفية.';return}location.reload()};
+$('pk').onkeydown=e=>{if(e.key==='Enter')$('pb').click()};
 $('cc').onclick=()=>navigator.share?navigator.share({title:'تحكم لايف M7Md',url:remote}).catch(()=>{}):copy(remote,'اتنسخ. افتحه على موبايلك');
 let last=0,st={};const R=Relay(key,'c',m=>{if(m.k!=='st')return;const first=!last;last=Date.now();st=m;paint();if(first){if(document.activeElement!==$('tx'))$('tx').value=m.text||''}},()=>paint());
-async function send(k,v,x){if(Date.now()-last>16000)toast('المشغّل مش متصل. اتأكد من لينك LIVE Studio');const n=await R.send({k,v,...x});if(!n)toast('مفيش نت أو الربط لسه بيبدأ');else if(Date.now()-last<=16000)toast('اتبعت')}
+async function send(k,v,x){if(Date.now()-last>16000){toast('اللوحة مش مربوطة بالمشغّل. اربطها من فوق');showSetup=true;paint();$('setup').scrollIntoView({block:'center'});return};const n=await R.send({k,v,...x});if(!n)toast('مفيش نت أو الربط لسه بيبدأ');else if(Date.now()-last<=16000)toast('اتبعت')}
 function group(id,L,fn,pr){for(const [v,n] of L){const b=el('button',n);b.type='button';b.dataset.v=v;if(pr)b.setAttribute('aria-pressed','false');b.onclick=()=>fn(v,b);$(id).append(b)}}
 group('th',[['wolf','الديب'],['violet','السهرة'],['ocean','الليل'],['gold','الدهب'],['auto','يقلب لوحده']],v=>send('theme',v),1);
 group('mo',[['calm','هادي'],['mid','متوسط'],['fun','مرح']],v=>send('mood',v),1);
