@@ -375,7 +375,8 @@ if(LIVE)setInterval(()=>{try{localStorage.setItem(KEY,JSON.stringify({ts:now(),U
 function user(d){const id=String(d.uniqueId||d.userId||'');if(!id)return null;
   const u=Object.hasOwn(U,id)?U[id]:(U[id]={n:'',pic:'',likes:0,coins:0,shares:0});
   u.n=String(d.nickname||d.uniqueId||u.n||'').slice(0,26);if(d.profilePictureUrl)u.pic=d.profilePictureUrl;return u}
-const topBy=(k,n)=>Object.values(U).filter(u=>u[k]>0).sort((a,b)=>b[k]-a[k]).slice(0,n);
+let demo=null,demoT;
+const topBy=(k,n)=>Object.values(demo||U).filter(u=>u[k]>0).sort((a,b)=>b[k]-a[k]).slice(0,n);
 function reset(){U={};total=0;lastRail='x';page=0;queue.length=0;chatQ.length=0;sayQ.length=0;drawRail();try{localStorage.removeItem(KEY)}catch(e){}}
 
 /* ---------- الخلفية المموّهة ---------- */
@@ -767,9 +768,12 @@ function Relay(key,side,onMsg,onState){const enc=new TextEncoder(),dec=new TextD
 const KEY_C=Q.get('key')||'',SAVE='m7mdCtl1';let link0=null,hidden=false;
 const saveCtl=()=>{try{localStorage.setItem(SAVE,JSON.stringify({ts:now(),auto:autoOn,theme,mood:C.mood,text:C.text,words:C.words,pet:C.pet,vip:C.vip}))}catch(e){}};
 const TU={n:C.name,pic:PETS[3]||''};
-function status(){if(link0)link0.send({k:'st',theme:autoOn?'auto':theme,mood:C.mood,pet:C.pet,words:!!C.words.trim(),vip:C.vip,hidden,tf:tfUp,ev:tfLast?Math.round((now()-tfLast)/1000):-1,likes:total,text:C.text,q:queue.length+(busy?1:0)})}
+function status(){if(link0)link0.send({k:'st',theme:autoOn?'auto':theme,mood:C.mood,pet:C.pet,words:!!C.words.trim(),vip:C.vip,hidden,demo:!!demo,tf:tfUp,ev:tfLast?Math.round((now()-tfLast)/1000):-1,likes:total,text:C.text,q:queue.length+(busy?1:0)})}
 function showMsg(t){const m=$('msg');m.textContent=t;m.classList.toggle('on',!!t)}
 const txt=(v,n)=>String(v??'').slice(0,n);
+/* أسماء تجربة: بتغطّي الترتيب الحقيقي مؤقتًا من غير ما تلمسه */
+function setDemo(on){clearTimeout(demoT);demo=null;if(on){demo={};[960,842,731,655,520,410,388,240].forEach((l,i)=>demo['d'+i]={n:'تجربة '+(i+1),pic:PETS[[0,3,9,10,14,15,1,19][i]]||'',likes:l,coins:[1250,700,430,199,99][i]||0,shares:0,act:i%2&&i<5?'gift':'like'});demoT=setTimeout(()=>{setDemo(false);status()},120000)}
+  lastRail='x';page=0;sideI=-1;drawRail();side();turn=0;if(!busy){holdTill=0;heroHide()}}
 function command(m){switch(m.k){
   case 'theme':if(m.v==='auto')autoOn=true;else if(Object.hasOwn(THEMES,m.v)){autoOn=false;setTheme(m.v)}break;
   case 'mood':if(Object.hasOwn(MOODS,m.v)){C.mood=m.v;W.until=0}break;
@@ -778,6 +782,7 @@ function command(m){switch(m.k){
   case 'mile':push({type:'mile',u:TU,val:Math.max(100,Math.min(1e6,+m.v||1000))});break;
   case 'join':push({type:'join',at:now(),u:TU});break;
   case 'hearts':{let i=0;const iv=setInterval(()=>{hearts(1);if(++i>12)clearInterval(iv)},230);break}
+  case 'demo':setDemo(!!m.v);break;
   case 'pet':C.pet=!!m.v;applyFlags();break;
   case 'vip':C.vip=!!m.v;break;
   case 'words':C.words=txt(m.v,120);break;
@@ -785,7 +790,7 @@ function command(m){switch(m.k){
   case 'msg':showMsg(txt(m.v,90));break;
   case 'hide':hidden=!!m.v;$('vp').style.opacity=hidden?0:1;break;
   case 'skip':queue.length=0;next();break;
-  case 'reset':reset();break;
+  case 'reset':setDemo(false);reset();break;
   case 'hi':break;default:return}
   if(['theme','mood','text','words','pet','vip'].includes(m.k))saveCtl();status()}
 if(LIVE&&/^[\w-]{16,64}$/.test(KEY_C)){try{const o=JSON.parse(localStorage.getItem(SAVE)||'null');if(o&&now()-o.ts<12*3600e3){Object.assign(C,{mood:o.mood,text:o.text,words:o.words,pet:o.pet,vip:o.vip});autoOn=!!o.auto;if(!autoOn)setTheme(o.theme);setTicker();applyFlags()}}catch(e){}
