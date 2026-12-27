@@ -66,7 +66,7 @@ const H=new URLSearchParams(location.hash.slice(1)),okKey=k=>/^[\w-]{16,64}$/.te
 let key=okKey(H.get('key'))?H.get('key'):okKey(store)?store:btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18)))).replace(/\+/g,'-').replace(/\//g,'_');
 try{localStorage.setItem('m7mdKey',key)}catch(e){}if(H.get('key'))history.replaceState(null,'',location.pathname);
 const base=/^https?:/.test(location.protocol)?location.href.split(/[?#]/)[0].replace(/[^/]*$/,''):'https://mohammedabdelsamia4-wq.github.io/MIKA/';
-const player=base+'player.html?live=1&v=6&key='+key,remote=base+'control.html#key='+key;$('pl').textContent=player;
+const player=base+'player.html?live=1&v=7&key='+key,remote=base+'control.html#key='+key;$('pl').textContent=player;
 let tT;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),2200)}
 async function copy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){prompt('انسخ اللينك:',t)}}
 $('cp').onclick=()=>copy(player,'اتنسخ. الزقه في LIVE Studio');

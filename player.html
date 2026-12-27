@@ -85,9 +85,22 @@ body.cam #bg,body.cam #tint,body.cam #tint2{display:none}
 @keyframes neon{0%,100%{opacity:1}50%{opacity:.72}}
 #hero{transform:scale(.78);transform-origin:180px -20px;left:360px;top:calc(580px + var(--dy,0px)*.88);width:360px;height:360px}
 #hero::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 34px 10px rgba(0,0,0,.75);background:linear-gradient(150deg,rgba(255,255,255,.2),transparent 38%)}
-#hero .av{position:absolute;inset:0;font-size:120px;transition:opacity .4s}
-#hero .av.new{animation:swap .6s .12s ease-out backwards}
-@keyframes swap{from{opacity:0;transform:scale(1.18)}to{opacity:1;transform:none}}
+#hero .av{position:absolute;inset:0;font-size:120px}
+/* الظهور والاختفاء السحري: نور بيلف يرسم الإطار، وبعدين يدوب لنجوم صغيرة */
+@property --rv{syntax:'<angle>';inherits:false;initial-value:400deg}
+#ring,#hero,#frame,#name,#why{transition:opacity .5s ease-out,scale .65s cubic-bezier(.2,.8,.3,1),translate .55s cubic-bezier(.2,.8,.3,1)}
+#hero{transition-delay:.3s}#ring{transition-delay:.45s}#name{transition-delay:.4s}#why{transition-delay:.52s}
+body.hoff :is(#ring,#hero,#frame,#name,#why){opacity:0;transition-duration:.42s;transition-delay:0s}
+body.hoff #hero{scale:.9;translate:0 14px}body.hoff #frame{scale:1.05;translate:0 -8px}body.hoff #name{translate:0 18px}body.hoff #why{translate:0 24px}
+@keyframes reveal{from{--rv:0deg;opacity:1}to{--rv:400deg;opacity:1}}
+@keyframes gone{to{opacity:0;transform:scale(1.05)}}
+@keyframes soft{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+body.hin #frame,:is(#mile,#bigg).on .wf{-webkit-mask:conic-gradient(#000 calc(var(--rv) - 40deg),transparent var(--rv));mask:conic-gradient(#000 calc(var(--rv) - 40deg),transparent var(--rv))}
+:is(#mile,#bigg):not(.on)>*{opacity:0!important}
+body.hin #frame{animation:reveal .85s linear both}
+#dust{left:220px;top:calc(396px + var(--dy,0px)*.88);width:640px;height:640px;pointer-events:none;z-index:4}
+body:is(.miling,.bigging) #dust{top:67px}
 @keyframes pop{from{transform:scale(.4) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
 #name{left:60px;top:calc(938px + var(--dy,0px)*.88);width:960px;height:96px;text-align:center;font-size:66px;line-height:96px;font-weight:900;background:linear-gradient(180deg,#fff 34%,color-mix(in srgb,var(--b) 72%,#fff) 78%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--a) 80%,transparent)) drop-shadow(0 4px 5px rgba(0,0,0,.85))}
 #why{left:60px;top:calc(1032px + var(--dy,0px)*.88);width:960px;text-align:center;font-size:40px;line-height:60px;font-weight:700;color:#fff;text-shadow:0 0 22px var(--a),0 3px 10px #000,0 0 4px #000}
@@ -144,11 +157,12 @@ body.cam :is(#mile,#bigg)::before{opacity:.92}
 @keyframes spin{to{transform:rotate(360deg)}}
 :is(#mile,#bigg) .slot .av{position:absolute;left:390px;top:240px;width:300px;height:300px;font-size:120px}
 :is(#mile,#bigg) .wf{position:absolute;left:304px;top:151px;width:472px;height:472px}
-:is(#mile,#bigg).on .wf{animation:pop .7s cubic-bezier(.2,1.5,.4,1)}
+:is(#mile,#bigg).on .wf{animation:reveal .85s linear both,gone .5s 5.95s ease-in forwards}
+:is(#mile,#bigg).on .nm{animation:rise .5s .4s ease-out backwards,gone .4s 6s ease-in forwards}:is(#mile,#bigg).on .sb{animation:rise .5s .52s ease-out backwards,gone .4s 6s ease-in forwards}
 :is(#mile,#bigg) .nm{position:absolute;left:50px;right:50px;top:626px;text-align:center;font-size:68px;line-height:94px;font-weight:900;text-shadow:0 0 26px var(--a),0 4px 10px #000}
 #mile .big{position:absolute;left:0;right:0;top:770px;text-align:center;font-size:150px;line-height:210px;white-space:nowrap;font-weight:900;direction:rtl;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 26%,color-mix(in srgb,var(--b) 70%,#fff) 48%,var(--a) 54%,color-mix(in srgb,var(--b) 80%,#fff) 78%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.7)) drop-shadow(0 0 30px var(--a))}
 :is(#mile,#bigg) .sb{position:absolute;left:0;right:0;top:714px;text-align:center;font-size:38px;font-weight:500;color:var(--soft)}
-:is(#mile,#bigg).on .slot .av{animation:pop .7s cubic-bezier(.2,1.5,.4,1)}
+:is(#mile,#bigg).on .slot .av{animation:soft .6s .3s ease-out backwards,gone .4s 5.95s ease-in forwards}
 #mile .big.hit{animation:hit .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes hit{0%{transform:scale(1)}35%{transform:scale(1.26)}100%{transform:none}}
 
@@ -317,6 +331,7 @@ body.demo #panel{display:flex;position:fixed;right:0;top:0;bottom:0;width:min(38
   <div id="mile"><div class="rays"></div><div class="slot"></div><div class="wf"><i class="m"></i><i class="g"></i><i class="g" style="mix-blend-mode:screen"></i></div><div class="nm"></div><div class="sb">شكرًا على التكبيس</div><div class="big"></div><div class="flash"></div><div id="phone"><div class="bd"><div class="h lo"><div class="f back"></div><div class="sl b"></div><div class="sl"></div><div class="rim" style="transform:translateZ(7px)"></div><div class="f in"><div class="scr"></div></div></div><div class="h up"><div class="sl b"></div><div class="sl"></div><div class="rim" style="transform:translateZ(7px)"></div><div class="rim" style="transform:translateZ(-7px)"></div><div class="f in"><div class="scr"></div></div><div class="f out"><div class="lens"></div><div class="lens"></div><div class="cam"></div></div></div></div></div></div>
   <div id="bigg"><div class="rays"></div><div class="slot"></div><div class="wf"><i class="m"></i><i class="g"></i><i class="g" style="mix-blend-mode:screen"></i></div><div class="nm"></div><div class="sb">شكرًا على الهدية</div><div class="flash"></div><div class="gl"></div><div class="rg" style="--rd:.62s"></div><div class="rg" style="--rd:3.1s"></div><div class="rg" style="--rd:5.15s"></div><div class="gp"></div><div class="ob"><i style="--s:44px;--od:0s"></i><i style="--s:28px;--od:-.7s"></i><i style="--s:38px;--od:-1.4s"></i><i style="--s:26px;--od:-2.1s"></i><i style="--s:34px;--od:-2.7s"></i></div><div class="ct"></div><div class="gn"></div></div>
   <div id="give"><div id="orb"><div class="sm"></div><div class="gi"></div></div><b></b></div>
+  <canvas id="dust" width="640" height="640"></canvas>
 </div>
 </div><div id="panel"></div>
 <script>
@@ -407,9 +422,18 @@ function drawRing(t){const x=rg,beat=(.5+.5*Math.sin(t*2.1))*.28+kick;x.clearRec
   x.globalAlpha=1;for(let k=0;k<7;k++){const a=k*.449+t*(.22+.02*(k%3)),R=296+30*Math.sin(t*.7+k*2);x.globalAlpha=.4+.6*Math.abs(Math.sin(t*2+k));x.fillStyle=k%3?BC:'#fff';x.beginPath();x.arc(Math.cos(a)*R,Math.sin(a)*R,1.6+2*(k%3)/2,0,7);x.fill()}
   x.restore();kick*=.93}
 
+/* ---------- النجوم السحرية حوالين الإطار ---------- */
+const dc=$('dust').getContext('2d');let ds=[],comet=-1,dSpr=null,dCol='',dClean=true;
+function dustSprite(){if(dCol===BC)return dSpr;dCol=BC;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,30);g.addColorStop(0,'#fff');g.addColorStop(.16,BC);g.addColorStop(1,'transparent');x.globalAlpha=.6;x.fillStyle=g;x.fillRect(0,0,64,64);x.globalAlpha=1;x.fillStyle='#fff';x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?4:27;x.lineTo(32+Math.cos(a)*r,32+Math.sin(a)*r)}x.fill();return dSpr=c}
+const DR=200;function mote(a,sp,up){ds.push({x:320+Math.sin(a)*(DR+rnd(-14,14)),y:320-Math.cos(a)*(DR+rnd(-14,14)),vx:Math.sin(a)*sp+rnd(-16,16),vy:-Math.cos(a)*sp+rnd(-16,16)-up,s:rnd(14,34),l:0,d:rnd(.6,1.15),r:rnd(0,1.5)})}
+function magic(k){if(k==='in')comet=0;else{comet=-1;for(let i=0;i<26;i++)mote(i/26*6.283+rnd(-.1,.1),rnd(18,60),34)}}
+function drawDust(dt){if(comet<0&&!ds.length){if(!dClean){dc.clearRect(0,0,640,640);dClean=true}return}dClean=false;const S=dustSprite();dc.clearRect(0,0,640,640);dc.globalCompositeOperation='lighter';
+  if(comet>=0){comet+=dt;const a=Math.min(1,comet/.8)*6.283;dc.globalAlpha=Math.min(1,comet*8);const x=320+Math.sin(a)*DR,y=320-Math.cos(a)*DR;dc.drawImage(S,x-46,y-46,92,92);if(ds.length<40){mote(a,rnd(4,34),0);mote(a-.08,rnd(4,34),0)}if(comet>.8)comet=-1}
+  ds=ds.filter(o=>(o.l+=dt)<o.d);for(const o of ds){const k=o.l/o.d,z=o.s*(k<.2?k*5:1-(k-.2)*.7);o.x+=o.vx*dt;o.y+=o.vy*dt;dc.globalAlpha=(1-k)*(.65+.35*Math.sin(o.l*18+o.r));dc.setTransform(Math.cos(o.r),Math.sin(o.r),-Math.sin(o.r),Math.cos(o.r),o.x,o.y);dc.drawImage(S,-z/2,-z/2,z,z)}dc.setTransform(1,0,0,1,0,0);dc.globalAlpha=1;dc.globalCompositeOperation='source-over'}
+
 /* ---------- نافورة القلوب ---------- */
 const hx=$('hearts').getContext('2d');let hs=[];
-function hearts(n,x0=540,y0=1560){n=Math.min(n,12-hs.length);for(let i=0;i<n;i++)hs.push({x:x0+rnd(-150,150),y:y0+rnd(-20,40),vx:rnd(-34,34),vy:-rnd(170,270),s:rnd(34,62),r:rnd(-.25,.25),vr:rnd(-.3,.3),l:0,d:rnd(1.7,2.4),k:pickOf([0,0,2])})}
+function hearts(n,x0=540,y0=1560){n=Math.min(n,20-hs.length);for(let i=0;i<n;i++)hs.push({x:x0+rnd(-150,150),y:y0+rnd(-20,40),vx:rnd(-34,34),vy:-rnd(170,270),s:rnd(40,72),r:rnd(-.25,.25),vr:rnd(-.3,.3),l:0,d:rnd(1.7,2.4),k:pickOf([0,0,2])})}
 let heartAt=0;
 function drawHearts(dt){hx.clearRect(0,0,1080,1920);hs=hs.filter(h=>(h.l+=dt)<h.d);for(const h of hs){h.x+=h.vx*dt;h.y+=h.vy*dt;h.vy*=1-.15*dt;h.vx*=1-.4*dt;h.r+=h.vr*dt;const k=h.l/h.d,s=h.s*Math.min(1,h.l*3);hx.globalAlpha=(k>.5?(1-k)/.5:1)*.85;hx.save();hx.translate(h.x,h.y);hx.rotate(h.r);hx.drawImage(sprites[h.k],-s/2,-s/2,s,s);hx.restore()}hx.globalAlpha=1}
 
@@ -437,17 +461,23 @@ function side(){const items=topBy('coins',5).map((u,i)=>[u,i]);
   setTimeout(()=>{s.textContent='';s.style.setProperty('--c',SC[i]);s.classList.toggle('king',!i);const n=el('div','nm',u.n);n.dir='auto';s.append(avatar(u),el('div','rk',i+1),n);s.classList.remove('off')},460)}
 
 /* ---------- البطل في النص ---------- */
-let heroU=null,holdTill=0,comboKey='';
-function hero(u,why,ms,g){holdTill=now()+ms;if(heroU!==u||g){heroU=u;const h=$('hero');h.textContent='';const a=avatar(u);a.classList.add('new');h.append(a);$('name').textContent=u.n;$('name').dir='auto';setBg(u.pic)}
-  $('why').textContent=why;if(g)give(g,ms>0&&g.fresh);
-  kick=Math.min(1,kick+.6)}
+let heroU=null,holdTill=0,comboKey='',shown=false,shownAt=0,hidAt=0,swapping=null,hideT,swapT,hinT;
+document.body.classList.add('hoff');
+function heroHide(){clearTimeout(hideT);if(!shown)return;shown=false;hidAt=now();document.body.classList.remove('hin');document.body.classList.add('hoff');if(!covered())magic('out')}
+const covered=()=>document.body.classList.contains('miling')||document.body.classList.contains('bigging');
+function stay(ms){clearTimeout(hideT);hideT=setTimeout(heroHide,ms)}
+function heroIn(){const p=swapping;swapping=null;if(!p)return;const {u,why,dur}=p,h=$('hero');heroU=u;h.textContent='';const a=avatar(u);if(u.me){a.style.background='#0b070d';a.textContent=C.name;a.style.fontSize=Math.min(72,330/C.name.length)+'px'}h.append(a);$('name').textContent=u.n;$('name').dir='auto';$('why').textContent=why;if(!u.me)setBg(u.pic);
+  shown=true;shownAt=now();const B=document.body.classList;B.add('hin');void h.offsetWidth;B.remove('hoff');clearTimeout(hinT);hinT=setTimeout(()=>B.remove('hin'),900);magic('in');stay(dur)}
+function hero(u,why,ms,g){holdTill=now()+ms;const dur=ms?Math.max(2600,ms-500):u.me?9000:5000;if(g)give(g,ms>0&&g.fresh);kick=Math.min(1,kick+.6);
+  if(shown&&heroU===u&&!swapping){$('why').textContent=why;return stay(dur)}
+  swapping={u,why,dur};if(shown){heroHide();clearTimeout(swapT);swapT=setTimeout(heroIn,360)}else{clearTimeout(swapT);const w=360-(now()-hidAt);w>0?swapT=setTimeout(heroIn,w):heroIn()}}
 const THX={gift:'شكرًا على الهدية',like:'شكرًا على التكبيس',share:'شكرًا على الشير',follow:'شكرًا على المتابعة'};
-let turn=0;function idle(){const L=[...new Set([...topBy('coins',5),...topBy('likes',TOPN)])];if(L.length){let u=L[turn++%L.length];if(u===heroU&&L.length>1)u=L[turn++%L.length];hero(u,THX[u.act]||THX[u.coins?'gift':'like'],0)}else if(!heroU){heroU=null;$('hero').textContent='';const a=avatar({n:C.name,pic:''});a.style.background='#0b070d';a.textContent=C.name;a.style.fontSize=Math.min(72,330/C.name.length)+'px';$('hero').append(a);$('name').textContent=C.name;$('why').textContent=C.sub}}
+let turn=0;function idle(){const L=[...new Set([...topBy('coins',5),...topBy('likes',TOPN)])];if(L.length){let u=L[turn++%L.length];if(u===heroU&&L.length>1)u=L[turn++%L.length];hero(u,THX[u.act]||THX[u.coins?'gift':'like'],0)}else hero({n:C.name,pic:'',me:1},C.sub,0)}
 
 /* الطابور: الهدايا، بعدها اللايكات الكبيرة، بعدها الباقي */
 const PRI={gift:0,mile:1,follow:2,share:3,join:4},queue=[];let busy=null,busyT;
 function push(it){if(it.type==='gift'){const k=it.key;if(busy&&busy.key===k&&busy.big){busy.cnt+=it.cnt;bigCount(busy);if(now()-busy.at>3600){busy.at=now();showBig(busy);clearTimeout(busyT);busyT=setTimeout(next,6600)}return}
-    if(busy&&busy.key===k){busy.cnt+=it.cnt;$('give').querySelector('b').textContent='×'+fmt(busy.cnt);kick=1;if(!busy.ext&&now()-busy.at>2200){busy.ext=0;busy.at=now();give(busy,true);clearTimeout(busyT);busyT=setTimeout(next,4600)}return}
+    if(busy&&busy.key===k){busy.cnt+=it.cnt;$('give').querySelector('b').textContent='×'+fmt(busy.cnt);kick=1;if(!busy.ext&&now()-busy.at>2200){busy.ext=0;busy.at=now();give(busy,true);stay(4100);clearTimeout(busyT);busyT=setTimeout(next,4600)}return}
     const q=queue.find(q=>q.key===k);if(q){q.cnt+=it.cnt;return}}
   else if(it.type==='mile'){const q=queue.find(q=>q.type==='mile'&&q.u===it.u);if(q){q.val=it.val;return}}
   else if(queue.length>12)return;
@@ -459,19 +489,20 @@ function give(g,fresh){const o=$('give');o.querySelector('b').textContent='×'+f
 function bigCount(g){const c=$('bigg').querySelector('.ct');c.textContent='×'+fmt(g.cnt);c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit')}
 function showBig(g){const m=$('bigg');m.querySelector('.slot').replaceChildren(avatar(g.u));const n=m.querySelector('.nm');n.textContent=g.u.n;n.dir='auto';const gn=m.querySelector('.gn');gn.textContent=g.gn||'';gn.dir='auto';
   m.querySelector('.sb').textContent=g.why;m.querySelector('.gp').replaceChildren(giftImg(g));const p=safeUrl(g.u.pic);if(p)m.style.setProperty('--mp','url('+JSON.stringify(p)+')');else m.style.removeProperty('--mp');
-  m.classList.remove('on');void m.offsetWidth;m.classList.add('on');document.body.classList.add('bigging');bigCount(g)}
-function next(){clearTimeout(busyT);document.body.classList.remove('giving','miling','bigging','vip');for(const k of ['mile','give','bigg'])$(k).classList.remove('on');do busy=queue.shift()||null;while(busy&&busy.type==='join'&&now()-busy.at>40000);if(!busy)return;const b=busy;let ms=4000;
-  if(b.type==='gift'&&b.big){ms=6600;b.at=now();hero(b.u,b.why,ms);showBig(b);act('love',6400)}
+  m.classList.remove('on');void m.offsetWidth;m.classList.add('on');document.body.classList.add('bigging');magic('in');bigCount(g)}
+function sceneBg(u,ms){clearTimeout(swapT);swapping=null;heroHide();holdTill=now()+ms;setBg(u.pic);setTimeout(()=>{if(covered())magic('out')},ms-650)}
+function next(){clearTimeout(busyT);if(covered())hidAt=now();document.body.classList.remove('giving','miling','bigging','vip');for(const k of ['mile','give','bigg'])$(k).classList.remove('on');do busy=queue.shift()||null;while(busy&&busy.type==='join'&&now()-busy.at>40000);if(!busy)return;const b=busy;let ms=4000;
+  if(b.type==='gift'&&b.big){ms=6600;b.at=now();sceneBg(b.u,ms);showBig(b);act('love',6400)}
   else if(b.type==='gift'){ms=4600;document.body.classList.add('giving');b.fresh=true;b.at=now();hero(b.u,b.why,ms,b);act('touch',4400)}
   else if(b.type==='mile'){ms=6700;showMile(b)}
-  else if(b.type==='follow'){hero(b.u,THX.follow,ms);hearts(3)}
-  else if(b.type==='share'){hero(b.u,THX.share,ms);hearts(3)}
-  else{ms=4200;document.body.classList.add('vip');hero(b.u,'نوّرت بيتك',ms);act('love',4600);hearts(3)}
+  else if(b.type==='follow'){hero(b.u,THX.follow,ms);hearts(5)}
+  else if(b.type==='share'){hero(b.u,THX.share,ms);hearts(5)}
+  else{ms=4200;document.body.classList.add('vip');hero(b.u,'نوّرت بيتك',ms);act('love',4600);hearts(5)}
   busyT=setTimeout(next,ms)}
 function showMile(b){const m=$('mile');m.querySelector('.slot').replaceChildren(avatar(b.u));const n=m.querySelector('.nm');n.textContent=b.u.n;n.dir='auto';const v=m.querySelector('.big');v.style.fontSize=b.val>=1e5?'112px':b.val>=1e4?'132px':'';const cv=m.querySelector('.cam');if(PETS[1]){const i=new Image();i.alt='';i.src=PETS[1];cv.replaceChildren(i)}else cv.replaceChildren();
   m.querySelectorAll('.scr').forEach(x=>{const p=el('p','',fmt(b.val));p.append(el('small','','لايك'));x.replaceChildren(p);if(PETS[3]){const i=new Image();i.alt='';i.src=PETS[3];x.append(i)}const w=el('i','',C.name);w.dir='auto';x.append(w)});
   const mp=safeUrl(b.u.pic);if(mp)m.style.setProperty('--mp','url('+JSON.stringify(mp)+')');else m.style.removeProperty('--mp');
-  m.classList.add('on');document.body.classList.add('miling');hero(b.u,THX.like,6700);pet(3,6400);v.classList.remove('hit');const put=n=>v.textContent=fmt(n)+' لايك';put(0);
+  m.classList.add('on');document.body.classList.add('miling');magic('in');sceneBg(b.u,6700);pet(3,6400);v.classList.remove('hit');const put=n=>v.textContent=fmt(n)+' لايك';put(0);
   const t0=performance.now(),f=t=>{if(busy!==b)return;const k=Math.max(0,Math.min(1,(t-t0-250)/2750));put(Math.floor(b.val*k*(2-k)));if(k<1)requestAnimationFrame(f);else{put(b.val);v.classList.add('hit')}};requestAnimationFrame(f)}
 /* النجوم */
 (()=>{const S4='polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)',S8='polygon(50% 0,56% 30%,78% 12%,68% 38%,100% 50%,68% 62%,78% 88%,56% 70%,50% 100%,44% 70%,22% 88%,32% 62%,0 50%,32% 38%,22% 12%,44% 30%)',O='circle(50%)';
@@ -688,9 +719,9 @@ function onTF(m){const d=m.data||{};let ev=m.event;const dt=String(d.displayType
     if(arr)return}
   const u=user(d);if(!u)return;const id=String(d.uniqueId||d.userId);
   u.act=ev;
-  if(ev==='like'){const n=Math.max(1,+d.likeCount||1),before=u.likes;u.likes+=n;total=Math.max(total+n,+d.totalLikeCount||0);if(now()-heartAt>450){heartAt=now();hearts(1)}kick=Math.min(.35,kick+.05);
+  if(ev==='like'){const n=Math.max(1,+d.likeCount||1),before=u.likes;u.likes+=n;total=Math.max(total+n,+d.totalLikeCount||0);if(now()-heartAt>380){heartAt=now();hearts(n>4?2:1)}kick=Math.min(.35,kick+.05);
     if(Math.floor(u.likes/C.step)>Math.floor(before/C.step))push({type:'mile',u,val:Math.floor(u.likes/C.step)*C.step});
-    else if(!busy&&now()>holdTill&&now()-lastLikeHero>2500){lastLikeHero=now();hero(u,THX.like,2500);}
+    else if(!busy&&now()>holdTill&&now()-lastLikeHero>4500&&!swapping&&!(shown&&(heroU===u||(!heroU.me&&now()-shownAt<3200)))){lastLikeHero=now();hero(u,THX.like,4000);}
     dirty=true}
   else if(ev==='gift'){const k=id+'|'+(d.giftId||d.giftName);let n=0;
     if(+d.giftType===1){const rc=+d.repeatCount||1,p=streak[k]||0;if(rc>p)n=rc-p;streak[k]=rc;if(d.repeatEnd)delete streak[k]}else n=+d.repeatCount||1;
@@ -704,7 +735,7 @@ let tfUp=false,tfLast=0;function connect(){let w;try{w=new WebSocket('ws://local
 
 /* ---------- التشغيل ---------- */
 let pt=0;
-let lastF=0;function frame(ms){requestAnimationFrame(frame);if(LIVE&&ms-lastF<30)return;lastF=ms;const t=ms/1000,dt=Math.min(.05,t-pt);pt=t;const cov=document.body.classList.contains('miling')||document.body.classList.contains('bigging');if(!cov){drawAmb(t,dt);drawRing(t);drawHearts(dt)}drawPet(t,dt);
+let lastF=0;function frame(ms){requestAnimationFrame(frame);if(LIVE&&ms-lastF<30)return;lastF=ms;const t=ms/1000,dt=Math.min(.05,t-pt);pt=t;const cov=document.body.classList.contains('miling')||document.body.classList.contains('bigging');if(!cov){drawAmb(t,dt);if(shown||now()-hidAt<500)drawRing(t);drawHearts(dt)}drawDust(dt);drawPet(t,dt);
   if(!tw)tw=tr.offsetWidth;tx-=dt*105;if(tx<-tw)tx=1080;tr.style.transform=`translateX(${tx}px)`}
 let typeT;function typeName(){clearInterval(typeT);const a=Array.from(C.name),b=document.querySelector('#lower b');let i=0;b.textContent='';b.classList.add('ty');b.style.setProperty('--w','0');typeT=setInterval(()=>{b.textContent=a.slice(0,++i).join('')||' ';if(i>=a.length){clearInterval(typeT);setTimeout(()=>b.classList.remove('ty'),900)}},130)}
 function brand(){document.querySelector('#lower b').textContent=C.name;document.querySelector('#lower span').textContent=C.sub}
@@ -712,7 +743,7 @@ function applyFlags(){document.body.classList.toggle('cam',C.cam);document.body.
 const SHOW=!LIVE&&Q.has('show');if(!LIVE&&!SHOW)document.body.classList.add('demo');
 applyFlags();fit();setTicker();brand();setTheme(autoT?'wolf':C.theme);setBg('');if(!C.cam&&!bgs.some(b=>b.classList.contains('on')))paintBg(null);idle();drawRail();requestAnimationFrame(frame);
 setInterval(side,6000);setTimeout(side,800);
-setInterval(()=>{if(!busy&&now()-holdTill>1500)idle()},6000);
+setInterval(()=>{if(!busy&&!shown&&!swapping&&now()>holdTill&&now()-hidAt>900)idle()},250);
 const low=()=>{$('lower').classList.add('on');typeName();setTimeout(()=>$('lower').classList.remove('on'),6500)};setInterval(low,9500);setTimeout(low,1500);
 let autoOn=autoT;setInterval(()=>{if(!autoOn)return;const k=Object.keys(THEMES);setTheme(k[(k.indexOf(theme)+1)%k.length])},C.every*60000);
 if(LIVE)connect();
@@ -790,7 +821,7 @@ if(!LIVE){const P=$('panel');
    btn(P,'ابعت الهدية دي',()=>{const g=GL[x.value];onTF({event:'gift',data:{...any(),giftName:g[0],giftId:g[1],giftType:2,repeatCount:1,diamondCount:g[2]}})})}
   sec('الإعدادات');
   const inp=(t,k,ty,f)=>{const l=el('label','',t),i=el('input');i.type=ty;i.value=C[k];i.oninput=()=>{C[k]=ty==='number'?Math.max(0,+i.value||0):i.value;f&&f();link()};l.append(i);P.append(l)};
-  inp('الاسم','name','text',()=>{brand();if(!topBy('likes',1).length){heroU=null;idle()}});inp('سطر تحت الاسم (فاضي = من غيره)','sub','text',brand);inp('كلام الشريط (افصل بـ | )','text','text',setTicker);
+  inp('الاسم','name','text',()=>{brand();if(!topBy('likes',1).length)idle()});inp('سطر تحت الاسم (فاضي = من غيره)','sub','text',brand);inp('كلام الشريط (افصل بـ | )','text','text',setTicker);
   inp('الكلمات الطايرة (افصل بـ | )','words','text');inp('الهدية الكبيرة من كام كوينز','big','number',()=>{C.big=C.big||50});inp('لقطة الموبايل كل كام لايك للشخص','step','number',()=>{C.step=C.step||1000});
   const ck=(t,get,set)=>{const l=el('label','ck'),i=el('input');i.type='checkbox';i.checked=get;i.onchange=()=>{set(i.checked);applyFlags();link()};l.append(i,document.createTextNode(t));P.append(l)};
   ck('ترحيب المشتركين في القلب',C.vip,v=>C.vip=v);ck('الديب',C.pet,v=>C.pet=v);ck('الديب يتكلم ويرد على الكومنتات',C.talk,v=>{C.talk=v;$('wtalk').hidden=!v});ck('خلفية شفافة (فوق الكاميرا)',C.cam,v=>{C.cam=v;if(!v){bgPic=null;setBg(heroU&&heroU.pic)}});ck('غيّر الثيم لوحده كل 10 دقايق',autoSel,v=>autoSel=v);
