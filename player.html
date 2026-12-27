@@ -97,11 +97,13 @@ body.cam #bg,body.cam #tint,body.cam #tint2{display:none}
 @keyframes float{0%{opacity:0;transform:translate(0,0) scale(.35)}18%{opacity:.95}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.12)}}
 /* الاسم الجانبي */
 #lower{left:0;top:1326px;height:92px;width:520px;overflow:hidden;direction:ltr}
-#lower div{position:absolute;left:0;top:0;height:92px;padding:0 34px 0 40px;border-left:10px solid var(--a);background:linear-gradient(90deg,rgba(5,3,8,.7),transparent);transform:translateX(-105%);transition:transform .8s cubic-bezier(.2,.9,.2,1)}
+#lower div{position:absolute;left:0;top:0;height:100%;padding:0 34px 0 40px;border-left:10px solid var(--a);background:linear-gradient(90deg,rgba(5,3,8,.7),transparent);transform:translateX(-105%);transition:transform .8s cubic-bezier(.2,.9,.2,1)}
 #lower.on div{transform:none}
 #lower b{background:linear-gradient(180deg,#fff 34%,color-mix(in srgb,var(--b) 72%,#fff) 78%);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;font-size:58px;line-height:60px;font-weight:800;white-space:nowrap}
 #lower b{min-height:60px;min-width:240px;text-align:left}
 #lower b.ty::after{content:'';display:inline-block;width:22px;height:42px;margin-left:8px;background:var(--a);vertical-align:-3px}
+#lower span:empty{display:none}
+#lower:has(span:empty){height:66px;top:1352px}
 #lower span{display:block;font-size:24px;line-height:32px;color:var(--soft)}
 
 /* الديب */
@@ -312,7 +314,7 @@ const Q=new URLSearchParams(location.search), LIVE=Q.has('live');
 const HOSTS=['momvpp','user6834665512770'];
 const THEMES={wolf:'الديب',violet:'السهرة',ocean:'الليل',gold:'الدهب'};
 const num=(k,d)=>{const v=parseInt(Q.get(k),10);return Number.isFinite(v)&&v>=0?v:d};
-const C={theme:Q.get('theme')||'wolf',name:Q.get('name')||'M7Md',sub:Q.get('sub')||'سهرة مزاج',
+const C={theme:Q.get('theme')||'wolf',name:Q.get('name')||'M7Md',sub:Q.get('sub')||'',
   text:Q.get('text')||'منوّرين اللايف | كبّس على الشاشة واسمك يظهر | شير اللايف لصحابك',
   words:Q.get('words')||'السهرة | ويانا | غير',
   step:num('step',1000)||1000,big:num('big',50)||50,cam:Q.has('cam'),mood:Q.get('mood')||'mid',vip:!Q.has('novip'),pet:!Q.has('nopet'),talk:Q.has('talk'),lines:Q.get('lines')||'',every:num('every',10)||10};
@@ -481,7 +483,7 @@ function drawPet(t,dt){if(!C.pet||!petImgs.length||document.body.classList.conta
   else if(m==='dance'){const b=t*1.2,ph=b%1;p=(b|0)%2?PO.dl:PO.dr;bend=((b|0)%2?-1:1)*17*Math.sin(ph*Math.PI);by=-14*Math.sin(ph*Math.PI)}
   setPose(p,p===PO.blink||W.prev===PO.blink||m==='talk');
   W.mix=Math.min(1,W.mix+dt*(W.fast?18:m==='dance'?6:2.4));
-  const X=pc,CX=310,FY=690;X.setTransform(1,0,0,1,0,0);X.clearRect(90,140,460,620);
+  const X=pc,CX=310,FY=690;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,700,760);
   const pul=.5+.5*Math.sin(t*w*2);X.save();X.translate(CX,FY);X.scale(1,.2);X.globalAlpha=.34+.16*pul;X.drawImage(glowSpr,-215,-215,430,430);X.globalAlpha=.5;X.fillStyle='#000';X.beginPath();X.arc(0,0,138,0,7);X.fill();X.restore();
   fxP=fxP.filter(o=>(o.l+=dt)<o.d);for(const o of fxP){const f=o.l/o.d;o.y-=dt*o.v;X.globalAlpha=Math.min(1,o.l*2.5)*(f>.6?(1-f)/.4:1)*.85;const q=o.k==='note'?noteSpr:sprites[0];if(q)X.drawImage(q,o.x+Math.sin(o.l*1.7+o.p)*16-o.s/2,o.y-o.s/2,o.s,o.s)}
   const S=1.13;X.save();X.translate(CX,FY+by*.4);X.scale(S,S);X.translate(-262,-500);
@@ -721,12 +723,12 @@ if(!LIVE){const P=$('panel');
    btn(P,'ابعت الهدية دي',()=>{const g=GL[x.value];onTF({event:'gift',data:{...any(),giftName:g[0],giftId:g[1],giftType:2,repeatCount:1,diamondCount:g[2]}})})}
   sec('الإعدادات');
   const inp=(t,k,ty,f)=>{const l=el('label','',t),i=el('input');i.type=ty;i.value=C[k];i.oninput=()=>{C[k]=ty==='number'?Math.max(0,+i.value||0):i.value;f&&f();link()};l.append(i);P.append(l)};
-  inp('الاسم','name','text',()=>{brand();if(!topBy('likes',1).length){heroU=null;idle()}});inp('عنوان اللايف','sub','text',brand);inp('كلام الشريط (افصل بـ | )','text','text',setTicker);
+  inp('الاسم','name','text',()=>{brand();if(!topBy('likes',1).length){heroU=null;idle()}});inp('سطر تحت الاسم (فاضي = من غيره)','sub','text',brand);inp('كلام الشريط (افصل بـ | )','text','text',setTicker);
   inp('الكلمات الطايرة (افصل بـ | )','words','text');inp('الهدية الكبيرة من كام كوينز','big','number',()=>{C.big=C.big||50});inp('لقطة الموبايل كل كام لايك للشخص','step','number',()=>{C.step=C.step||1000});
   const ck=(t,get,set)=>{const l=el('label','ck'),i=el('input');i.type='checkbox';i.checked=get;i.onchange=()=>{set(i.checked);applyFlags();link()};l.append(i,document.createTextNode(t));P.append(l)};
   ck('ترحيب المشتركين في القلب',C.vip,v=>C.vip=v);ck('الديب',C.pet,v=>C.pet=v);ck('الديب يتكلم ويرد على الكومنتات',C.talk,v=>{C.talk=v;$('wtalk').hidden=!v});ck('خلفية شفافة (فوق الكاميرا)',C.cam,v=>{C.cam=v;if(!v){bgPic=null;setBg(heroU&&heroU.pic)}});ck('غيّر الثيم لوحده كل 10 دقايق',autoSel,v=>autoSel=v);
   sec('لينك LIVE Studio');const out=el('div');out.id='out';P.append(out);const cp=btn(P,'انسخ اللينك',async()=>{try{await navigator.clipboard.writeText(out.textContent);cp.textContent='اتنسخ ✓'}catch(e){getSelection().selectAllChildren(out);cp.textContent='اللينك متحدد، دوس Ctrl+C'}setTimeout(()=>cp.textContent='انسخ اللينك',2500)});
-  function link(){const p=new URLSearchParams({live:'1',theme:autoSel?'auto':C.theme==='auto'?theme:C.theme,name:C.name,sub:C.sub,text:C.text,words:C.words,mood:C.mood,step:C.step,big:C.big});if(C.cam)p.set('cam','1');if(!C.vip)p.set('novip','1');if(!C.pet)p.set('nopet','1');if(C.talk)p.set('talk','1');if(C.lines.trim())p.set('lines',C.lines);const base=/^https?:/.test(location.protocol)?location.origin+location.pathname:'https://mohammedabdelsamia4-wq.github.io/MIKA/player.html';out.textContent=base+'?'+p}
+  function link(){const p=new URLSearchParams({live:'1',theme:autoSel?'auto':C.theme==='auto'?theme:C.theme,name:C.name,...(C.sub.trim()?{sub:C.sub}:{}),text:C.text,words:C.words,mood:C.mood,step:C.step,big:C.big});if(C.cam)p.set('cam','1');if(!C.vip)p.set('novip','1');if(!C.pet)p.set('nopet','1');if(C.talk)p.set('talk','1');if(C.lines.trim())p.set('lines',C.lines);const base=/^https?:/.test(location.protocol)?location.origin+location.pathname:'https://mohammedabdelsamia4-wq.github.io/MIKA/player.html';out.textContent=base+'?'+p}
   link();
   // ?show : عرض تلقائي ملو الشاشة للموبايل
   if(SHOW){const G=n=>{const g=GL.find(x=>x[0]===n);onTF({event:'gift',data:{...any(),giftName:g[0],giftId:g[1],giftType:2,repeatCount:1,diamondCount:g[2]}})},lk=()=>{for(let i=0;i<8;i++)setTimeout(()=>onTF({event:'like',data:{...any(),likeCount:15}}),i*400)};
