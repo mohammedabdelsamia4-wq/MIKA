@@ -275,7 +275,13 @@ body.bigging #lower{opacity:0}
 /* الشاشات الأطول من 9:16 */
 body:not(.demo) #stage{overflow:visible;background:none}
 body:not(.demo):not(.cam){background:var(--deep)}
-#plate{left:0;top:calc(-1*var(--ov,0px));width:1080px;height:calc(1920px + 2*var(--ov,0px))}
+#plate{left:-44px;top:calc(-77px - var(--ov,0px));width:1168px;height:calc(2074px + 2*var(--ov,0px));animation:pan 38s ease-in-out infinite alternate;will-change:transform}
+@keyframes pan{from{transform:scale(1.02) translateY(1.4%)}to{transform:scale(1.1) translateY(-1.4%)}}
+#bg canvas{animation:drift 26s ease-in-out infinite alternate;will-change:transform}
+.fog{left:0;top:1180px;width:4320px;height:620px;background:var(--fog) 0 0/2160px 100% repeat-x;opacity:.3;animation:fog 90s linear infinite;will-change:transform}
+@keyframes fog{to{transform:translateX(-2160px)}}
+body.cam .fog,body.lite .fog{display:none}
+#frame .g{animation:neon 2.6s steps(9) infinite}
 #bg,#dip,#tint{inset:calc(-1*var(--ov,0px)) 0}
 #bg canvas{object-fit:cover}
 #fx{top:calc(-1*var(--ov,0px));height:calc(1920px + 2*var(--ov,0px))}
@@ -286,7 +292,7 @@ body:not(.demo):not(.cam){background:var(--deep)}
 #msg{left:60px;top:calc(1170px + var(--dy,0px)*.6);width:960px;text-align:center;font-size:62px;line-height:84px;font-weight:800;color:#fff;padding:24px 30px;border-radius:34px;background:rgba(6,4,10,.78);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--b) 60%,transparent),0 0 50px color-mix(in srgb,var(--a) 45%,transparent);text-shadow:0 0 20px var(--a);opacity:0;visibility:hidden;transform:translateY(30px);transition:opacity .4s,transform .4s,visibility 0s .4s;z-index:2}
 #msg.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .4s}
 /* المشاهد الكبيرة أخف: اللي مستخبي ورا ما يترسمش، ومفيش ظل بيتحسب كل إطار */
-body.deep :is(#plate,#bg,#dip,#tint,#fx,#ui){visibility:hidden!important}
+body.deep :is(.fog,#plate,#bg,#dip,#tint,#fx,#ui){visibility:hidden!important}
 #bigg .gp,#bigg .paw,#phone,:is(#mile,#bigg) .pk{filter:none}
 :is(#mile,#bigg).on :is(.rays,.paw,.pk){will-change:transform}:is(#mile,#bigg).on::after{will-change:opacity}
 #bigg .gl{animation:none}
@@ -315,7 +321,7 @@ body.demo #panel{display:flex;position:fixed;right:0;top:0;bottom:0;width:min(38
   <canvas id="plate"></canvas>
   <div id="dip"></div>
   <div id="bg"><canvas width="270" height="480"></canvas><canvas width="270" height="480"></canvas></div>
-  <div id="tint"></div>
+  <div class="fog"></div><div id="tint"></div>
   <canvas id="fx" width="540" height="960"></canvas>
   <div id="ui">
   <div id="tick"><div class="run"></div></div>
@@ -403,9 +409,9 @@ const autoT=C.theme==='auto';
 function heartPath(x,r){x.beginPath();x.moveTo(0,r*.9);x.bezierCurveTo(-r*1.5,-r*.15,-r*.8,-r*1.15,0,-r*.42);x.bezierCurveTo(r*.8,-r*1.15,r*1.5,-r*.15,0,r*.9);x.closePath()}
 let bakeN=0;const cssImg=n=>new Promise(r=>{const m=getComputedStyle(document.body).getPropertyValue(n).match(/url\(["']?(.*?)["']?\)/);if(!m)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=m[1]});
 /* الخلفية بتترسم مرة واحدة لكل ثيم بدل ما تتحسب كل إطار */
-async function bake(){const n=++bakeN,[p,fg]=await Promise.all([cssImg('--plate'),cssImg('--fog')]);if(n!==bakeN||!p)return;const c=$('plate'),K=.75,H=1920+2*OV;c.width=1080*K;c.height=H*K;const x=c.getContext('2d');x.scale(K,K);
-  const bw=1168*1.05,bh=(H+154)*1.05,z=Math.max(bw/p.width,bh/p.height),w=p.width*z,h=p.height*z;x.filter='contrast(1.08) brightness(1.15)';x.drawImage(p,(1080-w)/2,(H-h)/2,w,h);x.filter='none';
-  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,AC);g.addColorStop(1,BC);x.globalCompositeOperation='color';x.globalAlpha=.62;x.fillStyle=g;x.fillRect(0,0,1080,H);x.globalCompositeOperation='source-over';if(fg){x.globalAlpha=.3;x.drawImage(fg,0,1180+OV,2160,620)}x.globalAlpha=1}
+async function bake(){const n=++bakeN,p=await cssImg('--plate');if(n!==bakeN||!p)return;const c=$('plate'),K=.75,W=1168,H=2074+2*OV;c.width=W*K;c.height=H*K;const x=c.getContext('2d');x.scale(K,K);
+  const z=Math.max(W/p.width,H/p.height),w=p.width*z,h=p.height*z;x.filter='contrast(1.08) brightness(1.15)';x.drawImage(p,(W-w)/2,(H-h)/2,w,h);x.filter='none';
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,AC);g.addColorStop(1,`color-mix(in srgb,${AC} 55%,${BC})`);x.globalCompositeOperation='color';x.globalAlpha=.68;x.fillStyle=g;x.fillRect(0,0,W,H)}
 function setTheme(t){theme=Object.hasOwn(THEMES,t)?t:'wolf';document.body.dataset.t=theme;const st=getComputedStyle(document.body);
   AC=st.getPropertyValue('--a').trim();BC=st.getPropertyValue('--b').trim();
   sprites=[[AC,1],[BC,1],[AC,0],['#ffffff',0]].map(([col,fill])=>{const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d');
@@ -792,7 +798,7 @@ function Relay(key,side,onMsg,onState){const enc=new TextEncoder(),dec=new TextD
 const KEY_C=Q.get('key')||'',SAVE='m7mdCtl1';let link0=null,hidden=false;
 const saveCtl=()=>{try{localStorage.setItem(SAVE,JSON.stringify({ts:now(),auto:autoOn,theme,mood:C.mood,text:C.text,words:C.words,pet:C.pet,vip:C.vip}))}catch(e){}};
 const TU={n:C.name,pic:PETS[3]||''};
-function status(){if(link0)link0.send({k:'st',ver:10,lay,fps:Math.round(fpsA),theme:autoOn?'auto':theme,mood:C.mood,pet:C.pet,words:!!C.words.trim(),vip:C.vip,hidden,demo:!!demo,tf:tfUp,ev:tfLast?Math.round((now()-tfLast)/1000):-1,likes:total,text:C.text,q:queue.length+(busy?1:0)})}
+function status(){if(link0)link0.send({k:'st',ver:11,lay,fps:Math.round(fpsA),theme:autoOn?'auto':theme,mood:C.mood,pet:C.pet,words:!!C.words.trim(),vip:C.vip,hidden,demo:!!demo,tf:tfUp,ev:tfLast?Math.round((now()-tfLast)/1000):-1,likes:total,text:C.text,q:queue.length+(busy?1:0)})}
 function showMsg(t){const m=$('msg');m.textContent=t;m.classList.toggle('on',!!t)}
 const txt=(v,n)=>String(v??'').slice(0,n);
 /* أسماء تجربة: بتغطّي الترتيب الحقيقي مؤقتًا من غير ما تلمسه */
