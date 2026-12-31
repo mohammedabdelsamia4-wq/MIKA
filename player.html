@@ -335,6 +335,8 @@ body.lite #fx{display:none}body.lite :is(.rays,.rg,.ob){display:none!important}
 #ny.yr .t,#ny.yr .n{display:none}#ny.yr .y,#ny.yr .w{display:block}#ny.yr{background:rgba(3,4,14,.42)}
 body.nying #ui2{z-index:4}
 body.nying :is(#core,#side,#words,#lower,#dust){visibility:hidden}
+/* cam-v2: فوق الكاميرا، كل الخلفيات شفافة */
+html:has(body.cam),body.cam,body.cam #stage,body.cam #vp{background:transparent!important}body.cam :is(#plate,#dip,.fog,#tint,#frost,#bg){display:none!important}
 /* الوضع الخفيف: نفس الشكل من غير الحركة اللي ورا */
 body.light :is(#plate,#bg canvas,#frame .g),body.light #tick::before,body.light #tick::after{animation:none!important}body.light .fog,body.light #frost,body.light #fx{display:none!important}
 /* لوحة التجربة */
@@ -899,7 +901,7 @@ function Relay(key,side,onMsg,onState){const enc=new TextEncoder(),dec=new TextD
 const KEY_C=Q.get('key')||'',SAVE='m7mdCtl1';let link0=null,hidden=false;
 const saveCtl=()=>{try{localStorage.setItem(SAVE,JSON.stringify({ts:now(),auto:autoOn,theme,mood:C.mood,text:C.text,words:C.words,tc:C.tc,wc:C.wc,pet:C.pet,vip:C.vip}))}catch(e){}};
 const TU={n:C.name,pic:PETS[3]||''};
-function status(){if(link0)setTimeout(()=>{hitch=0;worst=0},0);if(link0)link0.send({k:'st',ver:21,ny:nyOn,nyr:!!ny,nyl:NYT-now(),light,hit:hitch,worst:Math.round(worst),core:coreZ,mad:[...madIds],lay,fps:Math.round(fpsA),theme:autoOn?'auto':theme,mood:C.mood,pet:C.pet,words:!!C.words.trim(),vip:C.vip,hidden,demo:!!demo,tf:tfUp,ev:tfLast?Math.round((now()-tfLast)/1000):-1,likes:total,text:curText(),q:queue.length+(busy?1:0)})}
+function status(){if(link0)setTimeout(()=>{hitch=0;worst=0},0);if(link0)link0.send({k:'st',ver:22,ny:nyOn,nyr:!!ny,nyl:NYT-now(),light,hit:hitch,worst:Math.round(worst),core:coreZ,mad:[...madIds],lay,fps:Math.round(fpsA),theme:autoOn?'auto':theme,mood:C.mood,pet:C.pet,words:!!C.words.trim(),vip:C.vip,hidden,demo:!!demo,tf:tfUp,ev:tfLast?Math.round((now()-tfLast)/1000):-1,likes:total,text:curText(),q:queue.length+(busy?1:0)})}
 function showMsg(t){const m=$('msg');m.textContent=t;m.classList.toggle('on',!!t)}
 const txt=(v,n)=>String(v??'').slice(0,n);
 /* أسماء تجربة: بتغطّي الترتيب الحقيقي مؤقتًا من غير ما تلمسه */
