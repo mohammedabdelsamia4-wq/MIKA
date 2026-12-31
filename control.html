@@ -72,7 +72,7 @@ const H=new URLSearchParams(location.hash.slice(1)),okKey=k=>/^[\w-]{16,64}$/.te
 let key=okKey(H.get('key'))?H.get('key'):okKey(store)?store:btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18)))).replace(/\+/g,'-').replace(/\//g,'_');
 try{localStorage.setItem('m7mdKey',key)}catch(e){}if(H.get('key'))history.replaceState(null,'',location.pathname);
 const base=/^https?:/.test(location.protocol)?location.href.split(/[?#]/)[0].replace(/[^/]*$/,''):'https://mohammedabdelsamia4-wq.github.io/MIKA/';
-const player=base+'player.html?live=1&v=16&key='+key,remote=base+'control.html#key='+key;$('pl').textContent=player;
+const player=base+'player.html?live=1&v=17&key='+key,remote=base+'control.html#key='+key;$('pl').textContent=player;
 let tT;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),2200)}
 async function copy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){prompt('انسخ اللينك:',t)}}
 $('cp').onclick=()=>copy(player,'اتنسخ. الزقه في LIVE Studio');
@@ -88,7 +88,7 @@ group('th',[['xmas','🎄 الكريسماس'],['wolf','الديب'],['violet','
 group('ly',[['solo','لوحدي'],['guest','مع ضيوف']],v=>send('lay',{on:v==='guest'}),1);
 let LAY=null,layT=0;const DEF={z:62,x:0,y:0};group('lm',[['zp','كبّر'],['zm','صغّر'],['up','فوق ↑'],['dn','تحت ↓'],['rt','يمين →'],['lf','شمال ←'],['df','رجّعه للنص']],v=>{const l=Date.now()-layT<6000&&LAY?LAY:{...DEF,...st.lay};LAY=v==='df'?{...DEF}:{z:Math.max(30,Math.min(110,l.z+(v==='zp')*4-(v==='zm')*4)),x:Math.max(-50,Math.min(50,l.x+((v==='rt')-(v==='lf'))*3)),y:Math.max(-50,Math.min(50,l.y+((v==='dn')-(v==='up'))*3))};layT=Date.now();send('lay',{...LAY,on:true})});
 group('mo',[['calm','هادي'],['mid','متوسط'],['fun','مرح']],v=>send('mood',v),1);
-group('ac',[['phone','يكبّس بالموبايل'],['soft','غنا هادي'],['listen','بيسمع'],['touch','إيده على قلبه'],['love','قلب'],['wave','سلام'],['clap','تسقيف'],['dance','رقص'],['angry','يغضب']],v=>send('act',v));
+group('ac',[['phone','يكبّس بالموبايل'],['soft','غنا هادي'],['listen','بيسمع'],['touch','إيده على قلبه'],['love','قلب'],['wave','سلام'],['clap','تسقيف'],['dance','رقص'],['angry','يغضب'],['snow','❄️ تلج وبرد']],v=>{if(v==='snow'&&st.theme!=='xmas')return toast('دي بتشتغل مع ثيم الكريسماس بس');send('act',v)});
 group('sc',[['mile','1,000 لايك'],['join','دخول مشترك'],['hearts','قلوب التكبيس']],v=>send(v,v==='mile'?1000:1));
 let cnt=1;group('cn',[[1,'×1'],[5,'×5'],[10,'×10']],(v)=>{cnt=v;$('cn').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v))},1);$('cn').firstChild.setAttribute('aria-pressed','true');
 let arm=0;group('qk',[['skip','وقّف اللقطة اللي شغّالة'],['hide','اخفي المشغّل'],['pet','اخفي الديب'],['vip','وقّف ترحيب المشتركين'],['upd','حدّث المشغّل'],['reset','صفّر الترتيب']],(v,b)=>{
@@ -96,7 +96,7 @@ let arm=0;group('qk',[['skip','وقّف اللقطة اللي شغّالة'],['h
   if(v==='skip'||v==='upd')return send(v);if(v==='hide')return send('hide',!st.hidden);send(v,!st[v])});
 $('dm').onclick=()=>send('demo',!st.demo);$('mg').onclick=()=>{const v=$('ms').value.trim();v?send('msg',v):$('ms').focus()};$('mx').onclick=()=>send('msg','');$('ms').onkeydown=e=>{if(e.key==='Enter')$('mg').click()};
 $('tg').onclick=()=>send('text',$('tx').value);$('wg').onclick=()=>send('words',$('wo').value.trim()||'السهرة | ويانا | غير');$('wx').onclick=()=>send('words','');
-function paint(){const on=last&&Date.now()-last<16000;$('sp').className='st '+(on?'ok':'bad');$('sp').textContent=on?(st.ver>=16?'المشغّل متصل'+(st.fps?' · '+st.fps+' إطار':''):'المشغّل نسخة قديمة، دوس حدّث المشغّل'):R&&R.count()?'المشغّل مش متصل':'بيربط…';
+function paint(){const on=last&&Date.now()-last<16000;$('sp').className='st '+(on?'ok':'bad');$('sp').textContent=on?(st.ver>=17?'المشغّل متصل'+(st.fps?' · '+st.fps+' إطار':''):'المشغّل نسخة قديمة، دوس حدّث المشغّل'):R&&R.count()?'المشغّل مش متصل':'بيربط…';
   $('sf').className='st '+(on?(st.tf?'ok':'bad'):'');$('sf').textContent=on?(st.tf?(st.ev>=0&&st.ev<120?'TikFinity شغّال، وبيبعت':'TikFinity مفتوح، مستني تفاعل'):'TikFinity مقفول'):'TikFinity: —';
   $('setup').hidden=!!on&&!showSetup;const pr=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!!on&&b.dataset.v===v));pr('th',st.theme);pr('mo',st.mood);
   {const g=!!(on&&st.lay&&st.lay.on);pr('ly',st.lay?(g?'guest':'solo'):'');$('lz').hidden=!g;if(g)$('lt').textContent='الحجم '+st.lay.z+'%'}$('dm').textContent=on&&st.demo?'شيل أسماء التجربة':'اعرض أسماء تجربة';$('dm').setAttribute('aria-pressed',!!on&&!!st.demo);const q=v=>$('qk').querySelector(`[data-v=${v}]`);q('hide').textContent=st.hidden?'أظهر المشغّل':'اخفي المشغّل';q('pet').textContent=on&&!st.pet?'أظهر الديب':'اخفي الديب';q('vip').textContent=on&&!st.vip?'شغّل ترحيب المشتركين':'وقّف ترحيب المشتركين'}
