@@ -40,6 +40,7 @@ input[type=text],input[type=search]{width:100%;font:500 16px Alexandria,sans-ser
 <section><h2>مزاج الديب</h2><div class="g" id="mo"></div></section>
 <section class="wide"><h2>حركة للديب دلوقتي</h2><div class="g" id="ac"></div></section>
 <section class="wide"><h2>المقاس</h2><div class="g" id="ly"></div><div id="lz" hidden style="margin-top:10px"><div class="g" id="lm"></div><p class="n" id="lt"></p></div><p class="n">"مع ضيوف" بيصغّر المحتوى ويلمّه في النص، والخلفية تفضل مالية الشاشة. ظبطه مرة وهيفضل محفوظ.</p></section>
+<section class="wide"><h2>حجم الأيقونة اللي في النص</h2><div class="g" id="co"></div><p class="n" id="ct" aria-live="polite"></p></section>
 <section class="wide"><h2>المكبّسين والداعمين</h2><button id="dm" aria-pressed="false" style="width:100%">اعرض أسماء تجربة</button><p class="n">8 مكبّسين و5 داعمين باسم "تجربة 1" و"تجربة 2"… بيختفوا لوحدهم بعد دقيقتين، والترتيب الحقيقي ما بيتأثرش.</p></section>
 <section class="wide"><h2>هدايا بتنرفز الديب</h2><div class="gifts" id="mdl" style="max-height:none"></div><button id="mdb" aria-pressed="false" style="width:100%;margin-top:10px">اختار هدايا تانية تنرفزه</button><p class="n" id="mdn">دوس على الهدية تجرّبها على الشاشة.</p></section>
 <section class="wide" id="gsec"><h2>جرّب هدية على الشاشة</h2><div class="row" style="margin:0"><input type="search" id="gs" placeholder="دوّر باسم الهدية أو سعرها" aria-label="دوّر على هدية"></div><div class="g" id="cn" style="margin-top:8px"></div><div class="gifts" id="gl"><p class="n">الهدايا بتحمّل…</p></div><p class="n">بتظهر على اللايف باسمك ومكتوب تحتها "تجربة هدية"، وما بتتحسبش في ترتيب الداعمين.</p></section>
@@ -72,7 +73,7 @@ const H=new URLSearchParams(location.hash.slice(1)),okKey=k=>/^[\w-]{16,64}$/.te
 let key=okKey(H.get('key'))?H.get('key'):okKey(store)?store:btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18)))).replace(/\+/g,'-').replace(/\//g,'_');
 try{localStorage.setItem('m7mdKey',key)}catch(e){}if(H.get('key'))history.replaceState(null,'',location.pathname);
 const base=/^https?:/.test(location.protocol)?location.href.split(/[?#]/)[0].replace(/[^/]*$/,''):'https://mohammedabdelsamia4-wq.github.io/MIKA/';
-const player=base+'player.html?live=1&v=17&key='+key,remote=base+'control.html#key='+key;$('pl').textContent=player;
+const player=base+'player.html?live=1&v=18&key='+key,remote=base+'control.html#key='+key;$('pl').textContent=player;
 let tT;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),2200)}
 async function copy(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){prompt('انسخ اللينك:',t)}}
 $('cp').onclick=()=>copy(player,'اتنسخ. الزقه في LIVE Studio');
@@ -87,6 +88,8 @@ function group(id,L,fn,pr){for(const [v,n] of L){const b=el('button',n);b.type='
 group('th',[['xmas','🎄 الكريسماس'],['wolf','الديب'],['violet','السهرة'],['ocean','الليل'],['gold','الدهب'],['auto','يقلب لوحده']],v=>send('theme',v),1);
 group('ly',[['solo','لوحدي'],['guest','مع ضيوف']],v=>send('lay',{on:v==='guest'}),1);
 let LAY=null,layT=0;const DEF={z:62,x:0,y:0};group('lm',[['zp','كبّر'],['zm','صغّر'],['up','فوق ↑'],['dn','تحت ↓'],['rt','يمين →'],['lf','شمال ←'],['df','رجّعه للنص']],v=>{const l=Date.now()-layT<6000&&LAY?LAY:{...DEF,...st.lay};LAY=v==='df'?{...DEF}:{z:Math.max(30,Math.min(110,l.z+(v==='zp')*4-(v==='zm')*4)),x:Math.max(-50,Math.min(50,l.x+((v==='rt')-(v==='lf'))*3)),y:Math.max(-50,Math.min(50,l.y+((v==='dn')-(v==='up'))*3))};layT=Date.now();send('lay',{...LAY,on:true})});
+let CO=0,coT=0;const coNow=()=>Date.now()-coT<7000&&CO?CO:st.core||64,coTxt=()=>{$('ct').textContent='واخدة '+Math.round(coNow()*.25)+'% من عرض الشاشة. الحجم بيتحفظ.'};
+group('co',[['m','صغّر'],['p','كبّر'],['d','الحجم العادي']],v=>{CO=v==='d'?64:Math.max(36,Math.min(110,coNow()+(v==='p'?6:-6)));coT=Date.now();coTxt();send('core',CO)});
 group('mo',[['calm','هادي'],['mid','متوسط'],['fun','مرح']],v=>send('mood',v),1);
 group('ac',[['phone','يكبّس بالموبايل'],['soft','غنا هادي'],['listen','بيسمع'],['touch','إيده على قلبه'],['love','قلب'],['wave','سلام'],['clap','تسقيف'],['dance','رقص'],['angry','يغضب'],['snow','❄️ تلج وبرد']],v=>{if(v==='snow'&&st.theme!=='xmas')return toast('دي بتشتغل مع ثيم الكريسماس بس');send('act',v)});
 group('sc',[['mile','1,000 لايك'],['join','دخول مشترك'],['hearts','قلوب التكبيس']],v=>send(v,v==='mile'?1000:1));
@@ -96,10 +99,10 @@ let arm=0;group('qk',[['skip','وقّف اللقطة اللي شغّالة'],['h
   if(v==='skip'||v==='upd')return send(v);if(v==='hide')return send('hide',!st.hidden);send(v,!st[v])});
 $('dm').onclick=()=>send('demo',!st.demo);$('mg').onclick=()=>{const v=$('ms').value.trim();v?send('msg',v):$('ms').focus()};$('mx').onclick=()=>send('msg','');$('ms').onkeydown=e=>{if(e.key==='Enter')$('mg').click()};
 $('tg').onclick=()=>send('text',$('tx').value);$('wg').onclick=()=>send('words',$('wo').value.trim()||'السهرة | ويانا | غير');$('wx').onclick=()=>send('words','');
-function paint(){const on=last&&Date.now()-last<16000;$('sp').className='st '+(on?'ok':'bad');$('sp').textContent=on?(st.ver>=17?'المشغّل متصل'+(st.fps?' · '+st.fps+' إطار':''):'المشغّل نسخة قديمة، دوس حدّث المشغّل'):R&&R.count()?'المشغّل مش متصل':'بيربط…';
+function paint(){const on=last&&Date.now()-last<16000;$('sp').className='st '+(on?'ok':'bad');$('sp').textContent=on?(st.ver>=18?'المشغّل متصل'+(st.fps?' · '+st.fps+' إطار':''):'المشغّل نسخة قديمة، دوس حدّث المشغّل'):R&&R.count()?'المشغّل مش متصل':'بيربط…';
   $('sf').className='st '+(on?(st.tf?'ok':'bad'):'');$('sf').textContent=on?(st.tf?(st.ev>=0&&st.ev<120?'TikFinity شغّال، وبيبعت':'TikFinity مفتوح، مستني تفاعل'):'TikFinity مقفول'):'TikFinity: —';
   $('setup').hidden=!!on&&!showSetup;const pr=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!!on&&b.dataset.v===v));pr('th',st.theme);pr('mo',st.mood);
-  {const g=!!(on&&st.lay&&st.lay.on);pr('ly',st.lay?(g?'guest':'solo'):'');$('lz').hidden=!g;if(g)$('lt').textContent='الحجم '+st.lay.z+'%'}$('dm').textContent=on&&st.demo?'شيل أسماء التجربة':'اعرض أسماء تجربة';$('dm').setAttribute('aria-pressed',!!on&&!!st.demo);const q=v=>$('qk').querySelector(`[data-v=${v}]`);q('hide').textContent=st.hidden?'أظهر المشغّل':'اخفي المشغّل';q('pet').textContent=on&&!st.pet?'أظهر الديب':'اخفي الديب';q('vip').textContent=on&&!st.vip?'شغّل ترحيب المشتركين':'وقّف ترحيب المشتركين'}
+  {const g=!!(on&&st.lay&&st.lay.on);pr('ly',st.lay?(g?'guest':'solo'):'');$('lz').hidden=!g;if(g)$('lt').textContent='الحجم '+st.lay.z+'%'}if(on)coTxt();$('dm').textContent=on&&st.demo?'شيل أسماء التجربة':'اعرض أسماء تجربة';$('dm').setAttribute('aria-pressed',!!on&&!!st.demo);const q=v=>$('qk').querySelector(`[data-v=${v}]`);q('hide').textContent=st.hidden?'أظهر المشغّل':'اخفي المشغّل';q('pet').textContent=on&&!st.pet?'أظهر الديب':'اخفي الديب';q('vip').textContent=on&&!st.vip?'شغّل ترحيب المشتركين':'وقّف ترحيب المشتركين'}
 let showSetup=false;{const b=el('button','لينك الربط');b.style.minHeight='40px';b.onclick=()=>{showSetup=!showSetup;paint();if(showSetup)$('setup').scrollIntoView({block:'center'})};document.querySelector('header').append(b)}
 setInterval(paint,2000);paint();setTimeout(()=>R.send({k:'hi'}),2500);
 let GL=[];fetch(base+'gifts.json').then(r=>r.json()).then(L=>{GL=L.sort((a,b)=>a[2]-b[2]);gifts();madList()}).catch(()=>{$('gl').replaceChildren(el('p','الهدايا ما حمّلتش. اعمل ريفريش للصفحة'))});

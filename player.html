@@ -19,8 +19,8 @@ body[data-t=gold]{--a:#ffab1f;--b:#ffe59a;--deep:#160d02;--soft:#fff0cd}
 #vp{position:fixed;inset:0;overflow:hidden;overflow:clip;direction:ltr}
 #stage{direction:rtl;position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:var(--deep)}
 #stage>*,#ui>*,#ui2>*,#core>*{position:absolute}
-#core{inset:0;pointer-events:none;transform:scale(.76);transform-origin:540px calc(470px + var(--dy,0px)*.88)}
-body:not(.miling):not(.bigging) #dust{transform:scale(.76);transform-origin:320px 125px}
+#core{inset:0;pointer-events:none;transform:scale(var(--core,.64));transform-origin:540px calc(470px + var(--dy,0px)*.88)}
+body:not(.miling):not(.bigging) #dust{transform:scale(var(--core,.64));transform-origin:320px 125px}
 #ui,#ui2,.in{inset:0;transform:var(--ui,none);transform-origin:0 0;pointer-events:none}.in{position:absolute;z-index:1}
 
 /* الخلفية: صورة آخر متفاعل مكبّرة ومموّهة */
@@ -397,6 +397,9 @@ addEventListener('resize',fit);
 let lay={on:false,z:62,x:0,y:0};try{Object.assign(lay,JSON.parse(localStorage.getItem('m7mdLay1')||'{}'))}catch(e){}
 function setLay(){const z=lay.z/100;document.documentElement.style.setProperty('--ui',lay.on?`translate(${540*(1-z)+lay.x*10.8}px,${960*(1-z)+lay.y*19.2}px) scale(${z})`:'none');try{localStorage.setItem('m7mdLay1',JSON.stringify(lay))}catch(e){}}
 setLay();
+let coreZ=64;try{coreZ=+localStorage.getItem('m7mdCore1')||64}catch(e){}
+function setCore(){document.documentElement.style.setProperty('--core',coreZ/100);try{localStorage.setItem('m7mdCore1',coreZ)}catch(e){}}
+setCore();
 
 /* ---------- صورة العضو: لو ما فتحتش يظهر أول حرف ---------- */
 const safeUrl=u=>/^(https?:|data:image\/|blob:)/i.test(u||'')?u:'';
@@ -848,7 +851,7 @@ function Relay(key,side,onMsg,onState){const enc=new TextEncoder(),dec=new TextD
 const KEY_C=Q.get('key')||'',SAVE='m7mdCtl1';let link0=null,hidden=false;
 const saveCtl=()=>{try{localStorage.setItem(SAVE,JSON.stringify({ts:now(),auto:autoOn,theme,mood:C.mood,text:C.text,words:C.words,tc:C.tc,wc:C.wc,pet:C.pet,vip:C.vip}))}catch(e){}};
 const TU={n:C.name,pic:PETS[3]||''};
-function status(){if(link0)link0.send({k:'st',ver:17,mad:[...madIds],lay,fps:Math.round(fpsA),theme:autoOn?'auto':theme,mood:C.mood,pet:C.pet,words:!!C.words.trim(),vip:C.vip,hidden,demo:!!demo,tf:tfUp,ev:tfLast?Math.round((now()-tfLast)/1000):-1,likes:total,text:curText(),q:queue.length+(busy?1:0)})}
+function status(){if(link0)link0.send({k:'st',ver:18,core:coreZ,mad:[...madIds],lay,fps:Math.round(fpsA),theme:autoOn?'auto':theme,mood:C.mood,pet:C.pet,words:!!C.words.trim(),vip:C.vip,hidden,demo:!!demo,tf:tfUp,ev:tfLast?Math.round((now()-tfLast)/1000):-1,likes:total,text:curText(),q:queue.length+(busy?1:0)})}
 function showMsg(t){const m=$('msg');m.textContent=t;m.classList.toggle('on',!!t)}
 const txt=(v,n)=>String(v??'').slice(0,n);
 /* أسماء تجربة: بتغطّي الترتيب الحقيقي مؤقتًا من غير ما تلمسه */
@@ -864,6 +867,7 @@ function command(m){switch(m.k){
   case 'hearts':{let i=0;const iv=setInterval(()=>{hearts(1);if(++i>12)clearInterval(iv)},230);break}
   case 'lay':{const v=m.v||{},n=(a,l,h,d)=>Number.isFinite(+a)?Math.max(l,Math.min(h,+a)):d;if('on' in v)lay.on=!!v.on;lay.z=n(v.z,30,110,lay.z);lay.x=n(v.x,-50,50,lay.x);lay.y=n(v.y,-50,50,lay.y);setLay();break}
   case 'mad':if(Array.isArray(m.v)){madIds=new Set(m.v.map(Number).filter(Number.isInteger).slice(0,60));try{localStorage.setItem('m7mdMad1',JSON.stringify([...madIds]))}catch(e){}}break;
+  case 'core':if(Number.isFinite(+m.v)){coreZ=Math.max(36,Math.min(110,+m.v));setCore()}break;
   case 'upd':fetch(location.href,{cache:'reload'}).catch(()=>{}).then(()=>location.reload());break;
   case 'demo':setDemo(!!m.v);break;
   case 'pet':C.pet=!!m.v;applyFlags();break;
